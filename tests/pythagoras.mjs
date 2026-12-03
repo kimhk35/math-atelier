@@ -84,6 +84,10 @@ const near = (a, b) =>
   assert(Math.abs(a - b) < 1e-8 * Math.max(1, Math.abs(a), Math.abs(b)), a + ' ≠ ' + b);
 // Some source plates are rounded to three decimal places when digitized.
 for (const [id, left, right] of [
+  ['G59', ['ANOLBP'], ['ANC', 'BKL', 'ACOKBP']],
+  ['G59', ['ACOKBP'], ['PACO', 'PBKO']],
+  ['G63', ['ONMQ'], ['HEML', 'GAEN', 'OPAG', 'PARQ', 'ARLH']],
+  ['G63', ['PARQ', 'ARLH'], ['ABKC', 'PAC', 'AHB', 'BLK', 'CQK']],
   ['G99', ['CKL'], ['EHBN', 'BMF']],
   ['G99', ['KML'], ['END']],
   ['G138', ['MLK'], ['RDSP']],
