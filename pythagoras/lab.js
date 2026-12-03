@@ -1,0 +1,717 @@
+import {
+  geometry,
+  squares,
+  altitude,
+  euclid,
+  bhaskara,
+  garfield,
+  gugu,
+  segmentChoices,
+} from './diagram.js';
+
+const $ = (id) => document.getElementById(id);
+const GROUP = { A: '대수', G: '기하', Q: '사원수', D: '역학' };
+const GUIDES = {
+  A1: {
+    name: '닮음으로 빗변 나누기',
+    aside: '르장드르',
+    construct: altitude,
+    control: '수선의 발 위치',
+  },
+  G33: { name: '두 직사각형의 넓이', aside: '유클리드', construct: euclid, control: '수선의 발 위치' },
+  G231: {
+    name: '사다리꼴 속 세 삼각형',
+    aside: '가필드',
+    construct: garfield,
+    control: '직각변의 길이 비',
+  },
+  A36: { construct: bhaskara, control: '직각변의 길이 비' },
+  G253: { construct: gugu, control: '직각변의 길이 비' },
+};
+const STATUS = {
+  example: [
+    '특수 사례',
+    '원전에서 특정한 길이나 배치를 관찰하는 예시입니다. 어떤 조건을 사용했는지 살펴보세요.',
+  ],
+  lemma: ['보조정리', '다음 증명에서 쓰는 넓이 관계를 먼저 보이는 항목입니다.'],
+  circular: [
+    '순환논증',
+    '원저자가 지적한 논리적 빈틈을 따라가며 결론이 어느 단계에 들어가는지 살펴보세요.',
+  ],
+  repair: ['논증 점검', '원전의 논증을 검토한 뒤 독립적인 근거로 보완하는 과정을 담았습니다.'],
+  premise: ['전제 점검', '사용한 원리와 그 전제가 어느 단계에 필요한지 확인해 보세요.'],
+  extension: [
+    '확장 탐구',
+    '음의 곡률을 가진 공간에서 출발해 평면의 피타고라스 정리가 나오는 과정을 살펴봅니다.',
+  ],
+};
+const ERIC = 'https://files.eric.ed.gov/fulltext/ED037335.pdf';
+const ARCHIVE = 'https://archive.org/details/in.ernet.dli.2015.84599';
+const SETS = [
+  'algebra-1',
+  'algebra-2',
+  'geometry-1',
+  'geometry-2',
+  'geometry-3',
+  'geometry-4',
+  'vectors',
+];
+const BUILTIN_TAGS = {
+  A1: '르장드르 Legendre 수선 정사영 닮음',
+  A36: '바스카라 Bhaskara 재배열',
+  A53: '라이프니츠 Leibniz',
+  A98: '플라톤 메논',
+  G16: '분할 재배열',
+  G31: '하위헌스 호이겐스 Huygens',
+  G32: '쿨리지 Coolidge',
+  G33: '유클리드 Euclid 원론 1권 47 넓이',
+  G68: '앤 콘딧 Ann Condit 학생',
+  G230: '야셈스키 학생',
+  G231: '가필드 Garfield 사다리꼴',
+  G253: '주비산경 조상 구고현 구고도 중국',
+  G256: '비유클리드 쌍곡기하',
+};
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+const link = (url, text, cls = '') => {
+  const n = el('a', cls, text);
+  n.href = url;
+  return n;
+};
+const sourceLink = (url, text) => {
+  const n = link(url, text);
+  n.target = '_blank';
+  n.rel = 'noopener';
+  return n;
+};
+const button = (text, fn, cls = '') => {
+  const n = el('button', cls, text);
+  n.type = 'button';
+  n.addEventListener('click', fn);
+  return n;
+};
+const numberFormat = (x) => (Number.isInteger(x) ? String(x) : String(Number(x.toFixed(3))));
+const idOf = (r) => r.group + r.number;
+const groupText = (r) => GROUP[r.group] + ' ' + r.number + '번';
+const address = (id, step = 0) => '#proof/' + id + (step ? '?step=' + (step + 1) : '');
+let records = [],
+  byId = new Map(),
+  group = '',
+  query = '',
+  page = 1,
+  onlySaved = false,
+  matches = [];
+let readerRecord = null,
+  step = 0,
+  ratio = 0.62,
+  labels = true,
+  lastList = '',
+  focusEdge = '',
+  whichPanel = -1,
+  motion = { selection: '', fraction: 0 },
+  loaded = false;
+let saved;
+try {
+  saved = new Set(JSON.parse(localStorage.getItem('atelier-pythagoras-saved-v1') || '[]'));
+} catch {
+  saved = new Set();
+}
+const pageSize = 12;
+const dialog = el('dialog', 'zoom-view');
+dialog.setAttribute('aria-label', '증명 도형 확대');
+const modalTop = el('div', 'zoom-head');
+const modalHeading = el('b');
+const modalSvg = el('div', 'zoom-svg');
+const modalText = el('p');
+const zoomLabel = el('label', 'zoom-control', '배율 ');
+const zoomInput = el('input');
+zoomInput.type = 'range';
+zoomInput.min = 1;
+zoomInput.max = 3;
+zoomInput.step = 0.25;
+zoomInput.value = 1;
+const zoomValue = el('output', '', '1배');
+zoomLabel.append(zoomInput, zoomValue);
+function applyZoom() {
+  const scale = Number(zoomInput.value),
+    svg = modalSvg.firstElementChild;
+  if (svg) {
+    svg.style.width = scale * 100 + '%';
+    svg.style.height = scale * 100 + '%';
+  }
+  zoomValue.textContent = scale + '배';
+}
+zoomInput.addEventListener('input', applyZoom);
+modalTop.append(
+  modalHeading,
+  button('닫기', () => dialog.close(), 'outline'),
+);
+dialog.append(modalTop, modalSvg, zoomLabel, modalText);
+document.body.append(dialog);
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close();
+});
+
+function hero() {
+  const a = Number($('side-a').value),
+    b = Number($('side-b').value);
+  $('a-out').textContent = numberFormat(a);
+  $('b-out').textContent = numberFormat(b);
+  $('hero-drawing').replaceChildren(squares(a, b));
+  const formula = el('div', 'eq-symbols'),
+    values = el('div', 'eq-values');
+  for (const [row, items] of [
+    [formula, ['a²', 'b²', 'c²']],
+    [values, [a * a, b * b, a * a + b * b].map(numberFormat)],
+  ]) {
+    row.append(
+      el('span', 'a-ink', items[0]),
+      el('span', '', '+'),
+      el('span', 'b-ink', items[1]),
+      el('span', '', '='),
+      el('span', 'c-ink', items[2]),
+    );
+  }
+  $('hero-equation').setAttribute(
+    'aria-label',
+    `a 제곱 더하기 b 제곱은 c 제곱입니다. 넓이의 합 ${a * a} 더하기 ${b * b}의 값은 ${a * a + b * b}입니다.`,
+  );
+  $('hero-equation').replaceChildren(formula, values);
+}
+function sourceNotes() {
+  const p1 = el(
+    'p',
+    '',
+    '루미스는 1940년 제2판에서 대수 109개와 기하 255개와 사원수 4개와 역학 2개를 합해 370개라고 집계했습니다. 책 뒤에는 비유클리드 기하를 다룬 기하 256번도 있습니다. 도감에는 이 확장 항목을 포함한 번호 371개를 실었습니다.',
+  );
+  const p2 = el(
+    'p',
+    '',
+    '각 번호에서 당시의 도형을 새로 작도한 그림과 한국어 해설을 함께 볼 수 있습니다. 특수 사례와 보조정리와 논증을 점검할 항목에는 그 성격을 표시했습니다. 원전의 숫자는 증명 번호와 그림 번호가 서로 다를 수 있습니다.',
+  );
+  const p3 = el('p');
+  p3.append(
+    sourceLink(ERIC + '#page=296', '루미스의 집계 확인'),
+    document.createTextNode('　'),
+    sourceLink(ERIC + '#page=291', '기하 256번 확인'),
+    document.createTextNode('　'),
+    sourceLink(ARCHIVE, '1940년판 서지 정보'),
+  );
+  $('source-copy').replaceChildren(p1, p2, p3);
+}
+function featured() {
+  const nodes = ['A1', 'G16', 'G33', 'G231'].map((id) => {
+    const r = byId.get(id),
+      g = id === 'G16' ? { name: '다섯 조각 옮겨 보기', aside: '도형 분할' } : GUIDES[id],
+      a = link(address(id), '', 'featured-link');
+    const drawing = el('span', 'featured-icon');
+    drawing.setAttribute('aria-hidden', 'true');
+    drawing.append(
+      geometry(g.construct ? g.construct(0.62) : r.drawing, g.name, { mini: true, dark: false }),
+    );
+    const copy = el('span');
+    copy.append(el('small', '', g.aside + ' / ' + groupText(r)), el('strong', '', g.name));
+    a.append(drawing, copy);
+    return a;
+  });
+  $('features').replaceChildren(...nodes);
+}
+function catalogAddress() {
+  const p = new URLSearchParams();
+  if (group) p.set('group', group);
+  if (query) p.set('q', query);
+  if (onlySaved) p.set('saved', '1');
+  if (page > 1) p.set('p', String(page));
+  return '#catalog' + (p.size ? '?' + p.toString() : '');
+}
+function updateSearchUrl() {
+  lastList = catalogAddress();
+  history.replaceState(null, '', lastList);
+}
+function normalize(text) {
+  return String(text || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function filterRecords() {
+  const term = normalize(query),
+    terms = term.split(' ').filter(Boolean),
+    code = term.replace(/\s+|증명|번/g, '');
+  const id = code.match(/^(a|g|q|d|대수|기하|사원수|역학)(\d+)$/);
+  const fig = term.match(/^(?:그림|도판|fig\.?)\s*(\d+)$/);
+  return records.filter((r) => {
+    if ((group && r.group !== group) || (onlySaved && !saved.has(idOf(r)))) return false;
+    if (id)
+      return (
+        (id[1] === r.group.toLowerCase() || id[1] === GROUP[r.group]) &&
+        Number(id[2]) === Number(r.number)
+      );
+    if (fig) return (r.figure.match(/\d+/g) || []).includes(fig[1]);
+    if (/^\d+$/.test(term)) return Number(term) === Number(r.number);
+    return terms.every((t) => r.search.includes(t));
+  });
+}
+function renderFilters() {
+  const items = [['', '전체'], ...Object.entries(GROUP)];
+  $('filters').replaceChildren(
+    ...items.map(([value, label]) => {
+      const b = button(
+        label,
+        () => {
+          group = value;
+          page = 1;
+          updateSearchUrl();
+          renderCatalog();
+        },
+        'filter',
+      );
+      b.setAttribute('aria-pressed', String(group === value));
+      return b;
+    }),
+  );
+  $('saved-only').checked = onlySaved;
+}
+function renderCatalog() {
+  matches = filterRecords();
+  const pages = Math.ceil(matches.length / pageSize);
+  page = Math.max(1, Math.min(page, pages || 1));
+  renderFilters();
+  $('query').value = query;
+  $('clear-search').hidden = !query;
+  $('result-count').textContent = matches.length
+    ? `${matches.length}개 항목 중 ${(page - 1) * pageSize + 1}번부터 ${Math.min(matches.length, page * pageSize)}번까지`
+    : '조건에 맞는 항목이 없습니다.';
+  const shown = matches.slice((page - 1) * pageSize, page * pageSize);
+  const cards = shown.map((r) => {
+    const id = idOf(r),
+      a = link(address(id), '', 'proof-card');
+    const thumb = el('span', 'thumb');
+    thumb.setAttribute('aria-hidden', 'true');
+    thumb.append(geometry(r.drawing, r.title, { mini: true, dark: false }));
+    const copy = el('span', 'card-copy');
+    copy.append(
+      el('small', '', groupText(r) + (r.status ? ' / ' + STATUS[r.status][0] : '')),
+      el('strong', '', r.title),
+    );
+    a.append(thumb, copy);
+    return a;
+  });
+  if (!cards.length) {
+    const box = el('div', 'empty');
+    box.append(
+      el(
+        'p',
+        '',
+        onlySaved
+          ? '도감에서 항목을 열고 저장하기를 누르면 여기에 모입니다.'
+          : '이름이나 핵심 단어를 줄여서 찾아보세요.',
+      ),
+      button(
+        '전체 목록 보기',
+        () => {
+          query = '';
+          group = '';
+          onlySaved = false;
+          page = 1;
+          updateSearchUrl();
+          renderCatalog();
+        },
+        'outline',
+      ),
+    );
+    cards.push(box);
+  }
+  $('results').replaceChildren(...cards);
+  const nav = [];
+  function move(n) {
+    page = n;
+    updateSearchUrl();
+    renderCatalog();
+    $('catalog-title').focus({ preventScroll: true });
+    $('catalog').scrollIntoView({ block: 'start' });
+  }
+  function pageButton(n, label) {
+    const b = button(label || String(n), () => move(n));
+    if (!label) {
+      b.setAttribute('aria-label', n + '쪽');
+      if (n === page) b.setAttribute('aria-current', 'page');
+    }
+    return b;
+  }
+  if (pages > 1) {
+    const prev = pageButton(page - 1, '이전');
+    prev.disabled = page === 1;
+    nav.push(prev);
+    let last = 0;
+    for (const n of [...new Set([1, page - 1, page, page + 1, pages])]
+      .filter((x) => x > 0 && x <= pages)
+      .sort((a, b) => a - b)) {
+      if (last && n > last + 1) nav.push(el('span', '', '…'));
+      nav.push(pageButton(n));
+      last = n;
+    }
+    const next = pageButton(page + 1, '다음');
+    next.disabled = page === pages;
+    nav.push(next);
+  }
+  $('pages').replaceChildren(...nav);
+}
+function workDrawing() {
+  const guide = GUIDES[idOf(readerRecord)];
+  return guide ? guide.construct(ratio) : readerRecord.drawing;
+}
+function selectedDrawing() {
+  const drawing = workDrawing();
+  return drawing.panels?.[whichPanel] || drawing;
+}
+function proofSvg() {
+  return geometry(selectedDrawing(), readerRecord.title + ' / ' + readerRecord.steps[step], {
+    labels,
+    sentence: readerRecord.steps[step],
+    focusEdge,
+    motion,
+  });
+}
+function showDiagram() {
+  $('proof-drawing').replaceChildren(proofSvg());
+  if (dialog.open) {
+    modalSvg.replaceChildren(proofSvg());
+    applyZoom();
+  }
+}
+function renderTools() {
+  const g = GUIDES[idOf(readerRecord)],
+    controls = [];
+  if (g) {
+    const label = el('label', '', g.control);
+    const slider = el('input');
+    slider.type = 'range';
+    slider.min = '.14';
+    slider.max = '.86';
+    slider.step = '.01';
+    slider.value = String(ratio);
+    const out = el('output', '', Math.round(ratio * 100) + '%');
+    slider.setAttribute('aria-valuetext', out.textContent);
+    slider.addEventListener('input', () => {
+      ratio = Number(slider.value);
+      out.textContent = Math.round(ratio * 100) + '%';
+      slider.setAttribute('aria-valuetext', out.textContent);
+      showDiagram();
+    });
+    label.append(slider, out);
+    controls.push(label);
+  }
+  const panels = workDrawing().panels;
+  if (panels) {
+    const wrap = el('label', 'edge-picker');
+    const sel = el('select');
+    sel.setAttribute('aria-label', '비교할 도형');
+    for (const [i, title] of [
+      '나란히 보기',
+      ...panels.map((_, i) => '그림 ' + (i + 1) + '만 보기'),
+    ].entries()) {
+      const op = el('option', '', title);
+      op.value = String(i - 1);
+      sel.append(op);
+    }
+    sel.value = String(whichPanel);
+    sel.addEventListener('change', () => {
+      whichPanel = Number(sel.value);
+      focusEdge = '';
+      showDiagram();
+      renderTools();
+    });
+    wrap.append(sel);
+    controls.push(wrap);
+  }
+  const pieces = selectedDrawing().pieces;
+  if (pieces?.length) {
+    const group = el('div', 'motion-tools');
+    const pick = el('label', 'edge-picker');
+    const input = el('select');
+    input.setAttribute('aria-label', '옮길 조각');
+    for (const piece of [null, ...pieces]) {
+      const title = piece ? piece.label + '번 조각' + (piece.flip ? ' 뒤집기' : '') : pieces.length + '개 함께 옮기기';
+      const option = el('option', '', title);
+      option.value = piece?.label || '';
+      input.append(option);
+    }
+    input.value = motion.selection;
+    input.addEventListener('change', () => {
+      motion.selection = input.value;
+      showDiagram();
+    });
+    pick.append(input);
+    const label = el('label', '', '조각 옮기기');
+    const range = el('input');
+    range.type = 'range';
+    range.min = 0;
+    range.max = 100;
+    range.step = 1;
+    range.value = Math.round(motion.fraction * 100);
+    const out = el('output', '', range.value + '%');
+    range.addEventListener('input', () => {
+      motion.fraction = Number(range.value) / 100;
+      out.textContent = range.value + '%';
+      showDiagram();
+    });
+    label.append(range, out);
+    group.append(pick, label);
+    controls.push(group);
+  }
+  const edges = segmentChoices(selectedDrawing());
+  if (edges.length) {
+    const wrap = el('label', 'edge-picker');
+    const span = el('span', 'screen-reader', '강조할 선분');
+    const select = el('select');
+    const base = el('option', '', '선분 찾기');
+    base.value = '';
+    select.append(base);
+    for (const key of edges) {
+      const option = el('option', '', key.split('|').join(' — '));
+      option.value = key;
+      select.append(option);
+    }
+    select.value = focusEdge;
+    select.addEventListener('change', () => {
+      focusEdge = select.value;
+      showDiagram();
+    });
+    wrap.append(span, select);
+    controls.push(wrap);
+  }
+  const toggle = button('점 이름', () => {
+    labels = !labels;
+    toggle.setAttribute('aria-pressed', String(labels));
+    showDiagram();
+  });
+  toggle.setAttribute('aria-pressed', String(labels));
+  controls.push(toggle);
+  if (typeof dialog.showModal === 'function')
+    controls.push(
+      button('그림 확대', () => {
+        modalHeading.textContent = groupText(readerRecord) + ' / ' + readerRecord.title;
+        modalSvg.replaceChildren(proofSvg());
+        zoomInput.value = 1;
+        applyZoom();
+        modalText.textContent = readerRecord.steps[step];
+        dialog.showModal();
+      }),
+    );
+  $('diagram-tools').replaceChildren(...controls);
+}
+function setStep(index, update = true) {
+  step = Math.max(0, Math.min(index, readerRecord.steps.length - 1));
+  if (update) history.replaceState(null, '', address(idOf(readerRecord), step));
+  const names =
+    readerRecord.status === 'circular' || readerRecord.status === 'repair'
+      ? ['출발점', '논증 검토', '근거 확인']
+      : ['도형과 조건', '관계 찾기', '결론 설명'];
+  $('step-name').textContent = step + 1 + '단계 / ' + (names[step] || '이어 보기');
+  $('step-text').textContent = readerRecord.steps[step];
+  $('step-tabs').replaceChildren(
+    ...readerRecord.steps.map((_, i) => {
+      const b = button(String(i + 1), () => setStep(i), 'step-tab');
+      b.setAttribute('aria-label', i + 1 + '단계 ' + (names[i] || ''));
+      b.setAttribute('aria-pressed', String(i === step));
+      return b;
+    }),
+  );
+  $('step-prev').disabled = step === 0;
+  $('step-next').disabled = step === readerRecord.steps.length - 1;
+  $('formula').replaceChildren(document.createTextNode(readerRecord.visual));
+  if (readerRecord.visualNote) $('formula').append(el('small', 'formula-note', readerRecord.visualNote));
+  showDiagram();
+}
+function renderPin() {
+  const isSaved = saved.has(idOf(readerRecord));
+  $('pin').setAttribute('aria-pressed', String(isSaved));
+  $('pin').textContent = isSaved ? '저장 해제' : '저장하기';
+}
+function readerSource(r) {
+  const short = r.sourceLabel || 'ERIC 영인본';
+  const intro = el(
+    'p',
+    '',
+    r.sourceNote ||
+      '첫 화면에서 빗변은 c입니다. 원전 해설에서는 h도 빗변을 나타냅니다. △는 삼각형을 뜻합니다. [ABC]는 삼각형 ABC의 넓이입니다. 원전은 정사각형과 직사각형을 마주 보는 두 꼭짓점으로 줄여 쓰기도 합니다.',
+  );
+  const links = el('p');
+  const url = r.sourceUrl || ERIC + '#page=' + r.page;
+  links.append(sourceLink(url, short + ' PDF ' + r.page + '쪽'));
+  const figurePages = new Set([...(r.figurePages || []), r.figurePage].filter((n) => n && n !== r.page));
+  for (const n of figurePages)
+    links.append(
+      document.createTextNode('　'),
+      sourceLink(ERIC + '#page=' + n, '그림이 있는 PDF ' + n + '쪽'),
+    );
+  const entry = el('p', '', 'Elisha Scott Loomis / The Pythagorean Proposition / 제2판 1940년');
+  $('proof-source').replaceChildren(entry, intro, links);
+}
+function showReader(r, initialStep) {
+  readerRecord = r;
+  ratio = 0.62;
+  labels = true;
+  focusEdge = '';
+  whichPanel = -1;
+  motion = { selection: '', fraction: 0 };
+  $('overview').hidden = true;
+  $('reader').hidden = false;
+  $('back-list').href = lastList || '#catalog';
+  $('proof-title').textContent = r.title;
+  $('proof-tag').textContent = groupText(r) + (r.status ? ' / ' + STATUS[r.status][0] : '');
+  $('proof-status').hidden = !r.status;
+  $('proof-status').textContent = r.status ? STATUS[r.status][1] : '';
+  $('diagram-title').textContent = '증명 도형';
+  $('figure-number').textContent = /^\d/.test(r.figure) ? '원전 그림 ' + r.figure : r.figure;
+  $('reader').querySelector('.reference').open = false;
+  renderPin();
+  readerSource(r);
+  renderTools();
+  setStep(initialStep, false);
+  const pool = lastList && matches.includes(r) ? matches : records;
+  const k = pool.indexOf(r),
+    nb = [];
+  for (const [entry, cap] of [
+    [pool[k - 1], '이전 항목'],
+    [pool[k + 1], '다음 항목'],
+  ]) {
+    if (!entry) continue;
+    const a = link(address(idOf(entry)), '');
+    a.append(el('small', '', cap), document.createTextNode(groupText(entry) + ' / ' + entry.title));
+    nb.push(a);
+  }
+  $('neighbors').replaceChildren(...nb);
+  $('copy-link').textContent = '주소 복사';
+  document.title = r.title + ' | 피타고라스 정리 탐구실';
+  window.scrollTo(0, 0);
+  $('proof-title').focus({ preventScroll: true });
+}
+function route() {
+  if (!loaded) return;
+  const [hash, params = ''] = location.hash.slice(1).split('?'),
+    p = new URLSearchParams(params);
+  const match = hash.match(/^proof\/([AGQD]\d+)$/i);
+  if (match && byId.has(match[1].toUpperCase())) {
+    showReader(byId.get(match[1].toUpperCase()), Math.max(0, (Number(p.get('step')) || 1) - 1) | 0);
+    return;
+  }
+  readerRecord = null;
+  $('overview').hidden = false;
+  $('reader').hidden = true;
+  document.title = '피타고라스 정리 탐구실 | McKay Math Atelier';
+  if (hash === 'catalog') {
+    group = Object.hasOwn(GROUP, p.get('group')) ? p.get('group') : '';
+    query = p.get('q') || '';
+    onlySaved = p.get('saved') === '1';
+    page = Math.max(1, parseInt(p.get('p'), 10) || 1);
+    renderCatalog();
+    lastList = catalogAddress();
+    requestAnimationFrame(() => $('catalog').scrollIntoView({ block: 'start' }));
+  } else {
+    renderCatalog();
+    if (hash === 'sources') {
+      $('sources').querySelector('details').open = true;
+      requestAnimationFrame(() => $('sources').scrollIntoView());
+    } else if (hash === 'lab' || hash) requestAnimationFrame(() => $('lab').scrollIntoView());
+  }
+}
+$('query').addEventListener('input', (e) => {
+  query = e.target.value;
+  page = 1;
+  updateSearchUrl();
+  renderCatalog();
+});
+$('clear-search').addEventListener('click', () => {
+  query = '';
+  page = 1;
+  updateSearchUrl();
+  renderCatalog();
+  $('query').focus();
+});
+$('find').addEventListener('submit', (e) => e.preventDefault());
+$('saved-only').addEventListener('change', (e) => {
+  onlySaved = e.target.checked;
+  page = 1;
+  updateSearchUrl();
+  renderCatalog();
+});
+$('step-prev').addEventListener('click', () => setStep(step - 1));
+$('step-next').addEventListener('click', () => setStep(step + 1));
+$('pin').addEventListener('click', () => {
+  const id = idOf(readerRecord);
+  if (saved.has(id)) saved.delete(id);
+  else saved.add(id);
+  try {
+    localStorage.setItem('atelier-pythagoras-saved-v1', JSON.stringify([...saved]));
+  } catch {}
+  renderPin();
+});
+$('copy-link').addEventListener('click', async () => {
+  const url = location.href;
+  try {
+    await navigator.clipboard.writeText(url);
+    $('copy-link').textContent = '복사 완료';
+  } catch {
+    window.prompt('이 항목의 주소를 복사하세요.', url);
+  }
+});
+$('side-a').addEventListener('input', hero);
+$('side-b').addEventListener('input', hero);
+document.querySelector('.skip').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('main').focus();
+});
+window.addEventListener('hashchange', route);
+hero();
+sourceNotes();
+async function initialize() {
+  const groups = await Promise.all(
+    SETS.map(async (name) => {
+      const res = await fetch('/pythagoras/data/' + name + '.json');
+      if (!res.ok) throw Error(res.status);
+      return res.json();
+    }),
+  );
+  const order = Object.keys(GROUP);
+  records = groups
+    .flat()
+    .sort(
+      (a, b) => order.indexOf(a.group) - order.indexOf(b.group) || Number(a.number) - Number(b.number),
+    );
+  for (const r of records) {
+    const id = idOf(r);
+    r.search = normalize(
+      [
+        id,
+        groupText(r),
+        r.title,
+        r.steps.join(' '),
+        r.visual,
+        BUILTIN_TAGS[id],
+        r.status && STATUS[r.status][0],
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
+    byId.set(id, r);
+  }
+  $('catalog-intro').textContent =
+    '대수부터 역학까지 원전에 번호가 붙은 ' + records.length + '개 항목을 찾아보세요.';
+  featured();
+  loaded = true;
+  route();
+}
+initialize().catch(() => {
+  $('load-error').hidden = false;
+  $('load-error').append(
+    document.createTextNode('증명 목록을 불러오지 못했습니다. '),
+    button('다시 불러오기', () => location.reload(), 'outline'),
+  );
+});

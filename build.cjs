@@ -15,3 +15,5 @@ require('./integrate-menu.cjs');
 require('./integrate-expansion.cjs');
 
 require("./integrate-explore.cjs");
+
+require('./integrate-pythagoras.cjs');

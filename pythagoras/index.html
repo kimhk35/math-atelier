@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102f38" />
+    <meta
+      name="description"
+      content="직각삼각형의 변을 바꾸며 세 정사각형의 넓이를 비교하고 루미스가 모은 증명을 도형과 한국어 해설로 탐구하세요."
+    />
+    <title>피타고라스 정리 탐구실 | McKay Math Atelier</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/pythagoras/lab.css" />
+    <script type="module" src="/pythagoras/lab.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="mast">
+      <div class="shell mast-in">
+        <a class="brand" href="/"
+          ><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#174955" />
+            <path d="M8 29 22 9l10 20z" fill="none" stroke="#91ddc9" stroke-width="2" />
+            <path d="M8 29h14V9" fill="none" stroke="#fff" stroke-width="2" />
+            <path d="M18 29v-4h4" fill="none" stroke="#f7bd66" stroke-width="2" /></svg
+          ><span>McKay <b>Math Atelier</b></span></a
+        >
+        <nav aria-label="탐구실 메뉴">
+          <a href="#lab">도형 실험</a><a href="#catalog">증명 도감</a
+          ><a class="home-link" href="/">atelier 홈</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="overview">
+        <section id="lab" class="shell hero" aria-labelledby="hero-title">
+          <div class="hero-intro">
+            <h1 id="hero-title">피타고라스 정리<br /><span>탐구실</span></h1>
+            <p>직각을 낀 두 변에 그린 정사각형은 빗변 위의 정사각형을 어떻게 채울까요?</p>
+            <div class="side-controls">
+              <label for="side-a"
+                ><span><i class="chip a"></i>직각변 <var>a</var></span
+                ><output id="a-out" for="side-a">3</output></label
+              >
+              <input
+                id="side-a"
+                type="range"
+                min="1"
+                max="9"
+                step="0.5"
+                value="3"
+                aria-label="직각변 a의 길이"
+              />
+              <label for="side-b"
+                ><span><i class="chip b"></i>직각변 <var>b</var></span
+                ><output id="b-out" for="side-b">4</output></label
+              >
+              <input
+                id="side-b"
+                type="range"
+                min="1"
+                max="9"
+                step="0.5"
+                value="4"
+                aria-label="직각변 b의 길이"
+              />
+            </div>
+          </div>
+          <figure class="board hero-board">
+            <figcaption><b>세 정사각형의 넓이</b><span>직각삼각형</span></figcaption>
+            <div id="hero-drawing" class="hero-drawing"></div>
+            <div id="hero-equation" class="board-eq"></div>
+          </figure>
+        </section>
+        <section class="shell featured" aria-labelledby="start-title">
+          <div class="section-heading"><h2 id="start-title">수업에서 먼저 만나는 증명</h2></div>
+          <div id="features" class="feature-grid"></div>
+        </section>
+        <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="catalog-title" tabindex="-1">증명 도감</h2>
+              <p id="catalog-intro">루미스의 원전 순서로 증명을 찾아보세요.</p>
+            </div>
+            <a class="text-link" href="#sources">수록 기준</a>
+          </div>
+          <form id="find" role="search">
+            <label class="screen-reader" for="query">증명 검색</label
+            ><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="m15 15 5 5" /></svg
+            ><input
+              type="search"
+              id="query"
+              autocomplete="off"
+              placeholder="이름이나 개념 또는 원전 번호로 검색"
+            /><button type="button" id="clear-search" hidden>지우기</button>
+          </form>
+          <div class="filter-line">
+            <div id="filters" class="filters" role="group" aria-label="영역 선택"></div>
+            <label class="saved-filter"><input type="checkbox" id="saved-only" /> 저장한 항목</label>
+          </div>
+          <div id="result-count" class="result-count" role="status"></div>
+          <div id="results" class="results"></div>
+          <nav id="pages" class="pages" aria-label="검색 결과 페이지"></nav>
+        </section>
+        <section class="shell sources" id="sources">
+          <details>
+            <summary>수록 기준과 원전 읽는 법</summary>
+            <div id="source-copy"></div>
+          </details>
+        </section>
+      </div>
+      <article id="reader" class="shell reader" hidden aria-labelledby="proof-title">
+        <div class="reader-top">
+          <a id="back-list" href="#catalog">증명 도감으로</a>
+          <div>
+            <button type="button" class="outline" id="pin" aria-pressed="false">저장하기</button
+            ><button type="button" class="outline" id="copy-link">주소 복사</button>
+          </div>
+        </div>
+        <p class="type-line" id="proof-tag"></p>
+        <h1 id="proof-title" tabindex="-1"></h1>
+        <p class="status-note" id="proof-status" hidden></p>
+        <div class="reader-grid">
+          <figure class="board proof-board">
+            <figcaption><b id="diagram-title">증명 도형</b><span id="figure-number"></span></figcaption>
+            <div id="proof-drawing"></div>
+            <div id="diagram-tools"></div>
+            <div id="formula" class="formula" aria-label="도형을 잇는 관계식"></div>
+          </figure>
+          <section class="steps" aria-labelledby="steps-heading">
+            <h2 id="steps-heading">단계별 해설</h2>
+            <div id="step-tabs" class="step-tabs" role="group" aria-label="해설 단계"></div>
+            <div class="step-content" aria-live="polite">
+              <h3 id="step-name"></h3>
+              <p id="step-text"></p>
+            </div>
+            <div class="step-buttons">
+              <button type="button" id="step-prev" class="outline">이전 단계</button
+              ><button type="button" id="step-next" class="solid">다음 단계</button>
+            </div>
+          </section>
+        </div>
+        <details class="reference">
+          <summary>원전과 기호 대조</summary>
+          <div id="proof-source"></div>
+        </details>
+        <nav id="neighbors" class="neighbors" aria-label="인접한 항목"></nav>
+      </article>
+      <p class="shell load-error" id="load-error" hidden role="alert"></p>
+      <noscript
+        ><p class="shell">
+          도형을 움직이고 증명을 검색하려면 자바스크립트를 켜 주세요.
+          <a href="https://files.eric.ed.gov/fulltext/ED037335.pdf">루미스 원전 읽기</a>
+        </p></noscript
+      >
+    </main>
+    <footer class="foot">
+      <div class="shell"><a href="/">McKay Math Atelier</a><span>피타고라스 정리 탐구실</span></div>
+    </footer>
+  </body>
+</html>
