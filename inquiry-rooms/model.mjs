@@ -52,3 +52,25 @@ export function groups(easyA) {
     [score(200 - easyA, 60), 200 - easyA, score(200 - easyB, 50), 200 - easyB]
   ];
 }
+
+export function properDivisors(n) {
+  if (n === 1) return [];
+  const values = [1];
+  for (let d = 2; d * d <= n; d++) {
+    if (n % d !== 0) continue;
+    values.push(d);
+    if (d * d !== n) values.push(n / d);
+  }
+  return values.sort((a, b) => a - b);
+}
+
+export function intervalCounts(start, end, stride, measure) {
+  const values = [];
+  for (let n = start; n <= end; n += stride) values.push({n, value: measure(n)});
+  return values;
+}
+
+export function matchesMyBirthday(n) {
+  // One specified person's birthday is the reference for all other classmates.
+  return -Math.expm1((n - 1) * Math.log1p(-1 / 365));
+}
