@@ -181,6 +181,24 @@ html[data-class-theme='light'] .board .formula,
 html[data-class-theme='light'] .board .board-eq {
   color: #1b2a2c;
 }
+/* 어두운 그림판용 연한 보조 글자(그림 번호·관계식 보충 설명)를 밝은 배경에서도 읽히게 */
+html[data-class-theme='light'] .board figcaption span,
+html[data-class-theme='light'] .formula-note {
+  color: #55706c;
+}
+/* 첫 화면 보기 단추·조각 옮기기 막대 */
+html[data-class-theme='light'] .hero-views button:not([aria-pressed='true']) {
+  color: #1b2a2c;
+  border-color: #8aa19c;
+}
+html[data-class-theme='light'] .hero-move {
+  color: #1b2a2c;
+}
+html[data-class-theme='light'] .hero-move .outline {
+  background: #ffffff;
+  color: #1b2a2c;
+  border-color: #8aa19c;
+}
 html[data-class-theme='light'] .board .a-ink {
   color: #94591b;
 }

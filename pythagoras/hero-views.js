@@ -1,8 +1,8 @@
 // 첫 화면의 두 가지 보기: 칸 세기, 조각 옮기기(중국 구고도식 재배열)
 import { svgElement } from './diagram.js';
-import { ROLE_COLORS } from './palette.js';
+import { boardColors } from './palette.js';
 
-const RC = ROLE_COLORS.dark;
+let RC = boardColors(true); // 그릴 때마다 배경(어두움·밝음)에 맞춰 바꾼다
 const W = 480,
   V = 258;
 const pts = (list) => list.map((p) => p.map((v) => v.toFixed(2)).join(' ')).join(' ');
@@ -45,7 +45,7 @@ function text(svg, at, str, color, size, cls) {
     'text-anchor': 'middle',
     'dominant-baseline': 'central',
     fill: color,
-    stroke: '#12343b',
+    stroke: RC.ink.halo,
     'stroke-width': 3,
     'paint-order': 'stroke',
     'font-size': size,
@@ -62,7 +62,8 @@ function outside(p, q) {
 }
 
 // 칸 세기: a²·b² 에 1×1 칸, c 가 정수면 빗변 정사각형에도 기울어진 칸
-export function gridSquares(a, b) {
+export function gridSquares(a, b, { dark = true } = {}) {
+  RC = boardColors(dark);
   const h = [0, 0],
     x = [a, 0],
     y = [0, b];
@@ -101,17 +102,18 @@ export function gridSquares(a, b) {
     }
     const centre = mid(corners[0], corners[2]);
     const size = Math.max(12, Math.min(22, Math.hypot(...corners[1].map((v, j) => v - corners[0][j])) * 0.22));
-    if (isWhole(n)) text(svg, centre, Math.round(n * n) + '칸', '#fff8e8', size);
-    else text(svg, centre, k + '²', '#fff8e8', size);
+    if (isWhole(n)) text(svg, centre, Math.round(n * n) + '칸', RC.ink.label, size);
+    else text(svg, centre, k + '²', RC.ink.label, size);
   });
-  poly(svg, [h, x, y].map(map), RC.tri, '#f2f0d2', 0.95);
+  poly(svg, [h, x, y].map(map), RC.tri, RC.ink.triEdge, 0.95);
   if (!fitsC)
     text(svg, [W / 2, V + 10], 'c² = ' + nice(c2) + ' (칸이 딱 맞지 않아도 넓이는 같아요)', RC.c.edge, 14, 'grid-note');
   return svg;
 }
 
 // 조각 옮기기: 한 변 a+b 인 큰 정사각형 둘. 왼쪽은 가운데 c² 빈칸, 오른쪽은 네 삼각형이 옮겨 가 a²·b² 빈칸
-export function rearrangement(a, b, t) {
+export function rearrangement(a, b, t, { dark = true } = {}) {
+  RC = boardColors(dark);
   const s = a + b,
     gap = s * 0.22,
     off = s + gap;
@@ -139,7 +141,7 @@ export function rearrangement(a, b, t) {
     [0, s],
   ];
   // 왼쪽: 가운데 빗변 정사각형
-  poly(svg, square.map(map), 'none', '#c9dbd6', 0, 'frame-left');
+  poly(svg, square.map(map), 'none', RC.ink.frame, 0, 'frame-left');
   const inner = [
     [a, 0],
     [s, a],
@@ -147,10 +149,10 @@ export function rearrangement(a, b, t) {
     [0, b],
   ];
   poly(svg, inner.map(map), RC.c.fill, RC.c.edge, 0.62, 'gap-c');
-  for (const [tri] of triangles) poly(svg, tri.map(map), RC.tri, '#f2f0d2', 0.85);
-  text(svg, map(mid(inner[0], inner[2])), 'c²', '#fff8e8', 20);
+  for (const [tri] of triangles) poly(svg, tri.map(map), RC.tri, RC.ink.triEdge, 0.85);
+  text(svg, map(mid(inner[0], inner[2])), 'c²', RC.ink.label, 20);
   // 오른쪽: 빈칸 a²(왼쪽 위)·b²(오른쪽 아래)가 t 에 따라 드러난다
-  poly(svg, square.map(shift).map(map), 'none', '#c9dbd6', 0, 'frame-right');
+  poly(svg, square.map(shift).map(map), 'none', RC.ink.frame, 0, 'frame-right');
   const gapA = [
     [0, 0],
     [a, 0],
@@ -170,13 +172,13 @@ export function rearrangement(a, b, t) {
       svg,
       tri.map(([x, y]) => shift([x + move[0] * t, y + move[1] * t])).map(map),
       RC.tri,
-      '#f2f0d2',
+      RC.ink.triEdge,
       0.85,
     );
   if (t > 0.6) {
-    text(svg, map(mid(gapA[0], gapA[2])), 'a²', '#fff8e8', 18);
-    text(svg, map(mid(gapB[0], gapB[2])), 'b²', '#fff8e8', 20);
+    text(svg, map(mid(gapA[0], gapA[2])), 'a²', RC.ink.label, 18);
+    text(svg, map(mid(gapB[0], gapB[2])), 'b²', RC.ink.label, 20);
   }
-  if (t >= 1 - 1e-9) text(svg, [W / 2, V - 12], '빈 곳의 넓이는 같아요: a² + b² = c²', '#ffe08a', 16, 'move-note');
+  if (t >= 1 - 1e-9) text(svg, [W / 2, V - 12], '빈 곳의 넓이는 같아요: a² + b² = c²', RC.ink.note, 16, 'move-note');
   return svg;
 }

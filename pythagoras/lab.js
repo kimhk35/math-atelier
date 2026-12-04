@@ -68,7 +68,7 @@ let moving = false,
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function playStep() {
   stopMotion();
-  stopMotion = playScene($('proof-drawing'), readerRecord, step, { reduce: reduceMotion() });
+  stopMotion = playScene($('proof-drawing'), readerRecord, step, { reduce: reduceMotion(), dark: boardDark() });
 }
 function setMoving(value) {
   moving = value;
@@ -231,10 +231,10 @@ function hero() {
   $('hero-move').hidden = view !== 'move';
   $('hero-drawing').replaceChildren(
     view === 'grid'
-      ? gridSquares(a, b)
+      ? gridSquares(a, b, { dark: boardDark() })
       : view === 'move'
-        ? rearrangement(a, b, Number($('move-t').value) / 100)
-        : squares(a, b, degrees),
+        ? rearrangement(a, b, Number($('move-t').value) / 100, { dark: boardDark() })
+        : squares(a, b, degrees, { dark: boardDark() }),
   );
   const formula = el('div', 'eq-symbols'),
     values = el('div', 'eq-values');
@@ -629,6 +629,7 @@ const pinnedNames = () => (pinned ? pinned.dataset.names.split(' ') : []);
 function showHighlight(names) {
   if (names.join() === highlight.join()) return;
   highlight = names;
+  if (moving) return; // 움직이는 장면을 처음부터 다시 돌리지 않는다
   showDiagram();
 }
 function setStep(index, update = true) {
@@ -889,9 +890,13 @@ function heroShow(n) {
 $('hero-class').addEventListener('click', () => {
   $('angle-experiment').open = false;
   classMode.enter('hero', {
+    theme: hero,
     next: () => heroShow(heroPreset + 1),
     prev: () => heroShow(heroPreset - 1),
-    exit: () => $('hero-class').focus({ preventScroll: true }),
+    exit: () => {
+      hero();
+      $('hero-class').focus({ preventScroll: true });
+    },
   });
 });
 $('side-a').addEventListener('input', hero);

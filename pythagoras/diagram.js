@@ -1,4 +1,4 @@
-import { ROLE_COLORS } from './palette.js';
+import { ROLE_COLORS, BOARD_INK } from './palette.js';
 const NS = 'http://www.w3.org/2000/svg';
 const role3 = ['a', 'b', 'c'];
 const LIGHT = {
@@ -551,7 +551,9 @@ export function triangleRelation(a, b, degrees) {
   const cSquared = degrees === 90 ? sum : sum - 2 * a * b * Math.cos(angle);
   return { angle, sum, cSquared, sign: degrees === 90 ? '=' : degrees < 90 ? '>' : '<' };
 }
-export function squares(a, b, degrees = 90) {
+export function squares(a, b, degrees = 90, { dark = true } = {}) {
+  const RC = ROLE_COLORS[dark ? 'dark' : 'light'],
+    INK = BOARD_INK[dark ? 'dark' : 'light'];
   const { angle } = triangleRelation(a, b, degrees);
   const h = [0, 0],
     x = [a, 0],
@@ -561,8 +563,8 @@ export function squares(a, b, degrees = 90) {
     v = 258,
     scale = project(polys.flat(), w, v, 16);
   const svg = svgRoot(w, v, '변 a와 b 사이의 각 ' + degrees + '도와 세 변에 그린 정사각형');
-  const fill = role3.map((k) => ROLE_COLORS.dark[k].fill),
-    edge = role3.map((k) => ROLE_COLORS.dark[k].edge);
+  const fill = role3.map((k) => RC[k].fill),
+    edge = role3.map((k) => RC[k].edge);
   polys.forEach((points, i) => {
     const p = points.map(scale);
     polygon(svg, p, fill[i], edge[i], 0.76);
@@ -572,11 +574,11 @@ export function squares(a, b, degrees = 90) {
         svg,
         mid(p[0], p[2]),
         ['a²', 'b²', 'c²'][i],
-        '#fff8e8',
+        INK.label,
         Math.max(13, Math.min(25, length * 0.37)),
       );
   });
-  polygon(svg, [h, x, y].map(scale), '#ecf3e0', '#f2f0d2', 0.95);
+  polygon(svg, [h, x, y].map(scale), RC.tri, INK.triEdge, 0.95);
   const rr = Math.min(a, b) * 0.18;
   const right = (
     degrees === 90

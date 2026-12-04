@@ -1,12 +1,14 @@
 import { altitude, bhaskara, euclid, garfield, geometry, gugu, pieceAt, svgElement } from './diagram.js';
 import { idOf } from './elements.js';
 import { perigal, shear, leonardo, similar } from './stage-models.js';
-import { ROLE_COLORS } from './palette.js';
+import { ROLE_COLORS, BOARD_INK } from './palette.js';
 
 // 상영관 대표 증명(도감에서 '움직여 보기'가 되는 증명)
 export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16', 'G9', 'G37', 'G46', 'A18'];
 
 const palette = ['#76e1c8', '#ffc781', '#a8c8ff', '#eba5ba', '#c1d38b', '#c9b7ee', '#80cfe5', '#f1d77e'];
+// 밝은 배경용: 같은 색 계열을 어둡게(선 대비 3:1 이상)
+const lightPalette = ['#1f7a66', '#9a5a14', '#3a5d93', '#a3405a', '#5b6b1f', '#6a4c9c', '#1f6f86', '#86650a'];
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const during = (t, start, end) => clamp((t - start) / (end - start));
 const eased = (t) => t * t * (3 - 2 * t);
@@ -517,10 +519,12 @@ export function sceneShapes(id, d, scene, fraction) {
   }), ...tail];
 }
 
-function paint(panel, map, shapes) {
+function paint(panel, map, shapes, dark = true) {
+  const ink = BOARD_INK[dark ? 'dark' : 'light'];
   const nodes = shapes.map((shape) => {
-    const rc = ROLE_COLORS.dark;
-    const color = shape.role ? (shape.role === 'tri' ? rc.tri : rc[shape.role].fill) : palette[shape.ink % palette.length];
+    const rc = ROLE_COLORS[dark ? 'dark' : 'light'];
+    const tints = dark ? palette : lightPalette;
+    const color = shape.role ? (shape.role === 'tri' ? rc.tri : rc[shape.role].fill) : tints[shape.ink % tints.length];
     const edge = shape.role ? (shape.role === 'tri' ? rc.neutral : rc[shape.role].edge) : color;
     const mapped = shape.pts.map(map);
     if (shape.note)
@@ -529,8 +533,8 @@ function paint(panel, map, shapes) {
         {
           x: mapped[0][0],
           y: mapped[0][1],
-          fill: '#fff5df',
-          stroke: '#12343b',
+          fill: ink.label,
+          stroke: ink.halo,
           'stroke-width': 4,
           'paint-order': 'stroke',
           'text-anchor': 'middle',
@@ -547,7 +551,7 @@ function paint(panel, map, shapes) {
         {
           x: mapped[0][0],
           y: mapped[0][1],
-          fill: shape.light ? '#fff5df' : '#102e35',
+          fill: shape.light && dark ? '#fff5df' : '#102e35',
           'text-anchor': 'middle',
           'dominant-baseline': 'central',
           'font-weight': '700',
@@ -573,7 +577,7 @@ function paint(panel, map, shapes) {
   panel.replaceChildren(...nodes);
 }
 
-export function sceneIllustration(r, d, n, compactView = false) {
+export function sceneIllustration(r, d, n, compactView = false, dark = true) {
   const id = idOf(r);
   let updateMotion;
   const dynamic = !!(frames[id] || d.pieces);
@@ -590,6 +594,7 @@ export function sceneIllustration(r, d, n, compactView = false) {
   }
   const svg = geometry(base, r.title + ' / ' + r.steps[n], {
     sentence: r.steps[n],
+    dark,
     trace: !dynamic,
     extraExtent: stageExtent(id, d, n),
     width: compactView && !d.panels ? 340 : 455,
@@ -597,7 +602,7 @@ export function sceneIllustration(r, d, n, compactView = false) {
       ? (panel, map) => {
           const overlay = svgElement('g', { 'aria-hidden': 'true' });
           panel.append(overlay);
-          updateMotion = (t) => paint(overlay, map, sceneShapes(id, d, n, t));
+          updateMotion = (t) => paint(overlay, map, sceneShapes(id, d, n, t), dark);
         }
       : undefined,
   });
@@ -611,8 +616,8 @@ export function sceneIllustration(r, d, n, compactView = false) {
 }
 
 // 도감 그림 자리에서 한 장면을 2.4초 동안 움직여 보인다. 움직임 줄이기 설정이면 바로 끝 장면.
-export function playScene(container, record, n, { reduce = false } = {}) {
-  const illustration = sceneIllustration(record, stageDrawing(record), n);
+export function playScene(container, record, n, { reduce = false, dark = true } = {}) {
+  const illustration = sceneIllustration(record, stageDrawing(record), n, false, dark);
   container.replaceChildren(illustration.svg);
   if (reduce || typeof requestAnimationFrame !== 'function') {
     illustration.update(1);

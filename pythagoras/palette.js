@@ -15,6 +15,12 @@ export const ROLE_COLORS = {
     neutral: '#6d8582',
   },
 };
+// 그림판 위 글자·테두리 색(어두운 그림판 / 수업 모드 밝은 배경 #fbfaf3)
+export const BOARD_INK = {
+  dark: { label: '#fff8e8', halo: '#12343b', frame: '#c9dbd6', triEdge: '#f2f0d2', note: '#ffe08a' },
+  light: { label: '#1b2a2c', halo: '#fbfaf3', frame: '#55706c', triEdge: '#6d8582', note: '#8a4f00' },
+};
+export const boardColors = (dark = true) => ({ ...ROLE_COLORS[dark ? 'dark' : 'light'], ink: BOARD_INK[dark ? 'dark' : 'light'] });
 
 function luminance(hex) {
   const n = parseInt(hex.slice(1), 16);
