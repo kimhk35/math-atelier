@@ -1,0 +1,34 @@
+/* 어두운 화면 다듬기 — dark-auto.css(자동 생성) 다음에 읽힌다. */
+html[data-theme="dark"] {
+  --paper: #0f1714;
+  --white: #16211c;
+  --ink: #e3ece6;
+  --muted: #a6b8ae;
+  --line: #2f3e37;
+  --green: #8fd3b5;
+  --soft: #20302a;
+  --rust: #e8a57e;
+  color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* 색이 속성으로 박힌 도형 그림은 밝기만 뒤집고 색조는 되돌린다(초록은 초록, 갈색은 갈색) */
+html[data-theme="dark"] .mini-art > svg,
+html[data-theme="dark"] .euclid-geometry-sheet > svg,
+html[data-theme="dark"] .lab-card-art > svg,
+html[data-theme="dark"] .labw-stage > svg {
+  filter: invert(0.9) hue-rotate(180deg) saturate(1.15);
+}
+html[data-theme="dark"] .euclid-geometry-sheet img,
+html[data-theme="dark"] .proof-figure img {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* Atelier 띠는 두 화면 모두 남색 그대로, 어두운 화면에선 경계선만 더한다 */
+html[data-theme="dark"] .at-band {
+  background: #0d2a4d;
+  border-bottom: 1px solid #23476f;
+}

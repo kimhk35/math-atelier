@@ -5,6 +5,7 @@
     <script>
       if (location.pathname === "/euclid") location.replace("/euclid/" + location.search + location.hash);
     </script>
+    <script src="view-prefs.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f7f2" />
     <meta
@@ -32,6 +33,9 @@
     <link rel="stylesheet" href="progress/progress.css" />
     <link rel="stylesheet" href="links/links.css" />
     <link rel="stylesheet" href="atelier-band.css" />
+    <link rel="stylesheet" href="polish.css" />
+    <link rel="stylesheet" href="dark-auto.css" />
+    <link rel="stylesheet" href="dark.css" />
     <script defer src="edition.js"></script>
     <script defer src="catalog.js"></script>
     <script defer src="ebook-pages.js"></script>
@@ -64,6 +68,13 @@
       <div class="wrap at-band-in">
         <a href="/"><span aria-hidden="true">←</span> <b>McKay Math Atelier</b> 로 돌아가기</a>
         <small>특별관 · 역사 속 수학 실험</small>
+        <div class="at-view" role="group" aria-label="보기 설정">
+          <span class="at-view-label">글자</span>
+          <button type="button" data-view-size="standard" aria-label="글자 기본 크기">가</button>
+          <button type="button" data-view-size="large" aria-label="글자 크게"><span style="font-size:1.12em">가</span></button>
+          <button type="button" data-view-size="extra" aria-label="글자 더 크게"><span style="font-size:1.25em">가</span></button>
+          <button type="button" class="at-theme" data-view="theme">☾ 어두운 화면</button>
+        </div>
       </div>
     </div>
     <header class="topbar">

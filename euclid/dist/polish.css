@@ -1,0 +1,26 @@
+/* 밝은·어두운 화면 모두에서 글자가 또렷하게 보이도록 손본 곳 (gen-dark.cjs가 어두운 화면용도 만든다) */
+
+/* 「정의와 공준」 화면의 권 고르기 단추: 링크 색 규칙이 흰 글자를 초록으로 덮어 단추 글자가 안 보였다 */
+.source-content a.btn.primary {
+  color: #fff;
+  text-decoration: none;
+}
+.source-content a.btn.light {
+  text-decoration: none;
+}
+
+/* 길 안내(명제 목록 / 제1권 …)의 구분 기호를 조금 더 진하게 */
+.breadcrumb span[aria-hidden] {
+  opacity: 1;
+}
+
+/* 아직 잠긴 「길이 옮기기」 도구: 잠긴 것은 자물쇠로 알리고 글자는 읽히게 */
+.cx-tool.locked {
+  opacity: 1;
+  border-style: dashed;
+}
+
+/* 뿌리 나무 가장 긴 사슬의 화살표 */
+.rt-chain span {
+  color: #9a6219;
+}

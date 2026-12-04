@@ -56,3 +56,56 @@
     display: none;
   }
 }
+/* 보기 설정(글자 크기·어두운 화면) */
+.at-band small {
+  margin-left: auto;
+}
+.at-view {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.at-view-label {
+  color: #b9c8dc;
+  font-size: 0.78rem;
+  margin-right: 2px;
+}
+.at-view button {
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1;
+  min-width: 30px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid #4d6f99;
+  border-radius: 6px;
+  background: transparent;
+  color: #eef3fa;
+  cursor: pointer;
+}
+.at-view button[aria-pressed="true"] {
+  background: #eef3fa;
+  color: #123a6b;
+  border-color: #eef3fa;
+  font-weight: 700;
+}
+.at-view button:hover {
+  border-color: #eef3fa;
+}
+.at-view .at-theme {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .at-view-label {
+    display: none;
+  }
+  .at-band a {
+    font-size: 0.8rem;
+  }
+}
+@media print {
+  .at-view {
+    display: none;
+  }
+}
