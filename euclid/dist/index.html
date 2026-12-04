@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      if (location.pathname === "/euclid") location.replace("/euclid/" + location.search + location.hash);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <meta
+      name="description"
+      content="유클리드 원론 13권의 465개 명제를 도형과 함께 탐구하고 그리스어 원문과 한국어 및 영어 번역을 대조해 보세요."
+    />
+    <title>유클리드 원론 증명 탐구실 · McKay Math Atelier</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="McKay Math Atelier" />
+    <meta property="og:title" content="유클리드 원론 증명 탐구실" />
+    <meta property="og:description" content="원론 13권 465개 명제를 도형과 함께 단계별로 읽고, 그리스어·영어·한국어로 대조하며 칠판 수업까지 해 보세요." />
+    <meta property="og:url" content="https://atelier.mathmckay.kr/euclid/" />
+    <meta property="og:image" content="https://atelier.mathmckay.kr/euclid/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="labs/widget.css" />
+    <link rel="stylesheet" href="explore.css" />
+    <link rel="stylesheet" href="classroom/classroom.css" />
+    <link rel="stylesheet" href="atelier-band.css" />
+    <script defer src="edition.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="ebook-pages.js"></script>
+    <script defer src="geometry-art.js"></script>
+    <script defer src="connections.js"></script>
+    <script defer src="labs/kit.js"></script>
+    <script defer src="labs/plane.js"></script>
+    <script defer src="labs/ratios.js"></script>
+    <script defer src="labs/number.js"></script>
+    <script defer src="labs/space.js"></script>
+    <script defer src="labs/widget.js"></script>
+    <script defer src="relations-view.js"></script>
+    <script defer src="activity-views.js"></script>
+    <script defer src="classroom/questions.js"></script>
+    <script defer src="classroom/sequence.js"></script>
+    <script defer src="classroom/board.js"></script>
+    <script defer src="classroom/worksheet.js"></script>
+    <script defer src="classroom/practice.js"></script>
+    <script defer src="classroom/classroom.js"></script>
+    <script defer src="atlas.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 이동</a>
+    <div class="at-band">
+      <div class="wrap at-band-in">
+        <a href="/"><span aria-hidden="true">←</span> <b>McKay Math Atelier</b> 로 돌아가기</a>
+        <small>특별관 · 역사 속 수학 실험</small>
+      </div>
+    </div>
+    <header class="topbar">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="원론 탐구실 홈">
+          <img width="38" height="38" src="assets/mark.svg" alt="" />
+          <span>원론 탐구실</span>
+        </a>
+        <nav aria-label="주 메뉴">
+          <a href="#home" data-nav="home">탐구실 홈</a>
+          <a href="#catalog" data-nav="catalog">명제 목록</a>
+          <a href="#labs" data-nav="labs">탐구 활동</a>
+          <a href="#map" data-nav="map">연결 지도</a>
+          <a href="#classroom" data-nav="classroom">증명 교실</a>
+          <a href="#ebooks" data-nav="ebooks">전자책</a>
+          <a href="#sources" data-nav="sources">판본과 출처</a>
+        </nav>
+        <button class="global-search" id="open-search" type="button">
+          <span data-icon="search"></span><span>명제 검색</span><kbd>/</kbd>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <div class="wrap foot-inner">
+        <a class="brand" href="#home"
+          ><img src="assets/mark.svg" width="27" height="27" alt="" /><span
+            >원론 탐구실</span
+          ></a
+        ><span>유클리드 &nbsp; <i lang="grc">Στοιχεῖα</i></span
+        ><a href="#sources">판본과 이용 조건</a>
+      </div>
+    </footer>
+    <dialog id="search-dialog" aria-labelledby="search-heading">
+      <div class="dialog-head">
+        <h2 id="search-heading">명제 검색</h2>
+        <button
+          class="icon-btn"
+          type="button"
+          data-close
+          aria-label="검색 닫기"
+        >
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <label class="search-field"
+        ><span data-icon="search"></span
+        ><input
+          id="quick-query"
+          type="search"
+          placeholder="제목이나 명제 번호 입력"
+          autocomplete="off"
+      /></label>
+      <p class="quiet" id="quick-status" role="status"></p>
+      <div id="quick-results"></div>
+    </dialog>
+    <dialog id="figure-dialog" aria-labelledby="large-heading">
+      <div class="dialog-head">
+        <h2 id="large-heading">도형 크게 보기</h2>
+        <button
+          class="icon-btn"
+          type="button"
+          data-close
+          aria-label="확대 보기 닫기"
+        >
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="paper large-board"><div class="geom-mount"></div></div>
+      <div class="large-reading"></div>
+      <div class="large-controls">
+        <button type="button" class="btn light move-prev">이전 단계</button
+        ><button type="button" class="btn primary move-next">다음 단계</button>
+      </div>
+    </dialog>
+    <noscript
+      ><p>
+        증명 단계와 도형을 보려면 브라우저에서 자바스크립트를 켜 주세요.
+      </p></noscript
+    >
+  </body>
+</html>

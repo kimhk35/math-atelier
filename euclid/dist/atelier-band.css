@@ -1,0 +1,58 @@
+/* McKay Math Atelier 안에 들어온 원론 탐구실: 위쪽 돌아가기 띠와 휴대폰 메뉴 정리 */
+.at-band {
+  background: #123a6b;
+  color: #eef3fa;
+  font-size: 0.86rem;
+}
+.at-band-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+}
+.at-band a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #eef3fa;
+  font-weight: 650;
+  text-decoration: none;
+  padding: 6px 0;
+}
+.at-band a:hover,
+.at-band a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.at-band a b {
+  color: #e3c27a;
+  font-weight: 700;
+}
+.at-band small {
+  color: #b9c8dc;
+  font-size: 0.8rem;
+}
+@media (max-width: 760px) {
+  .at-band small {
+    display: none;
+  }
+  /* 메뉴 7개가 옆으로 잘려 보이지 않게 두 줄로 나눠 모두 보여 준다 */
+  .header-inner nav {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 0;
+    padding-bottom: 4px;
+    overflow: visible;
+  }
+  .header-inner nav a {
+    padding: 7px 0 8px;
+  }
+}
+@media print {
+  .at-band {
+    display: none;
+  }
+}
