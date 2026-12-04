@@ -147,3 +147,63 @@ assert.deepEqual(answerCounts, [4, 4, 4]);
 console.log(
   '371 items and 1113 scenes. Five custom scenes and 15 source dissections rendered. Rotation pivots and both similarity images and all four rearranged triangles match. Challenge state and 36 answer explanations checked.',
 );
+
+// ── 고도화 6단계: 색 약속과 '넓이 그대로', 도감에서 움직여 보기 ──
+{
+  const { STAGE_IDS, playScene } = await import('../pythagoras/stage-geometry.js');
+  const { recordRoles } = await import('../pythagoras/roles.js');
+  assert.equal(STAGE_IDS.length, 6);
+  const byId = new Map(rows.map((r) => [idOf(r), r]));
+  for (const id of STAGE_IDS) {
+    const r = byId.get(id);
+    const d = stageDrawing(r);
+    for (let n = 0; n < 3; n++)
+      for (const f of [0, 0.5, 1])
+        for (const s of sceneShapes(id, d, n, f))
+          for (const p of s.pts) assert(p.every(Number.isFinite), id + ' ' + n + ' ' + f);
+    const last = sceneShapes(id, d, 2, 1);
+    // 끝 장면에만 결론 표시: 넓이를 옮기는 증명은 '넓이 그대로', 르장드르(A1)는 두 조각의 합
+    const want = id === 'A1' ? 'AC + CB = AB' : '넓이 그대로';
+    assert(last.some((s) => s.note && s.text === want), id + ' ' + want);
+    assert(!sceneShapes(id, d, 2, 0.5).some((s) => s.note), id + ' 중간에는 없음');
+  }
+  // G33 장면 3: 정사각형 AGFH 와 직사각형 AMLC 는 같은 변(AH)의 색, 역할 판정과 일치
+  const g33 = byId.get('G33');
+  const squares = recordRoles(g33)[0].squares;
+  const keyOf = (names) => ['a', 'b', 'c'].find((k) => squares[k] && [...names].every((n) => squares[k].includes(n)));
+  const roleAH = keyOf('AGFH');
+  assert(roleAH === 'a' || roleAH === 'b');
+  const faces = sceneShapes('G33', stageDrawing(g33), 2, 1).filter((s) => s.kind === 'polygon');
+  assert.equal(faces[0].role, roleAH);
+  assert.equal(faces[1].role, roleAH);
+  assert.equal(faces[2].role, keyOf('HBDE'));
+  assert.equal(faces[3].role, keyOf('HBDE'));
+  // 그릴 때 그 역할 색으로 칠한다
+  const fills = [];
+  class Box {
+    constructor() {
+      this.nodes = [];
+      this.style = { setProperty() {} };
+    }
+    append(...n) {
+      this.nodes.push(...n);
+    }
+    replaceChildren(...n) {
+      this.nodes = n;
+    }
+    setAttribute(k, v) {
+      if (k === 'fill') fills.push(v);
+    }
+  }
+  const container = new Box();
+  const saved = globalThis.document;
+  globalThis.document = { createElementNS: () => new Box() };
+  const stop = playScene(container, g33, 2, { reduce: true });
+  globalThis.document = saved;
+  assert.equal(typeof stop, 'function');
+  assert.equal(container.nodes.length, 1);
+  const { ROLE_COLORS } = await import('../pythagoras/palette.js');
+  assert(fills.includes(ROLE_COLORS.dark[roleAH].fill));
+  stop();
+  console.log('Stage colors checked.');
+}

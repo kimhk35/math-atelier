@@ -1,5 +1,9 @@
 import { altitude, bhaskara, euclid, garfield, geometry, gugu, pieceAt, svgElement } from './diagram.js';
 import { idOf } from './elements.js';
+import { ROLE_COLORS } from './palette.js';
+
+// 상영관 대표 증명(도감에서 '움직여 보기'가 되는 증명)
+export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16'];
 
 const palette = ['#76e1c8', '#ffc781', '#a8c8ff', '#eba5ba', '#c1d38b', '#c9b7ee', '#80cfe5', '#f1d77e'];
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -10,7 +14,12 @@ const distance = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const lengthSquared = (p, q) => distance(p, q) ** 2;
 const compact = (x) => Number(x.toFixed(3));
 const points = (p, names) => Array.from(names, (n) => p[n]);
-const face = (pts, ink = 0, opacity = 0.48) => ({ kind: 'polygon', pts, ink, opacity });
+const face = (pts, ink = 0, opacity = 0.48, role) => ({ kind: 'polygon', pts, ink, opacity, role });
+const note = (at, text = '넓이 그대로') => ({ kind: 'text', pts: [at], text, note: true });
+const centroid = (pts) => pts.reduce((a, v) => a.map((n, j) => n + v[j] / pts.length), [0, 0]);
+// 직각 꼭짓점 R에서 뻗은 두 변 RX, RY 가운데 짧은 쪽이 a (역할 판정과 같은 약속)
+const legRoles = (p, R, X, Y) =>
+  distance(p[R], p[X]) <= distance(p[R], p[Y]) ? { [X]: 'a', [Y]: 'b' } : { [X]: 'b', [Y]: 'a' };
 const line = (pts, ink = 0) => ({ kind: 'polyline', pts, ink });
 const outline = (p, names, ink) => line(points(p, names + names[0]), ink);
 
@@ -113,6 +122,7 @@ export function sceneFormula(r, n, d) {
 }
 
 function altitudeFrame(p, scene, t) {
+  const leg = legRoles(p, 'H', 'A', 'B');
   if (scene === 0) return [line([p.H, between(p.H, p.C, t)])];
   if (scene === 1) {
     return [
@@ -132,33 +142,48 @@ function altitudeFrame(p, scene, t) {
           (v, j) => pivot[j] + scale * (along * v + (delta[j] - along * v) * Math.cos(t * Math.PI)),
         );
       });
-      return face(projected, i, 0.48);
+      return face(projected, i, 0.48, i === 0 ? leg.A : leg.B);
     });
   }
   return [
-    face(points(p, 'AHC'), 0, 0.28),
-    face(points(p, 'BHC'), 1, 0.28),
+    face(points(p, 'AHC'), 0, 0.28, leg.A),
+    face(points(p, 'BHC'), 1, 0.28, leg.B),
     line([p.A, between(p.A, p.C, during(t, 0, 0.5))]),
     line([p.C, between(p.C, p.B, during(t, 0.5, 1))], 1),
+    // 르장드르는 넓이 이동이 아니라 두 식의 합: 빗변 위 두 조각이 합쳐진다
+    ...(t >= 0.97 ? [note(centroid(points(p, 'AHB')), 'AC + CB = AB')] : []),
   ];
 }
 
 function euclidFrame(p, scene, t) {
+  const leg = legRoles(p, 'H', 'A', 'B');
   if (scene === 0) return [line([p.H, between(p.H, p.L, t)])];
   if (scene === 1)
     return [
       face(
         points(p, 'HAC').map((v) => turn(v, p.A, (-t * Math.PI) / 2)),
         0,
+        0.48,
+        leg.A,
       ),
       face(
         points(p, 'HBK').map((v) => turn(v, p.B, (t * Math.PI) / 2)),
         1,
+        0.48,
+        leg.B,
       ),
     ];
-  return ['AGFH', 'AMLC', 'HBDE', 'MBKL'].map((names, i) =>
-    face(points(p, names), Math.floor(i / 2), 0.15 + 0.48 * during(t, i * 0.18, 0.44 + i * 0.18)),
-  );
+  return [
+    ...['AGFH', 'AMLC', 'HBDE', 'MBKL'].map((names, i) =>
+      face(
+        points(p, names),
+        Math.floor(i / 2),
+        0.15 + 0.48 * during(t, i * 0.18, 0.44 + i * 0.18),
+        i < 2 ? leg.A : leg.B,
+      ),
+    ),
+    ...(t >= 0.97 ? [note(between(p.A, p.K, 0.5))] : []),
+  ];
 }
 
 function garfieldFrame(p, scene, t) {
@@ -175,11 +200,18 @@ function garfieldFrame(p, scene, t) {
     const ba = between(p.B, p.A, 0.13);
     const bc = between(p.B, p.C, (0.13 * side) / distance(p.C, p.B));
     const corner = ba.map((v, i) => v + bc[i] - p.B[i]);
-    return [face(points(p, 'AHB'), 0, 0.23), face(pieceAt(transform, t), 0), line([ba, corner, bc], 1)];
+    return [
+      face(points(p, 'AHB'), 0, 0.23, 'tri'),
+      face(pieceAt(transform, t), 0, 0.48, 'tri'),
+      line([ba, corner, bc], 1),
+    ];
   }
-  return ['AHB', 'BCD', 'ABC'].map((s, i) =>
-    face(points(p, s), i === 2 ? 1 : 0, 0.15 + 0.45 * during(t, i * 0.25, 0.5 + i * 0.25)),
-  );
+  return [
+    ...['AHB', 'BCD', 'ABC'].map((s, i) =>
+      face(points(p, s), i === 2 ? 1 : 0, 0.15 + 0.45 * during(t, i * 0.25, 0.5 + i * 0.25), i === 2 ? 'c' : 'tri'),
+    ),
+    ...(t >= 0.97 ? [note(centroid(points(p, 'ABC')))] : []),
+  ];
 }
 
 function guguFrame(p, scene, t) {
@@ -187,19 +219,21 @@ function guguFrame(p, scene, t) {
   if (scene === 0) {
     const center = between(p.A, p.C, 0.5);
     const completed = Math.min(3, Math.floor(3 * t));
-    const shapes = corners.slice(0, completed + 1).map((s, i) => face(points(p, s), i));
+    const shapes = corners.slice(0, completed + 1).map((s, i) => face(points(p, s), i, 0.48, 'tri'));
     if (completed < 3) {
       const partial = 3 * t - completed;
       shapes.push(
         face(
           points(p, corners[completed]).map((v) => turn(v, center, (partial * Math.PI) / 2)),
           completed + 1,
+          0.48,
+          'tri',
         ),
       );
     }
     return shapes;
   }
-  if (scene === 1) return [face(points(p, 'PQRS'), 0, 0.2 + 0.42 * t), outline(p, 'PQRS', 1)];
+  if (scene === 1) return [face(points(p, 'PQRS'), 0, 0.2 + 0.42 * t, 'c'), outline(p, 'PQRS', 1)];
   const a = p.P[0],
     b = p.S[1],
     s = p.B[0];
@@ -214,6 +248,7 @@ function guguFrame(p, scene, t) {
       points(p, names).map(([x, y]) => [x + shifts[i][0] * t, y + shifts[i][1] * t]),
       i,
       0.66,
+      'tri',
     ),
   );
   return [
@@ -226,6 +261,7 @@ function guguFrame(p, scene, t) {
       ],
       0,
       0.45 * t,
+      'a',
     ),
     face(
       [
@@ -236,6 +272,7 @@ function guguFrame(p, scene, t) {
       ],
       1,
       0.45 * t,
+      'b',
     ),
     ...moving,
     ...(t > 0.83
@@ -244,16 +281,23 @@ function guguFrame(p, scene, t) {
           { kind: 'text', pts: [[(a + s) / 2, (a + s) / 2]], text: 'b²', light: true },
         ]
       : []),
+    ...(t >= 0.97 ? [note([(a + s) / 2, (a + s) / 2 + (s - a) * 0.28])] : []),
   ];
 }
 
 function bhaskaraFrame(p, scene, t) {
-  if (scene === 2) return [outline(p, 'PQRS', 1), outline(p, 'HGEF', 0), outline(p, 'ABCD', 2)];
+  if (scene === 2)
+    return [
+      outline(p, 'PQRS', 1),
+      outline(p, 'HGEF', 0),
+      outline(p, 'ABCD', 2),
+      ...(t >= 0.97 ? [note(between(p.A, p.C, 0.5))] : []),
+    ];
   const triangles = scene === 0 ? ['ABP', 'BCQ', 'CDR', 'DAS'] : ['ABH', 'BCG', 'CDE', 'DAF'];
   return [
     outline(p, scene === 0 ? 'PQRS' : 'ABCD', 1),
-    face(points(p, scene === 0 ? 'ABCD' : 'HGEF'), 0, 0.3),
-    ...triangles.map((s, i) => face(points(p, s), 1, 0.1 + 0.52 * during(t, i / 5, (i + 2) / 5))),
+    face(points(p, scene === 0 ? 'ABCD' : 'HGEF'), 0, 0.3, scene === 0 ? 'c' : undefined),
+    ...triangles.map((s, i) => face(points(p, s), 1, 0.1 + 0.52 * during(t, i / 5, (i + 2) / 5), 'tri')),
   ];
 }
 
@@ -269,7 +313,13 @@ export function sceneShapes(id, d, scene, fraction) {
   if (frames[id]) return frames[id](d.points, scene, t);
   if (!d.pieces) return [];
   const progress = scene === 1 ? t : scene === 0 ? 0 : 1;
-  return d.pieces.flatMap((piece, i) => {
+  const all = d.pieces.flatMap((piece) => piece.to);
+  // 조각 번호와 겹치지 않게 빗변 정사각형 바깥 아래쪽에 쓴다
+  const xs = all.map((v) => v[0]),
+    ys = all.map((v) => v[1]);
+  const below = [(Math.min(...xs) + Math.max(...xs)) / 2, Math.max(...ys) + (Math.max(...ys) - Math.min(...ys)) * 0.1];
+  const tail = scene === 2 && t >= 0.97 ? [note(below)] : [];
+  return [...d.pieces.flatMap((piece, i) => {
     const pts = pieceAt(piece, progress);
     const centroid = pts.reduce((a, v) => a.map((n, j) => n + v[j] / pts.length), [0, 0]);
     return [
@@ -277,13 +327,33 @@ export function sceneShapes(id, d, scene, fraction) {
       face(pts, i, 0.82),
       { kind: 'text', pts: [centroid], ink: i, text: piece.label },
     ];
-  });
+  }), ...tail];
 }
 
 function paint(panel, map, shapes) {
   const nodes = shapes.map((shape) => {
-    const color = palette[shape.ink % palette.length];
+    const rc = ROLE_COLORS.dark;
+    const color = shape.role ? (shape.role === 'tri' ? rc.tri : rc[shape.role].fill) : palette[shape.ink % palette.length];
+    const edge = shape.role ? (shape.role === 'tri' ? rc.neutral : rc[shape.role].edge) : color;
     const mapped = shape.pts.map(map);
+    if (shape.note)
+      return svgElement(
+        'text',
+        {
+          x: mapped[0][0],
+          y: mapped[0][1],
+          fill: '#fff5df',
+          stroke: '#12343b',
+          'stroke-width': 4,
+          'paint-order': 'stroke',
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          'font-weight': '700',
+          'font-size': 16,
+          class: 'scene-note',
+        },
+        shape.text,
+      );
     if (shape.kind === 'text')
       return svgElement(
         'text',
@@ -301,8 +371,8 @@ function paint(panel, map, shapes) {
     const node = svgElement(shape.kind, {
       points: mapped.map((v) => v.join(' ')).join(' '),
       fill: shape.kind === 'polygon' ? color : 'none',
-      'fill-opacity': shape.opacity ?? 0,
-      stroke: color,
+      'fill-opacity': (shape.opacity ?? 0) * (shape.role === 'tri' ? 0.55 : 1),
+      stroke: edge,
       'stroke-width': shape.kind === 'polygon' ? 1.25 : 3,
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
@@ -350,5 +420,31 @@ export function sceneIllustration(r, d, n, compactView = false) {
       if (updateMotion) updateMotion(t);
       else svg.style.setProperty('--scene-trace', String(1 - eased(t)));
     },
+  };
+}
+
+// 도감 그림 자리에서 한 장면을 2.4초 동안 움직여 보인다. 움직임 줄이기 설정이면 바로 끝 장면.
+export function playScene(container, record, n, { reduce = false } = {}) {
+  const illustration = sceneIllustration(record, stageDrawing(record), n);
+  container.replaceChildren(illustration.svg);
+  if (reduce || typeof requestAnimationFrame !== 'function') {
+    illustration.update(1);
+    return () => {};
+  }
+  let handle = 0,
+    start = 0,
+    stopped = false;
+  illustration.update(0);
+  const tick = (now) => {
+    if (stopped) return;
+    if (!start) start = now;
+    const t = Math.min(1, (now - start) / 2400);
+    illustration.update(t);
+    if (t < 1) handle = requestAnimationFrame(tick);
+  };
+  handle = requestAnimationFrame(tick);
+  return () => {
+    stopped = true;
+    cancelAnimationFrame(handle);
   };
 }

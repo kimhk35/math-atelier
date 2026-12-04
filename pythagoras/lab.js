@@ -33,6 +33,28 @@ import { recordRoles, rolesFor } from './roles.js';
 import { formulaNode } from './formula.js';
 import { linkSentence } from './linking.js';
 import { createClassMode } from './classroom.js';
+import { STAGE_IDS, playScene } from './stage-geometry.js';
+// 도감 그림 자리에서 상영관 장면을 움직여 보기
+let moving = false,
+  stopMotion = () => {};
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function playStep() {
+  stopMotion();
+  stopMotion = playScene($('proof-drawing'), readerRecord, step, { reduce: reduceMotion() });
+}
+function setMoving(value) {
+  moving = value;
+  const b = document.getElementById('motion-toggle');
+  if (b) {
+    b.textContent = value ? '원래 그림 보기' : '움직여 보기';
+    b.setAttribute('aria-pressed', String(value));
+  }
+  if (value) playStep();
+  else {
+    stopMotion();
+    stopMotion = () => {};
+  }
+}
 const classMode = createClassMode();
 // 수업 모드에서 밝은 배경을 고르면 그림도 밝은 배경용 색으로 그린다
 const boardDark = () => !(classMode.active && document.documentElement.dataset.classTheme === 'light');
@@ -413,6 +435,7 @@ function proofSvg() {
   });
 }
 function showDiagram() {
+  if (moving) return playStep();
   $('proof-drawing').replaceChildren(proofSvg());
   if (dialog.open) {
     modalSvg.replaceChildren(proofSvg());
@@ -618,6 +641,7 @@ function readerSource(r) {
   $('proof-source').replaceChildren(entry, intro, links);
 }
 function showReader(r, initialStep) {
+  setMoving(false);
   readerRecord = r;
   ratio = 0.62;
   labels = true;
@@ -640,11 +664,18 @@ function showReader(r, initialStep) {
   setStep(initialStep, false);
   proofNotebook($('proof-notebook'), r);
   const id = idOf(r);
-  const activities = [
-    link('#stage/' + id, '상영관에서 보기', 'solid action-link'),
+  const activities = [];
+  if (STAGE_IDS.includes(id)) {
+    const motion = button('움직여 보기', () => setMoving(!moving), 'solid');
+    motion.id = 'motion-toggle';
+    motion.setAttribute('aria-pressed', 'false');
+    activities.push(motion);
+  }
+  activities.push(
+    link('#stage/' + id, '상영관에서 보기', STAGE_IDS.includes(id) ? 'outline action-link' : 'solid action-link'),
     link('#challenge/' + id, '논증 도전', 'outline action-link'),
     link(comparisonLink(id), '다른 증명과 비교', 'outline action-link'),
-  ];
+  );
   if (puzzleId(id))
     activities.push(link('#puzzle/' + puzzleId(id), '이 분할로 퍼즐 풀기', 'outline action-link'));
   activities.push(button('빈 활동지', () => worksheet([r], { diagrams: [workDrawing()] }), 'outline'));
@@ -670,6 +701,7 @@ function showReader(r, initialStep) {
 function route() {
   if (!loaded) return;
   classMode.exit();
+  setMoving(false);
   const [hash, params = ''] = location.hash.slice(1).split('?'),
     p = new URLSearchParams(params);
   if (leaveRoom) {
