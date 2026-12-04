@@ -7,7 +7,7 @@ export function orbit(start) {
   }
   return values;
 }
-function isPrime(n) {
+export function isPrime(n) {
   if (n < 2) return false;
   for (let divisor = 2; divisor * divisor <= n; divisor++) {
     if (n % divisor === 0) return false;

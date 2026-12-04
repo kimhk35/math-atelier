@@ -20,3 +20,4 @@ a{color:var(--accent);text-underline-offset:4px}button,input{font:inherit}button
   #desk,#notebook{padding:1rem 0;border:0}.entries tr,figure{break-inside:avoid}.entries{font-size:10pt}.print-note{display:block;white-space:pre-wrap;min-height:5rem}h2,h3{break-after:avoid}
 }
 .tiles{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;margin:.2rem 0 .6rem}.tiles i{height:1.25rem;border:1px solid var(--accent);border-radius:2px}.tiles .easy{background:var(--accent)}.tiles .hard{background:repeating-linear-gradient(135deg,var(--paper) 0 3px,var(--accent) 3px 4px)}.mix-label{font-size:.95rem;font-weight:650}
+.challenge .claim{font-size:1.12rem;font-weight:700;border-inline-start:4px solid var(--accent);padding:.5rem .8rem;background:var(--tint)}.challenge .verdict:not(:empty){border-top:1px solid var(--line);margin-top:1rem;padding-top:.7rem}.trace{padding:.6rem;border:1px solid var(--line);border-radius:.65rem}form small{display:block;color:var(--sub)}

@@ -1,3 +1,4 @@
+import {repeatedSample, seedField, trace} from './repeat.mjs';
 import {zeno} from './zeno.mjs';
 import {playDoor, sameBirthday, matchesMyBirthday, birthdayTrial, groups} from './model.mjs';
 import {setup, bars} from './common.mjs';
@@ -16,7 +17,7 @@ function doors(panel, record) {
     panel.innerHTML='<p role="status">'+message+'</p><div class="doors">'+[0,1,2].map(d=>{
       const desc=stage==='done' ? (d===prize?'상품':'빈 문') : d===opened?'공개한 빈 문':d===picked?'내 선택':'닫힌 문';
       return '<button data-door="'+d+'" '+(stage==='pick'?'':'disabled')+' class="'+(d===(final??picked)?'chosen':'')+'"><span>'+(d+1)+'</span><small>'+desc+'</small></button>';
-    }).join('')+'</div><div class="actions">'+(stage==='decide'?'<button data-move="stay">그대로 유지</button><button class="primary" data-move="switch">다른 문으로 변경</button>':stage==='done'?'<button class="primary" data-restart>다시 한 판</button>':'')+'</div><details><summary>같은 조건에서 두 전략 비교하기</summary><p>각 판에 두 전략을 모두 적용합니다. 매번 상품과 첫 선택을 새로 정합니다.</p><label>실험 횟수 <select data-count><option>10</option><option>100</option><option selected>1000</option><option>10000</option></select></label> <button data-sim>두 전략 실험</button><div data-stats aria-live="polite"></div></details>';
+    }).join('')+'</div><div class="actions">'+(stage==='decide'?'<button data-move="stay">그대로 유지</button><button class="primary" data-move="switch">다른 문으로 변경</button>':stage==='done'?'<button class="primary" data-restart>다시 한 판</button>':'')+'</div><details><summary>같은 조건에서 두 전략 비교하기</summary><p>각 판에 두 전략을 모두 적용합니다. 매번 상품과 첫 선택을 새로 정합니다.</p><form data-batch>'+seedField+'<div class="actions"><label>실험 횟수 <select data-count><option>10</option><option>100</option><option selected>1000</option><option>10000</option></select></label> <button data-sim>두 전략 실험</button></div></form><div data-stats aria-live="polite"></div></details>';
     panel.querySelectorAll('[data-door]').forEach(button=>button.onclick=()=>{
       picked=Number(button.dataset.door);
       ({open:opened,other}=playDoor(prize,picked));
@@ -29,28 +30,29 @@ function doors(panel, record) {
     });
     const restart=panel.querySelector('[data-restart]');
     if(restart) restart.onclick=()=>{start();panel.querySelector('[data-door]').focus();};
-    panel.querySelector('[data-sim]').onclick=()=>{
+    panel.querySelector('[data-batch]').onsubmit=event=>{
+      event.preventDefault();
       const count=Number(panel.querySelector('[data-count]').value);
-      let stay=0;
-      for(let i=0;i<count;i++) if(doorNumber()===doorNumber()) stay++;
-      record(count+'판 모의실험','유지 '+pct(stay/count)+' / 변경 '+pct(1-stay/count));
-      panel.querySelector('[data-stats]').innerHTML=bars('유지 성공 '+stay+'회 ('+pct(stay/count)+')',100*stay/count)+bars('변경 성공 '+(count-stay)+'회 ('+pct(1-stay/count)+')',100*(1-stay/count),true)+'<p>처음부터 상품을 골랐을 때만 유지 전략이 이깁니다. 나머지 판은 변경 전략이 이깁니다. 이론상 승률은 각각 1/3과 2/3입니다.</p>';
+      const seed=event.currentTarget.elements.seed.valueAsNumber;
+      const {hits:stay,checkpoints}=repeatedSample(count,seed,random=>Math.floor(random()*3)===Math.floor(random()*3));
+      record(count+'판 / 재현 번호 '+seed,'유지 '+pct(stay/count)+' / 변경 '+pct(1-stay/count));
+      panel.querySelector('[data-stats]').innerHTML=bars('유지 성공 '+stay+'회 ('+pct(stay/count)+')',100*stay/count)+bars('변경 성공 '+(count-stay)+'회 ('+pct(1-stay/count)+')',100*(1-stay/count),true)+'<h3>유지 전략의 누적 승률</h3>'+trace(checkpoints,1/3)+'<p>처음부터 상품을 골랐을 때만 유지 전략이 이깁니다. 나머지 판은 변경 전략이 이깁니다. 이론상 승률은 각각 1/3과 2/3입니다.</p>';
     };
   }
   start();
 }
 function birthday(panel, record) {
-  panel.innerHTML='<form><div class="actions"><label for="people">학급 인원 (2~60)</label><input required type="number" id="people" min="2" max="60" value="23"></div><div class="actions"><label for="guess">내가 예상한 확률 (%)</label><input required type="number" id="guess" min="0" max="100" step="any" placeholder="0~100"><button class="primary">1000개 학급 실험</button></div></form><div class="result" aria-live="polite">인원과 예상 확률을 입력하면 비교 그래프가 나타납니다.</div>';
+  panel.innerHTML='<form>'+seedField+'<div class="actions"><label for="people">학급 인원 (2~60)</label><input required type="number" id="people" min="2" max="60" value="23"></div><div class="actions"><label for="guess">내가 예상한 확률 (%)</label><input required type="number" id="guess" min="0" max="100" step="any" placeholder="0~100"><button class="primary">1000개 학급 실험</button></div></form><div class="result" aria-live="polite">인원과 예상 확률을 입력하면 비교 그래프가 나타납니다.</div>';
   const form=panel.querySelector('form'), result=panel.querySelector('.result');
   form.onsubmit=e=>{
     e.preventDefault();
     const n=form.querySelector('#people').valueAsNumber, guess=form.querySelector('#guess').valueAsNumber;
-    let hits=0;
-    for(let i=0;i<1000;i++) if(birthdayTrial(n)) hits++;
+    const seed=form.elements.seed.valueAsNumber;
+    const {hits,checkpoints}=repeatedSample(1000,seed,random=>birthdayTrial(n,random));
     const theory=sameBirthday(n);
     const personal=matchesMyBirthday(n);
-    record('학급 '+n+'명 / 예상 '+guess+'%', '실험 '+pct(hits/1000)+' / 이론 '+pct(theory));
-    result.innerHTML='<p class="metric">'+n+'명씩 모인 1000개 학급 중 '+hits+'개 학급에서 생일이 겹쳤습니다.</p>'+bars('내 예상 '+guess+'%',guess)+bars('실험값 '+pct(hits/1000),hits/10,true)+bars('이론값 '+pct(theory),100*theory)+'<details><summary>내 생일을 기준으로 하면?</summary>'+bars('누구든 한 쌍이 같을 확률 '+pct(theory),100*theory)+bars('나와 같은 생일인 친구가 있을 확률 '+pct(personal),100*personal,true)+'<p>내 생일과는 친구 '+(n-1)+'명만 비교합니다. 누구든 한 쌍을 찾을 때는 반 전체의 조합을 살핍니다.</p></details><p>한 학급에서 비교할 수 있는 두 사람의 쌍은 ' +(n*(n-1)/2)+'개입니다. 이론값은 1에서 모든 생일이 서로 다를 확률을 뺀 값입니다.</p>';
+    record('번호 '+seed+' / 학급 '+n+'명 / 예상 '+guess+'%', '실험 '+pct(hits/1000)+' / 이론 '+pct(theory));
+    result.innerHTML='<p class="metric">'+n+'명씩 모인 1000개 학급 중 '+hits+'개 학급에서 생일이 겹쳤습니다.</p>'+bars('내 예상 '+guess+'%',guess)+bars('실험값 '+pct(hits/1000),hits/10,true)+bars('이론값 '+pct(theory),100*theory)+'<h3>생일이 겹친 학급의 누적 비율</h3>'+trace(checkpoints,theory)+'<details><summary>내 생일을 기준으로 하면?</summary>'+bars('누구든 한 쌍이 같을 확률 '+pct(theory),100*theory)+bars('나와 같은 생일인 친구가 있을 확률 '+pct(personal),100*personal,true)+'<p>내 생일과는 친구 '+(n-1)+'명만 비교합니다. 누구든 한 쌍을 찾을 때는 반 전체의 조합을 살핍니다.</p></details><p>한 학급에서 비교할 수 있는 두 사람의 쌍은 ' +(n*(n-1)/2)+'개입니다. 이론값은 1에서 모든 생일이 서로 다를 확률을 뺀 값입니다.</p>';
   };
 }
 function mix(team,easy) {

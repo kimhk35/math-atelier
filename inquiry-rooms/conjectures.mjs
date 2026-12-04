@@ -1,3 +1,4 @@
+import {addChallenge} from './challenges.mjs';
 import {addRange} from './range.mjs';
 import {orbit, partitions, twins, properDivisors} from './model.mjs';
 import {setup, numberField, pills} from './common.mjs';
@@ -15,6 +16,7 @@ function numberExperiment(topic, label, min, max, step, initial, calculate) {
     form.onsubmit = event => { event.preventDefault(); update(true); };
     update(false);
     addRange(panel,topic,record);
+    addChallenge(panel,topic,record);
   };
 }
 function chart(values, peak) {

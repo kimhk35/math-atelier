@@ -10,7 +10,7 @@ export function attachNotebook(topic, title, prompt) {
   const key='atelier.inquiry.v1.'+topic;
   let book=read(key);
   const host=document.querySelector('#notebook');
-  host.innerHTML='<div class="notebook-head"><div><h2>탐구 기록장</h2><p></p></div><button type="button" class="print">활동지 인쇄</button></div><div class="entries"></div><label for="reflection">내가 발견한 규칙과 그 근거</label><textarea id="reflection" rows="3" maxlength="5000" placeholder="어떤 조건을 바꾸었나요? 두 결과를 근거로 설명해 보세요."></textarea><p class="persistence"></p><div class="print-note"></div>';
+  host.innerHTML='<div class="notebook-head"><div><h2>탐구 기록장</h2><p></p></div><div class="actions"><button type="button" class="export-note">기록 TXT 저장</button><button type="button" class="print">활동지 인쇄</button></div></div><div class="entries"></div><label for="reflection">내가 발견한 규칙과 그 근거</label><textarea id="reflection" rows="3" maxlength="5000" placeholder="어떤 조건을 바꾸었나요? 두 결과를 근거로 설명해 보세요."></textarea><p class="persistence"></p><div class="print-note"></div>';
   const intro=host.querySelector('.notebook-head p');
   intro.textContent=title+'에서 직접 실행한 최근 결과 20개를 비교할 수 있습니다.';
   const entries=host.querySelector('.entries');
@@ -41,6 +41,18 @@ export function attachNotebook(topic, title, prompt) {
     printNote.textContent=book.note || '탐구 질문　'+prompt+'\n\n내 설명\n\n\n';
   }
   note.oninput=()=>{book=read(key); book.note=note.value; printable(); persist();};
+  host.querySelector('.export-note').onclick=()=>{
+    const lines=[title+' 탐구 기록','',prompt,''];
+    for(const [i,row] of book.rows.entries()) lines.push((i+1)+'. '+row.condition,row.result,'');
+    lines.push('내가 발견한 규칙과 그 근거',book.note);
+    const file=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(file);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=title+' 탐구 기록.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
   host.querySelector('.print').onclick=()=>window.print();
   render(); printable();
   return (condition,result)=>{
