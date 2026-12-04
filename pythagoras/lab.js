@@ -1,6 +1,7 @@
 import {
   geometry,
   squares,
+  triangleRelation,
   altitude,
   euclid,
   bhaskara,
@@ -9,8 +10,11 @@ import {
   segmentChoices,
 } from './diagram.js';
 
+import { GROUP, el, link, sourceLink, button, copyUrl, idOf, groupText, address } from './elements.js';
+import { comparison, comparisonLink } from './compare.js';
+import { puzzleRoom, puzzleId, puzzleThumbnail } from './puzzle-room.js';
+import { proofNotebook, notesRoom, worksheet } from './notebook.js';
 const $ = (id) => document.getElementById(id);
-const GROUP = { A: '대수', G: '기하', Q: '사원수', D: '역학' };
 const GUIDES = {
   A1: {
     name: '닮음으로 빗변 나누기',
@@ -34,10 +38,7 @@ const STATUS = {
     '원전에서 특정한 길이나 배치를 관찰하는 예시입니다. 어떤 조건을 사용했는지 살펴보세요.',
   ],
   lemma: ['보조정리', '다음 증명에서 쓰는 넓이 관계를 먼저 보이는 항목입니다.'],
-  circular: [
-    '순환논증',
-    '원저자가 지적한 논리적 빈틈을 따라가며 결론이 어느 단계에 들어가는지 살펴보세요.',
-  ],
+  circular: ['순환논증', '원저자가 지적한 논리적 빈틈을 따라가며 결론이 어느 단계에 들어가는지 살펴보세요.'],
   repair: ['논증 점검', '원전의 논증을 검토한 뒤 독립적인 근거로 보완하는 과정을 담았습니다.'],
   premise: ['전제 점검', '사용한 원리와 그 전제가 어느 단계에 필요한지 확인해 보세요.'],
   extension: [
@@ -47,15 +48,7 @@ const STATUS = {
 };
 const ERIC = 'https://files.eric.ed.gov/fulltext/ED037335.pdf';
 const ARCHIVE = 'https://archive.org/details/in.ernet.dli.2015.84599';
-const SETS = [
-  'algebra-1',
-  'algebra-2',
-  'geometry-1',
-  'geometry-2',
-  'geometry-3',
-  'geometry-4',
-  'vectors',
-];
+const SETS = ['algebra-1', 'algebra-2', 'geometry-1', 'geometry-2', 'geometry-3', 'geometry-4', 'vectors'];
 const BUILTIN_TAGS = {
   A1: '르장드르 Legendre 수선 정사영 닮음',
   A36: '바스카라 Bhaskara 재배열',
@@ -71,33 +64,7 @@ const BUILTIN_TAGS = {
   G253: '주비산경 조상 구고현 구고도 중국',
   G256: '비유클리드 쌍곡기하',
 };
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text !== undefined) n.textContent = text;
-  return n;
-};
-const link = (url, text, cls = '') => {
-  const n = el('a', cls, text);
-  n.href = url;
-  return n;
-};
-const sourceLink = (url, text) => {
-  const n = link(url, text);
-  n.target = '_blank';
-  n.rel = 'noopener';
-  return n;
-};
-const button = (text, fn, cls = '') => {
-  const n = el('button', cls, text);
-  n.type = 'button';
-  n.addEventListener('click', fn);
-  return n;
-};
 const numberFormat = (x) => (Number.isInteger(x) ? String(x) : String(Number(x.toFixed(3))));
-const idOf = (r) => r.group + r.number;
-const groupText = (r) => GROUP[r.group] + ' ' + r.number + '번';
-const address = (id, step = 0) => '#proof/' + id + (step ? '?step=' + (step + 1) : '');
 let records = [],
   byId = new Map(),
   group = '',
@@ -114,6 +81,7 @@ let readerRecord = null,
   whichPanel = -1,
   motion = { selection: '', fraction: 0 },
   loaded = false;
+let leaveRoom = null;
 let saved;
 try {
   saved = new Set(JSON.parse(localStorage.getItem('atelier-pythagoras-saved-v1') || '[]'));
@@ -159,26 +127,58 @@ dialog.addEventListener('click', (event) => {
 function hero() {
   const a = Number($('side-a').value),
     b = Number($('side-b').value);
+  const experiment = $('angle-experiment').open;
+  const degrees = experiment ? Number($('angle-input').value) : 90;
+  const { sign, cSquared } = triangleRelation(a, b, degrees);
+  const leg = degrees === 90 ? '직각변' : '변';
+  document.querySelectorAll('.leg-word').forEach((n) => {
+    n.textContent = leg;
+  });
+  $('side-a').setAttribute('aria-label', leg + ' a의 길이');
+  $('side-b').setAttribute('aria-label', leg + ' b의 길이');
   $('a-out').textContent = numberFormat(a);
   $('b-out').textContent = numberFormat(b);
-  $('hero-drawing').replaceChildren(squares(a, b));
+  $('hero-prompt').textContent = experiment
+    ? '두 변을 고정하고 끼인각을 바꾸면 맞은편 정사각형의 넓이는 어떻게 달라질까요?'
+    : '직각을 낀 두 변에 그린 정사각형은 빗변 위의 정사각형을 어떻게 채울까요?';
+  $('triangle-name').textContent = degrees === 90 ? '직각삼각형' : '끼인각 ' + degrees + '°';
+  $('angle-value').textContent = degrees + '°';
+  const feedback =
+    degrees === 90
+      ? '직각일 때 두 넓이의 합이 맞은편 정사각형의 넓이와 같습니다.'
+      : degrees < 90
+        ? '끼인각이 90°보다 작아서 맞은편 정사각형의 넓이가 두 넓이의 합보다 작습니다.'
+        : '끼인각이 90°보다 커서 맞은편 정사각형의 넓이가 두 넓이의 합보다 큽니다.';
+  const rounded = Math.abs(cSquared - Number(numberFormat(cSquared))) > 1e-7;
+  $('angle-result').textContent = feedback + (rounded ? ' c²는 소수 셋째 자리까지 표시합니다.' : '');
+  $('hero-drawing').replaceChildren(squares(a, b, degrees));
   const formula = el('div', 'eq-symbols'),
     values = el('div', 'eq-values');
   for (const [row, items] of [
     [formula, ['a²', 'b²', 'c²']],
-    [values, [a * a, b * b, a * a + b * b].map(numberFormat)],
+    [values, [a * a, b * b, cSquared].map(numberFormat)],
   ]) {
     row.append(
       el('span', 'a-ink', items[0]),
       el('span', '', '+'),
       el('span', 'b-ink', items[1]),
-      el('span', '', '='),
+      el('span', '', sign),
       el('span', 'c-ink', items[2]),
     );
   }
   $('hero-equation').setAttribute(
     'aria-label',
-    `a 제곱 더하기 b 제곱은 c 제곱입니다. 넓이의 합 ${a * a} 더하기 ${b * b}의 값은 ${a * a + b * b}입니다.`,
+    degrees +
+      '도. ' +
+      a * a +
+      ' 더하기 ' +
+      b * b +
+      '의 값은 ' +
+      (a * a + b * b) +
+      '입니다. 맞은편 정사각형의 넓이는 ' +
+      (rounded ? '약 ' : '') +
+      numberFormat(cSquared) +
+      '입니다.',
   );
   $('hero-equation').replaceChildren(formula, values);
 }
@@ -249,8 +249,7 @@ function filterRecords() {
     if ((group && r.group !== group) || (onlySaved && !saved.has(idOf(r)))) return false;
     if (id)
       return (
-        (id[1] === r.group.toLowerCase() || id[1] === GROUP[r.group]) &&
-        Number(id[2]) === Number(r.number)
+        (id[1] === r.group.toLowerCase() || id[1] === GROUP[r.group]) && Number(id[2]) === Number(r.number)
       );
     if (fig) return (r.figure.match(/\d+/g) || []).includes(fig[1]);
     if (/^\d+$/.test(term)) return Number(term) === Number(r.number);
@@ -437,7 +436,9 @@ function renderTools() {
     const input = el('select');
     input.setAttribute('aria-label', '옮길 조각');
     for (const piece of [null, ...pieces]) {
-      const title = piece ? piece.label + '번 조각' + (piece.flip ? ' 뒤집기' : '') : pieces.length + '개 함께 옮기기';
+      const title = piece
+        ? piece.label + '번 조각' + (piece.flip ? ' 뒤집기' : '')
+        : pieces.length + '개 함께 옮기기';
       const option = el('option', '', title);
       option.value = piece?.label || '';
       input.append(option);
@@ -575,6 +576,13 @@ function showReader(r, initialStep) {
   readerSource(r);
   renderTools();
   setStep(initialStep, false);
+  proofNotebook($('proof-notebook'), r);
+  const id = idOf(r);
+  const activities = [link(comparisonLink(id), '다른 증명과 비교', 'outline action-link')];
+  if (puzzleId(id))
+    activities.push(link('#puzzle/' + puzzleId(id), '이 분할로 퍼즐 풀기', 'outline action-link'));
+  activities.push(button('빈 활동지', () => worksheet([r], { diagrams: [workDrawing()] }), 'outline'));
+  $('reader-activities').replaceChildren(...activities);
   const pool = lastList && matches.includes(r) ? matches : records;
   const k = pool.indexOf(r),
     nb = [];
@@ -597,9 +605,47 @@ function route() {
   if (!loaded) return;
   const [hash, params = ''] = location.hash.slice(1).split('?'),
     p = new URLSearchParams(params);
+  if (leaveRoom) {
+    leaveRoom();
+    leaveRoom = null;
+  }
+  const room = $('workroom');
+  room.hidden = true;
+  const [kind, first, second] = hash.split('/');
+  if (['compare', 'puzzle', 'notes'].includes(kind)) {
+    $('overview').hidden = true;
+    $('reader').hidden = true;
+    room.hidden = false;
+    readerRecord = null;
+    const left = byId.has(first?.toUpperCase()) ? first.toUpperCase() : 'A1';
+    if (kind === 'compare') {
+      const other = byId.has(second?.toUpperCase()) ? second.toUpperCase() : 'G33';
+      const right = other === left ? (left === 'G33' ? 'A1' : 'G33') : other;
+      comparison(room, { records, byId, guides: GUIDES, statuses: STATUS }, left, right, p);
+    } else if (kind === 'puzzle') {
+      leaveRoom = puzzleRoom(
+        room,
+        byId,
+        puzzleId(first?.toUpperCase()) || 'G16',
+        p.get('mode') === 'turn' ? 'turn' : 'place',
+      );
+    } else notesRoom(room, records);
+    document.title = $('work-title').textContent + ' | 피타고라스 정리 탐구실';
+    window.scrollTo(0, 0);
+    $('work-title').focus({ preventScroll: true });
+    return;
+  }
   const match = hash.match(/^proof\/([AGQD]\d+)$/i);
   if (match && byId.has(match[1].toUpperCase())) {
     showReader(byId.get(match[1].toUpperCase()), Math.max(0, (Number(p.get('step')) || 1) - 1) | 0);
+    if (p.get('note') === '1') {
+      const note = $('proof-notebook').querySelector('details');
+      note.open = true;
+      requestAnimationFrame(() => {
+        $('proof-notebook').scrollIntoView({ block: 'start' });
+        note.querySelector('textarea').focus({ preventScroll: true });
+      });
+    }
     return;
   }
   readerRecord = null;
@@ -616,6 +662,25 @@ function route() {
     requestAnimationFrame(() => $('catalog').scrollIntoView({ block: 'start' }));
   } else {
     renderCatalog();
+    if (hash === 'angle') {
+      for (const [key, field] of [
+        ['a', 'side-a'],
+        ['b', 'side-b'],
+        ['degrees', 'angle-input'],
+      ]) {
+        const input = $(field);
+        const value = Number(p.get(key));
+        if (p.has(key) && Number.isFinite(value)) {
+          const step = Number(input.step);
+          input.value = Math.max(
+            Number(input.min),
+            Math.min(Number(input.max), Math.round(value / step) * step),
+          );
+        }
+      }
+      $('angle-experiment').open = true;
+      hero();
+    }
     if (hash === 'sources') {
       $('sources').querySelector('details').open = true;
       requestAnimationFrame(() => $('sources').scrollIntoView());
@@ -653,20 +718,31 @@ $('pin').addEventListener('click', () => {
   } catch {}
   renderPin();
 });
-$('copy-link').addEventListener('click', async () => {
-  const url = location.href;
-  try {
-    await navigator.clipboard.writeText(url);
-    $('copy-link').textContent = '복사 완료';
-  } catch {
-    window.prompt('이 항목의 주소를 복사하세요.', url);
-  }
-});
+$('copy-link').addEventListener('click', (event) => copyUrl(event.currentTarget));
 $('side-a').addEventListener('input', hero);
 $('side-b').addEventListener('input', hero);
 document.querySelector('.skip').addEventListener('click', (e) => {
   e.preventDefault();
   $('main').focus();
+});
+$('angle-input').addEventListener('input', hero);
+for (const preset of document.querySelectorAll('[data-degrees]'))
+  preset.addEventListener('click', () => {
+    $('angle-input').value = preset.dataset.degrees;
+    hero();
+  });
+$('angle-share').addEventListener('click', (event) => {
+  const params = new URLSearchParams({
+    a: $('side-a').value,
+    b: $('side-b').value,
+    degrees: $('angle-input').value,
+  });
+  const url = new URL('#angle?' + params, location.href).href;
+  copyUrl(event.currentTarget, url);
+});
+$('angle-experiment').addEventListener('toggle', () => {
+  if (!$('angle-experiment').open) $('angle-input').value = 90;
+  hero();
 });
 window.addEventListener('hashchange', route);
 hero();
@@ -682,9 +758,7 @@ async function initialize() {
   const order = Object.keys(GROUP);
   records = groups
     .flat()
-    .sort(
-      (a, b) => order.indexOf(a.group) - order.indexOf(b.group) || Number(a.number) - Number(b.number),
-    );
+    .sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || Number(a.number) - Number(b.number));
   for (const r of records) {
     const id = idOf(r);
     r.search = normalize(
@@ -705,10 +779,14 @@ async function initialize() {
   $('catalog-intro').textContent =
     '대수부터 역학까지 원전에 번호가 붙은 ' + records.length + '개 항목을 찾아보세요.';
   featured();
+  $('puzzle-preview').replaceChildren(puzzleThumbnail(byId.get('G16').drawing.pieces));
+  $('compare-preview').replaceChildren(geometry(euclid(0.45), '두 직사각형', { mini: true, dark: true }));
   loaded = true;
   route();
+  delete document.documentElement.dataset.opening;
 }
 initialize().catch(() => {
+  delete document.documentElement.dataset.opening;
   $('load-error').hidden = false;
   $('load-error').append(
     document.createTextNode('증명 목록을 불러오지 못했습니다. '),

@@ -80,8 +80,7 @@ function area(points, keys) {
     ) / 2
   );
 }
-const near = (a, b) =>
-  assert(Math.abs(a - b) < 1e-8 * Math.max(1, Math.abs(a), Math.abs(b)), a + ' ≠ ' + b);
+const near = (a, b) => assert(Math.abs(a - b) < 1e-8 * Math.max(1, Math.abs(a), Math.abs(b)), a + ' ≠ ' + b);
 // Some source plates are rounded to three decimal places when digitized.
 for (const [id, left, right] of [
   ['G59', ['ANOLBP'], ['ANC', 'BKL', 'ACOKBP']],
@@ -135,7 +134,9 @@ for (const row of byId.values()) {
       const projected = lengths(pieceAt(piece, fraction));
       for (const [i, edge] of projected.entries()) {
         const next = (i + 1) % projected.length;
-        const deltaZ = piece.flip ? (piece.from[i][1] - piece.from[next][1]) * Math.sin(Math.PI * fraction) : 0;
+        const deltaZ = piece.flip
+          ? (piece.from[i][1] - piece.from[next][1]) * Math.sin(Math.PI * fraction)
+          : 0;
         near(Math.hypot(edge, deltaZ), original[i]);
       }
     }
@@ -144,3 +145,116 @@ for (const row of byId.values()) {
 assert.equal(byId.get('G16').drawing.pieces.length, 5);
 assert.equal(byId.get('G19').drawing.pieces.length, 8);
 assert.equal(byId.get('G62').drawing.pieces.length, 7);
+
+const { triangleRelation } = await import('../pythagoras/diagram.js');
+const {
+  PUZZLES,
+  TURN_STEP,
+  angleGap,
+  alignmentHint,
+  area: polygonArea,
+  boardLayout,
+  makePuzzle,
+  puzzleId,
+  validPlacements,
+  verdict,
+} = await import('../pythagoras/puzzle-math.js');
+const { ratioParameter, PAIRS } = await import('../pythagoras/compare.js');
+const { notebookStore } = await import('../pythagoras/notebook.js');
+
+for (const a of [1, 3, 8.5])
+  for (const b of [1, 4, 9])
+    for (const degrees of [30, 60, 89, 90, 91, 120, 150]) {
+      const { angle, cSquared, sum, sign } = triangleRelation(a, b, degrees);
+      near(cSquared, (a - b * Math.cos(angle)) ** 2 + (b * Math.sin(angle)) ** 2);
+      if (sign === '=') near(cSquared, sum);
+      else assert(sign === '>' ? sum > cSquared : sum < cSquared);
+      assert(squares(a, b, degrees).nodes.length > 5);
+    }
+for (const k of [0.25, 0.45, 0.75, 0.9, 1]) {
+  const length = (p, a, b) => Math.hypot(p[a][0] - p[b][0], p[a][1] - p[b][1]);
+  for (const [code, build] of [
+    ['A1', altitude],
+    ['G33', euclid],
+    ['G231', garfield],
+    ['A36', bhaskara],
+  ]) {
+    const p = build(ratioParameter(code, k)).points;
+    const legs = [length(p, 'H', 'A'), length(p, 'H', 'B')].sort((x, y) => x - y);
+    near(legs[0] / legs[1], k);
+  }
+}
+for (const pair of PAIRS) assert(pair.ids.every((x) => byId.has(x)));
+assert.equal(PUZZLES.length, 14);
+assert.equal(puzzleId('G6'), 'G7');
+assert.deepEqual(byId.get('G6').drawing.pieces, byId.get('G7').drawing.pieces);
+let counted = 0;
+for (const id of PUZZLES) {
+  const r = byId.get(id);
+  const m = makePuzzle(r.drawing.pieces);
+  const square = r.drawing.points;
+  near(m.totalArea, Math.hypot(square.A[0] - square.B[0], square.A[1] - square.B[1]) ** 2);
+  near(
+    m.parts.reduce((sum, p) => sum + polygonArea(p.from), 0),
+    m.totalArea,
+  );
+  const solved = [];
+  for (const p of m.parts) {
+    assert.equal(verdict(m, p.label, p.label, 0, false, 'place'), 'fit');
+    const discrete = Math.round(p.angle / TURN_STEP) * TURN_STEP;
+    assert.equal(verdict(m, p.label, p.label, discrete, !!p.flip, 'turn'), 'fit', id + ' piece ' + p.label);
+    const valid = m.solutions.get(p.label).get(p.label);
+    assert(valid.some((v) => v.flip === !!p.flip && angleGap(v.angle, p.angle) < 1e-4));
+    for (const flip of [false, true]) {
+      for (const angle of [0, 0.5, 2.8]) {
+        const move = alignmentHint(valid, angle, flip);
+        assert.equal(
+          verdict(m, p.label, p.label, angle + move.turns * TURN_STEP, move.flip ? !flip : flip, 'turn'),
+          'fit',
+        );
+      }
+    }
+    solved.push([p.label, p.label]);
+    counted++;
+  }
+  assert.equal(validPlacements(m, [...solved, ...solved, ['unknown', 'x']]).size, m.parts.length);
+  for (const vertical of [true, false]) {
+    const l = boardLayout(m, vertical);
+    for (const [layer, points] of [
+      [0, m.parts.flatMap((p) => p.from)],
+      [1, m.slots.flatMap((s) => s.points)],
+    ]) {
+      for (const p of points) {
+        const [x, y] = l.map(layer, p);
+        assert(x >= 0 && x <= l.width && y >= 0 && y <= l.height);
+      }
+    }
+  }
+}
+const reflected = makePuzzle(byId.get('G24').drawing.pieces);
+assert.equal(verdict(reflected, '1', '1', 0, false, 'turn'), 'flip');
+const distinct = makePuzzle(byId.get('G16').drawing.pieces);
+assert(distinct.slots.some((s) => verdict(distinct, '1', s.key, 0, false, 'place') === 'shape'));
+const memory = new Map();
+const disk = {
+  getItem: (k) => memory.get(k) || null,
+  setItem: (k, v) => memory.set(k, v),
+  removeItem: (k) => memory.delete(k),
+};
+const tabA = notebookStore(disk),
+  tabB = notebookStore(disk);
+assert(tabA.write('G16', 'finding', '넓이가 같다'));
+assert(tabB.write('G16', 'reason', '같은 조각을 옮겼다'));
+assert.equal(tabA.read('G16').reason, '같은 조각을 옮겼다');
+assert.equal(tabB.read('G16').finding, '넓이가 같다');
+tabA.write('G16', 'finding', '');
+tabA.write('G16', 'reason', '');
+assert.equal(memory.size, 0);
+const noDisk = notebookStore();
+assert.equal(noDisk.write('G16', 'reason', '임시 기록'), false);
+assert.equal(noDisk.read('G16').reason, '임시 기록');
+console.log(
+  '14 distinct dissections and ' +
+    counted +
+    ' playable pieces checked in both modes. All angle relationships and notebook checks passed.',
+);

@@ -44,10 +44,7 @@ function project(vertices, w, h, pad) {
     dx = Math.max(...xx) - left,
     dy = Math.max(...yy) - top;
   const scale = Math.min((w - 2 * pad) / (dx || 1), (h - 2 * pad) / (dy || 1));
-  return ([x, y]) => [
-    (w - dx * scale) / 2 + (x - left) * scale,
-    (h - dy * scale) / 2 + (y - top) * scale,
-  ];
+  return ([x, y]) => [(w - dx * scale) / 2 + (x - left) * scale, (h - dy * scale) / 2 + (y - top) * scale];
 }
 function nearSegment(p, a, b) {
   const dx = b[0] - a[0],
@@ -377,15 +374,22 @@ function outside(p, q) {
     dy = q[1] - p[1];
   return [p, q, [q[0] + dy, q[1] - dx], [p[0] + dy, p[1] - dx]];
 }
-export function squares(a, b) {
+export function triangleRelation(a, b, degrees) {
+  const angle = (degrees * Math.PI) / 180;
+  const sum = a * a + b * b;
+  const cSquared = degrees === 90 ? sum : sum - 2 * a * b * Math.cos(angle);
+  return { angle, sum, cSquared, sign: degrees === 90 ? '=' : degrees < 90 ? '>' : '<' };
+}
+export function squares(a, b, degrees = 90) {
+  const { angle } = triangleRelation(a, b, degrees);
   const h = [0, 0],
     x = [a, 0],
-    y = [0, b];
+    y = degrees === 90 ? [0, b] : [b * Math.cos(angle), b * Math.sin(angle)];
   const polys = [outside(h, x), outside(y, h), outside(x, y)];
   const w = 480,
     v = 258,
     scale = project(polys.flat(), w, v, 16);
-  const svg = svgRoot(w, v, '직각변 a와 b 위의 정사각형과 빗변 c 위의 정사각형');
+  const svg = svgRoot(w, v, '변 a와 b 사이의 각 ' + degrees + '도와 세 변에 그린 정사각형');
   const fill = ['#b17c43', '#439f8e', '#6285b3'],
     edge = ['#ffce8d', '#8ce9d1', '#bbd3f8'];
   polys.forEach((points, i) => {
@@ -403,11 +407,18 @@ export function squares(a, b) {
   });
   polygon(svg, [h, x, y].map(scale), '#ecf3e0', '#f2f0d2', 0.95);
   const rr = Math.min(a, b) * 0.18;
-  const right = [
-    [rr, 0],
-    [rr, rr],
-    [0, rr],
-  ].map(scale);
+  const right = (
+    degrees === 90
+      ? [
+          [rr, 0],
+          [rr, rr],
+          [0, rr],
+        ]
+      : Array.from({ length: 19 }, (_, i) => [
+          rr * Math.cos((angle * i) / 18),
+          rr * Math.sin((angle * i) / 18),
+        ])
+  ).map(scale);
   svg.append(
     svgElement('polyline', {
       points: pointString(right),

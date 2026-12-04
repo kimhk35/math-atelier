@@ -1,0 +1,860 @@
+.angle-experiment {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  max-width: 365px;
+  padding-top: 0.65rem;
+  font-size: 0.95rem;
+}
+.angle-experiment summary,
+.note-editor summary,
+.compare-question summary,
+.proof-picker summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 700;
+}
+.angle-experiment[open] summary {
+  margin-bottom: 0.6rem;
+}
+.angle-experiment label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 650;
+}
+.angle-experiment input {
+  width: 100%;
+  accent-color: var(--teal);
+}
+.angle-experiment button {
+  font-size: 0.88rem;
+  min-height: 34px;
+  padding: 0.2rem 0.65rem;
+  margin: 0.4rem 0;
+}
+.angle-experiment p {
+  color: var(--sub);
+  line-height: 1.6;
+}
+.practice-start {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 0 1.25rem;
+}
+.practice-card {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 0.8rem 1.1rem;
+}
+.practice-card:hover,
+.journal-card:hover {
+  border-color: var(--teal);
+}
+.practice-art {
+  display: grid;
+  place-items: center;
+  height: 76px;
+  background: var(--board);
+  border-radius: 9px;
+}
+.practice-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.practice-card strong {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: -0.045em;
+}
+.practice-card small {
+  display: block;
+  color: var(--sub);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.workroom {
+  padding-block: clamp(1.4rem, 4vw, 3.4rem);
+  min-height: 65vh;
+}
+.room-heading,
+.room-actions,
+.reader-activities,
+.compare-stages,
+.turn-tools,
+.puzzle-secondary,
+.mode-links,
+.paper-actions,
+.pair-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.room-heading {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+}
+.room-heading h1 {
+  font: 800 clamp(2rem, 4.2vw, 3.65rem)/1.2 var(--serif);
+  letter-spacing: -0.07em;
+}
+.work-intro {
+  color: var(--sub);
+  margin: 0.65rem 0 1.25rem;
+  max-width: 66ch;
+  line-height: 1.7;
+}
+.workroom input,
+.workroom select,
+.workroom textarea,
+.note-editor textarea,
+.paper-modal button {
+  font: inherit;
+}
+.workroom select,
+.workroom input[type='search'],
+.note-editor textarea {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.45rem 0.7rem;
+  min-height: 43px;
+  min-width: 0;
+  width: 100%;
+}
+.workroom select {
+  appearance: none;
+  padding-right: 2.1rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--sub) 50%),
+    linear-gradient(135deg, var(--sub) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 52%,
+    calc(100% - 12px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.workroom select:focus-visible,
+.note-editor textarea:focus-visible,
+.paper-modal button:focus-visible {
+  outline: 3px solid #d99a42;
+  outline-offset: 2px;
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  font-weight: 650;
+  color: var(--ink);
+  min-width: 0;
+}
+.field select,
+.field textarea {
+  font-weight: 450;
+}
+.reader-activities {
+  margin: 1.05rem 0;
+}
+.action-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.note-editor,
+.journal-card,
+.compare-question,
+.compare-card,
+.puzzle-tools {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+}
+.note-editor {
+  padding: 0.85rem 1.15rem;
+  margin: 1rem 0;
+}
+.note-editor .work-intro {
+  margin: 0.5rem 0;
+}
+.note-editor summary small {
+  margin-left: 0.75rem;
+  color: var(--sub);
+  font-weight: 500;
+}
+.note-fields,
+.journal-list {
+  display: grid;
+  gap: 1rem;
+}
+.note-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.note-editor textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+.note-status {
+  font-size: 0.88rem;
+  color: var(--sub);
+  margin: 0.3rem 0;
+}
+.note-status:empty {
+  display: none;
+}
+.journal-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+}
+.journal-card {
+  padding: 1.1rem;
+  min-width: 0;
+}
+.journal-card h2 {
+  font-size: 1.3rem;
+  margin: 0.2rem 0 0.6rem;
+}
+.journal-card h2 a {
+  text-decoration: none;
+}
+.journal-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0.35rem 0;
+}
+.journal-card button {
+  margin-top: 0.6rem;
+}
+.pair-links {
+  margin: 1rem 0;
+}
+.pair-links a,
+.mode-links a {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 625;
+}
+.pair-links a[aria-current='true'],
+.mode-links a[aria-current='true'] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--paper);
+}
+.comparison-tools,
+.puzzle-choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.4rem;
+  margin: 0.8rem 0 1rem;
+  flex-wrap: wrap;
+}
+.comparison-tools {
+  padding: 0.7rem 0.9rem;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.compare-stages b {
+  margin-right: 0.25rem;
+}
+.ratio-control {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+.ratio-control input {
+  width: clamp(90px, 12vw, 150px);
+  accent-color: var(--teal);
+}
+.ratio-control output {
+  min-width: 2.6rem;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.compare-card-head {
+  padding: 0.85rem 1.1rem 0.6rem;
+  flex: 0 0 auto;
+}
+.compare-card h2 {
+  font: 750 clamp(1.14rem, 2.2vw, 1.65rem)/1.4 var(--sans);
+  margin: 0.15rem 0 0.45rem;
+  letter-spacing: -0.04em;
+}
+.compare-card h2 a {
+  text-decoration: none;
+}
+.compare-card h2 a:hover {
+  text-decoration: underline;
+}
+.proof-picker {
+  font-size: 0.9rem;
+}
+.proof-picker[open] summary {
+  margin-bottom: 0.4rem;
+}
+.proof-picker input {
+  margin: 0.2rem 0 0.4rem;
+}
+.compare-drawing {
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.86;
+  width: 100%;
+}
+.compare-drawing svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.compare-step {
+  padding: 1rem 1.1rem;
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+.compare-equation {
+  white-space: pre-line;
+  padding: 0.65rem 1.1rem;
+  background: var(--soft);
+  margin-top: auto;
+}
+.compare-status {
+  display: block;
+  padding: 0.5rem 1.1rem;
+  color: var(--sub);
+}
+.compare-question {
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+.compare-question h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+.compare-question details {
+  margin-top: 0.55rem;
+}
+.compare-question dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55rem 1.2rem;
+  margin: 0.8rem 0 0.3rem;
+}
+.compare-question dt {
+  font-weight: 700;
+  color: var(--teal);
+}
+.compare-question dd {
+  margin: 0;
+}
+.puzzle-choices .field {
+  flex: 1 1 275px;
+  max-width: 550px;
+}
+.puzzle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 29%);
+  gap: 1rem;
+  align-items: start;
+}
+.puzzle-board {
+  padding-bottom: 0.2rem;
+}
+.puzzle-board figcaption b {
+  font-size: 1.04rem;
+}
+.puzzle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.puzzle-svg .board-label {
+  fill: #d7e8e1;
+  font: 650 15px var(--sans);
+}
+.tray-divider {
+  fill: none;
+  stroke: #64818a;
+  stroke-dasharray: 3 6;
+}
+.piece-ghost {
+  stroke: #739096;
+  stroke-width: 1.1;
+  fill: #21424b;
+}
+.puzzle-slot {
+  stroke: #afc4c8;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.puzzle-slot.hinted {
+  stroke: #ffe6a3;
+  stroke-width: 3.4;
+  fill: #326664;
+}
+.puzzle-slot.fitted {
+  stroke: #163d43;
+  stroke-width: 1.5;
+}
+.piece-label,
+.slot-label {
+  font: 750 13px var(--sans);
+  dominant-baseline: central;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.piece-label {
+  fill: #112e37;
+}
+.slot-label {
+  fill: #c8dadb;
+  font-weight: 550;
+}
+.move-piece {
+  cursor: grab;
+  touch-action: none;
+}
+.move-piece polygon {
+  stroke: #24464e;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.move-piece.chosen polygon {
+  stroke: #fff1ac;
+  stroke-width: 3.5;
+  paint-order: stroke fill;
+}
+.puzzle-tools {
+  padding: 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+.area-stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+.area-value {
+  font-size: 0.9rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+.area-stats progress {
+  width: 100%;
+  height: 10px;
+  grid-column: 1/-1;
+  accent-color: var(--teal);
+}
+.puzzle-help,
+.puzzle-scope {
+  font-size: 0.94rem;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.puzzle-scope {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+.puzzle-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.turn-tools button,
+.puzzle-secondary button {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.88rem;
+  min-height: 38px;
+}
+.puzzle-message {
+  min-height: 1.55em;
+  color: var(--teal);
+  font-weight: 650;
+}
+.paper-modal {
+  width: min(850px, 96vw);
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.paper-modal::backdrop {
+  background: #102c38b8;
+}
+.paper-actions {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.paper-actions b {
+  margin-right: auto;
+}
+.worksheet {
+  color: #183134;
+  background: white;
+  padding: clamp(16px, 4vw, 38px);
+  word-break: keep-all;
+}
+.sheet-head {
+  border-bottom: 2px solid #28534f;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.7rem;
+  position: relative;
+}
+.sheet-head h2 {
+  font: 750 clamp(1.4rem, 3vw, 2rem)/1.3 var(--serif);
+  margin: 0.28rem 0;
+}
+.sheet-head small,
+.sheet-refs {
+  color: #415957;
+  font-size: 0.83rem;
+}
+.student-name {
+  display: block;
+  text-align: right;
+  font-size: 0.9rem;
+}
+.sheet-figs {
+  display: grid;
+  gap: 0.7rem;
+}
+.sheet-figs.paired {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sheet-figs figure {
+  border: 1px solid #adc2b7;
+  border-radius: 5px;
+  min-width: 0;
+  padding: 0.5rem;
+  break-inside: avoid;
+}
+.sheet-figs figcaption {
+  font-weight: 700;
+}
+.sheet-figs svg {
+  width: 100%;
+  height: 155px;
+  display: block;
+}
+.sheet-figs figure p,
+.response-block h3 {
+  font-size: 1rem;
+}
+.response-block {
+  margin: 1rem 0;
+  break-inside: avoid;
+}
+.response-block h3 {
+  font-weight: 650;
+  margin-bottom: 0.25rem;
+}
+.response-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 3.4rem;
+  line-height: 1.7rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(1.7rem - 1px),
+    #afbcad calc(1.7rem - 1px) 1.7rem
+  );
+}
+.sheet-refs {
+  border-top: 1px solid #9eafa8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.8rem;
+  padding-top: 0.45rem;
+}
+@media (max-width: 850px) {
+  .puzzle-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(215px, 31%);
+  }
+  .puzzle-tools {
+    padding: 0.75rem;
+  }
+  .practice-card {
+    grid-template-columns: 4rem 1fr;
+    gap: 0.6rem;
+    padding: 0.6rem;
+  }
+  .practice-art {
+    height: 60px;
+  }
+}
+@media (max-width: 680px) {
+  .mast-in {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.15rem;
+    padding-block: 0.5rem;
+  }
+  .mast-in .brand {
+    margin-right: auto;
+  }
+  .mast-in nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .mast-in nav a {
+    padding: 0.25rem 0;
+    font-size: 0.87rem;
+  }
+  .angle-experiment {
+    max-width: none;
+  }
+  .practice-start {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+  .practice-card {
+    grid-template-columns: 4rem 1fr;
+  }
+  .practice-card strong {
+    font-size: 1.14rem;
+  }
+  .practice-card small {
+    font-size: 0.9rem;
+  }
+  .workroom .room-heading {
+    align-items: center;
+  }
+  .compare-grid,
+  .note-fields {
+    grid-template-columns: 1fr;
+  }
+  .compare-grid {
+    gap: 0.65rem;
+  }
+  .compare-drawing {
+    aspect-ratio: auto;
+    height: 180px;
+  }
+  .compare-card-head {
+    padding: 0.65rem 0.8rem;
+  }
+  .compare-step {
+    padding: 0.65rem 0.8rem;
+  }
+  .pair-links {
+    gap: 0.35rem;
+  }
+  .pair-links a {
+    font-size: 0.9rem;
+    min-height: 36px;
+  }
+  .comparison-tools {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .compare-question dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .compare-question dd {
+    margin-bottom: 0.35rem;
+  }
+  .puzzle-layout {
+    grid-template-columns: 1fr;
+  }
+  .puzzle-svg {
+    max-height: 61dvh;
+  }
+  .puzzle-board figcaption {
+    padding: 0.65rem 0.8rem 0;
+  }
+  .puzzle-board figcaption b {
+    font-size: 1rem;
+  }
+  .puzzle-choices {
+    gap: 0.55rem;
+  }
+  .puzzle-choices .field {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .puzzle-tools {
+    gap: 0.6rem;
+  }
+  .reader-activities {
+    gap: 0.4rem;
+  }
+  .sheet-figs.paired {
+    grid-template-columns: 1fr;
+  }
+  .sheet-figs svg {
+    height: 135px;
+  }
+}
+#sheet-print {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm;
+  }
+  body.with-worksheet {
+    margin: 0;
+    background: #fff;
+    color: #142e32;
+  }
+  body.with-worksheet > :not(#sheet-print) {
+    display: none !important;
+  }
+  #sheet-print {
+    display: block !important;
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    max-width: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #142e32;
+  }
+  #paper-preview::backdrop,
+  .paper-actions {
+    display: none !important;
+  }
+  .worksheet {
+    padding: 0;
+    color: #142e32;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 11pt;
+  }
+  .sheet-head small,
+  .sheet-refs {
+    font-size: 9pt;
+  }
+  .sheet-head h2 {
+    font-size: 19pt;
+  }
+  .sheet-figs.paired {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet-figs svg {
+    height: 45mm;
+  }
+  .sheet-figs.paired svg {
+    height: 40mm;
+  }
+  .response-lines {
+    min-height: 20mm;
+    line-height: 7mm;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(7mm - 0.2mm),
+      #b8c3bb calc(7mm - 0.2mm) 7mm
+    );
+  }
+}
+.compare-layout-toggle {
+  display: none;
+}
+@media (max-width: 680px) {
+  .compare-layout-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+  .compare-grid:not(.stacked) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .compare-grid:not(.stacked) .compare-card-head {
+    padding: 0.5rem;
+    min-height: 8.1rem;
+  }
+  .compare-grid:not(.stacked) .compare-card h2 {
+    font-size: 1.02rem;
+  }
+  .compare-grid:not(.stacked) .compare-drawing {
+    height: 127px;
+  }
+  .compare-grid:not(.stacked) .compare-step,
+  .compare-grid:not(.stacked) .compare-equation {
+    font-size: 0.94rem;
+    padding: 0.6rem;
+    line-height: 1.65;
+  }
+  .compare-grid:not(.stacked) .proof-picker summary {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 345px) {
+  .compare-grid:not(.stacked) .compare-card-head {
+    min-height: 9rem;
+  }
+}
+.angle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.right-triangle {
+  fill: #35585b;
+  stroke: #b5d8ca;
+  stroke-width: 1.4;
+}
+.right-angle-mark {
+  fill: none;
+  stroke: #e9f5db;
+  stroke-width: 1.6;
+}
+#opening-view {
+  display: none;
+}
+html[data-opening] #opening-view {
+  display: block;
+  padding-block: 2rem;
+  color: var(--sub);
+}
+html[data-opening] #overview {
+  display: none;
+}

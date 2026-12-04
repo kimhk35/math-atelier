@@ -11,6 +11,11 @@
     <title>피타고라스 정리 탐구실 | McKay Math Atelier</title>
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/pythagoras/lab.css" />
+    <link rel="stylesheet" href="/pythagoras/workroom.css" />
+    <script>
+      if (/^#(?:proof\/|compare(?:\/|$)|puzzle(?:\/|$)|notes$)/i.test(location.hash))
+        document.documentElement.dataset.opening = 'true';
+    </script>
     <script type="module" src="/pythagoras/lab.js"></script>
   </head>
   <body>
@@ -26,20 +31,21 @@
           ><span>McKay <b>Math Atelier</b></span></a
         >
         <nav aria-label="탐구실 메뉴">
-          <a href="#lab">도형 실험</a><a href="#catalog">증명 도감</a
-          ><a class="home-link" href="/">atelier 홈</a>
+          <a href="#lab">도형 실험</a><a href="#catalog">증명 도감</a><a href="#puzzle/G16">조각 퍼즐</a>
+          <a href="#compare/A1/G33">증명 비교</a><a href="#notes">내 노트</a>
         </nav>
       </div>
     </header>
     <main id="main" tabindex="-1">
+      <p id="opening-view" class="shell" role="status">증명 도형을 불러오는 중입니다.</p>
       <div id="overview">
         <section id="lab" class="shell hero" aria-labelledby="hero-title">
           <div class="hero-intro">
             <h1 id="hero-title">피타고라스 정리<br /><span>탐구실</span></h1>
-            <p>직각을 낀 두 변에 그린 정사각형은 빗변 위의 정사각형을 어떻게 채울까요?</p>
+            <p id="hero-prompt">직각을 낀 두 변에 그린 정사각형은 빗변 위의 정사각형을 어떻게 채울까요?</p>
             <div class="side-controls">
               <label for="side-a"
-                ><span><i class="chip a"></i>직각변 <var>a</var></span
+                ><span><i class="chip a"></i><span class="leg-word">직각변</span> <var>a</var></span
                 ><output id="a-out" for="side-a">3</output></label
               >
               <input
@@ -52,7 +58,7 @@
                 aria-label="직각변 a의 길이"
               />
               <label for="side-b"
-                ><span><i class="chip b"></i>직각변 <var>b</var></span
+                ><span><i class="chip b"></i><span class="leg-word">직각변</span> <var>b</var></span
                 ><output id="b-out" for="side-b">4</output></label
               >
               <input
@@ -65,12 +71,48 @@
                 aria-label="직각변 b의 길이"
               />
             </div>
+            <details id="angle-experiment" class="angle-experiment">
+              <summary>두 변 사이의 각이 달라지면?</summary>
+              <label for="angle-input">끼인각 <output id="angle-value" for="angle-input">90°</output></label>
+              <input
+                type="range"
+                id="angle-input"
+                min="30"
+                max="150"
+                step="1"
+                value="90"
+                aria-label="두 변의 끼인각"
+              />
+              <div class="angle-actions">
+                <button data-degrees="60" type="button" class="outline">60°</button>
+                <button data-degrees="90" type="button" class="outline">직각으로</button>
+                <button data-degrees="120" type="button" class="outline">120°</button>
+                <button id="angle-share" type="button" class="outline">실험 주소 복사</button>
+              </div>
+              <p id="angle-result"></p>
+            </details>
           </div>
           <figure class="board hero-board">
-            <figcaption><b>세 정사각형의 넓이</b><span>직각삼각형</span></figcaption>
+            <figcaption><b>세 정사각형의 넓이</b><span id="triangle-name">직각삼각형</span></figcaption>
             <div id="hero-drawing" class="hero-drawing"></div>
             <div id="hero-equation" class="board-eq"></div>
           </figure>
+        </section>
+        <section class="shell practice-start" aria-label="수업 활동">
+          <a class="practice-card" href="#puzzle/G16"
+            ><span class="practice-art puzzle-art" id="puzzle-preview" aria-hidden="true"></span
+            ><span
+              ><strong>조각 퍼즐</strong
+              ><small>두 정사각형의 조각을 옮겨 빗변 정사각형을 채워 보세요.</small></span
+            ></a
+          >
+          <a class="practice-card" href="#compare/A1/G33"
+            ><span class="practice-art" id="compare-preview" aria-hidden="true"></span
+            ><span
+              ><strong>증명 비교실</strong
+              ><small>같은 정리를 설명하는 두 도형을 단계별로 나란히 살펴보세요.</small></span
+            ></a
+          >
         </section>
         <section class="shell featured" aria-labelledby="start-title">
           <div class="section-heading"><h2 id="start-title">수업에서 먼저 만나는 증명</h2></div>
@@ -142,12 +184,15 @@
             </div>
           </section>
         </div>
+        <nav id="reader-activities" class="reader-activities" aria-label="이 증명으로 탐구하기"></nav>
+        <section id="proof-notebook" class="note-editor" aria-label="내 탐구 노트"></section>
         <details class="reference">
           <summary>원전과 기호 대조</summary>
           <div id="proof-source"></div>
         </details>
         <nav id="neighbors" class="neighbors" aria-label="인접한 항목"></nav>
       </article>
+      <section id="workroom" class="shell workroom" hidden aria-labelledby="work-title"></section>
       <p class="shell load-error" id="load-error" hidden role="alert"></p>
       <noscript
         ><p class="shell">
