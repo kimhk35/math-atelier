@@ -27,7 +27,7 @@ function svgRoot(width, height, label) {
   svg.append(svgElement('title', {}, label));
   return svg;
 }
-function sequence(item, points) {
+export function sequence(item, points) {
   if (Array.isArray(item)) return item;
   const value = String(item || '');
   if (/[\s>|/]/.test(value)) return value.trim().split(/[\s>|/]+/);
