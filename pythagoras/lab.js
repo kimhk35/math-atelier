@@ -33,6 +33,34 @@ import { recordRoles, rolesFor } from './roles.js';
 import { formulaNode } from './formula.js';
 import { linkSentence } from './linking.js';
 import { createClassMode } from './classroom.js';
+import { gridSquares, rearrangement } from './hero-views.js';
+// 첫 화면 보기: area(넓이 비교) | grid(칸 세기) | move(조각 옮기기)
+let heroView = 'area',
+  moveHandle = 0;
+function setHeroView(view, update = true) {
+  heroView = ['grid', 'move'].includes(view) ? view : 'area';
+  for (const b of document.querySelectorAll('#hero-views button'))
+    b.setAttribute('aria-pressed', String(b.dataset.view === heroView));
+  if (update) replaceViewHash(heroView === 'area' ? '#lab' : '#lab?view=' + heroView);
+  hero();
+}
+function playMove() {
+  cancelAnimationFrame(moveHandle);
+  const input = document.getElementById('move-t');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    input.value = '100';
+    return hero();
+  }
+  let start = 0;
+  const tick = (now) => {
+    if (!start) start = now;
+    const t = Math.min(1, (now - start) / 2400);
+    input.value = String(Math.round(t * 100));
+    hero();
+    if (t < 1) moveHandle = requestAnimationFrame(tick);
+  };
+  moveHandle = requestAnimationFrame(tick);
+}
 import { STAGE_IDS, playScene } from './stage-geometry.js';
 // 도감 그림 자리에서 상영관 장면을 움직여 보기
 let moving = false,
@@ -197,7 +225,17 @@ function hero() {
         : '끼인각이 90°보다 커서 맞은편 정사각형의 넓이가 두 넓이의 합보다 큽니다.';
   const rounded = Math.abs(cSquared - Number(numberFormat(cSquared))) > 1e-7;
   $('angle-result').textContent = feedback + (rounded ? ' c²는 소수 셋째 자리까지 표시합니다.' : '');
-  $('hero-drawing').replaceChildren(squares(a, b, degrees));
+  // 각도 실험 중에는 보기 전환 없이 기존 넓이 비교만
+  const view = experiment ? 'area' : heroView;
+  $('hero-views').hidden = experiment;
+  $('hero-move').hidden = view !== 'move';
+  $('hero-drawing').replaceChildren(
+    view === 'grid'
+      ? gridSquares(a, b)
+      : view === 'move'
+        ? rearrangement(a, b, Number($('move-t').value) / 100)
+        : squares(a, b, degrees),
+  );
   const formula = el('div', 'eq-symbols'),
     values = el('div', 'eq-values');
   for (const [row, items] of [
@@ -788,6 +826,7 @@ function route() {
       $('sources').querySelector('details').open = true;
       requestAnimationFrame(() => $('sources').scrollIntoView());
     } else if (hash === 'lab' || hash) requestAnimationFrame(() => $('lab').scrollIntoView());
+    if (hash === 'lab' || !hash) setHeroView(p.get('view'), false);
   }
 }
 $('query').addEventListener('input', (e) => {
@@ -856,6 +895,16 @@ $('hero-class').addEventListener('click', () => {
   });
 });
 $('side-a').addEventListener('input', hero);
+for (const b of document.querySelectorAll('#hero-views button'))
+  b.addEventListener('click', () => setHeroView(b.dataset.view));
+$('move-t').addEventListener('input', () => {
+  cancelAnimationFrame(moveHandle);
+  hero();
+});
+$('move-play').addEventListener('click', () => {
+  if (Number($('move-t').value) >= 100) $('move-t').value = '0';
+  playMove();
+});
 $('side-b').addEventListener('input', hero);
 document.querySelector('.skip').addEventListener('click', (e) => {
   e.preventDefault();

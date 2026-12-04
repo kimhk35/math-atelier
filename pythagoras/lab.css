@@ -1019,3 +1019,43 @@ details div a {
     width: 66px;
   }
 }
+
+/* 첫 화면 보기 전환: 넓이 비교 / 칸 세기 / 조각 옮기기 */
+.hero-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.2rem 1.4rem 0;
+  word-break: keep-all;
+}
+.hero-views button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--boardink);
+  background: transparent;
+  border: 1px solid var(--boardline);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  min-height: 2.2rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hero-views button[aria-pressed='true'] {
+  background: var(--col-b);
+  border-color: var(--col-b);
+  color: #12343b;
+  font-weight: 700;
+}
+.hero-move {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.2rem 1.4rem 0.5rem;
+}
+.hero-move[hidden],
+.hero-views[hidden] {
+  display: none;
+}
+.hero-move input {
+  flex: 1;
+}

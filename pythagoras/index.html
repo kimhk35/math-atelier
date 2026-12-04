@@ -98,7 +98,16 @@
           </div>
           <figure class="board hero-board">
             <figcaption><b>세 정사각형의 넓이</b><span id="triangle-name">직각삼각형</span></figcaption>
+            <div id="hero-views" class="hero-views" role="group" aria-label="넓이를 보는 방법">
+              <button type="button" data-view="area" aria-pressed="true">넓이 비교</button
+              ><button type="button" data-view="grid" aria-pressed="false">칸 세기</button
+              ><button type="button" data-view="move" aria-pressed="false">조각 옮기기</button>
+            </div>
             <div id="hero-drawing" class="hero-drawing"></div>
+            <div id="hero-move" class="hero-move" hidden>
+              <button type="button" id="move-play" class="outline">재생</button>
+              <input id="move-t" type="range" min="0" max="100" step="1" value="0" aria-label="삼각형 옮기기 진행" />
+            </div>
             <div id="hero-equation" class="board-eq"></div>
           </figure>
         </section>
