@@ -1,5 +1,6 @@
 import { geometry } from './diagram.js';
-import { GROUP, address, button, copyUrl, el, groupText, idOf, link } from './elements.js';
+import { address, button, copyUrl, el, groupText, idOf, link } from './elements.js';
+import { proofPicker } from './activity.js';
 import { worksheet } from './notebook.js';
 
 export const PAIRS = [
@@ -56,46 +57,6 @@ export function comparisonLink(id) {
 export function ratioParameter(id, ratio) {
   return id === 'A1' || id === 'G33' ? (ratio * ratio) / (1 + ratio * ratio) : ratio;
 }
-function picker(label, r, records, choose) {
-  const wrap = el('details', 'proof-picker');
-  wrap.append(el('summary', '', label + ' 증명 바꾸기'));
-  const input = el('input');
-  input.type = 'search';
-  input.placeholder = '이름 또는 원전 번호';
-  input.setAttribute('aria-label', label + ' 증명 검색');
-  const select = el('select');
-  select.setAttribute('aria-label', label + ' 증명 선택');
-  const fill = () => {
-    const q = input.value.normalize('NFKC').trim().toLowerCase();
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const code = q.replace(/\s|번/g, '').match(/^(대수|기하|사원수|역학|[agqd])(\d+)$/);
-    const choices = records.filter((x) =>
-      code
-        ? (GROUP[x.group] === code[1] || x.group.toLowerCase() === code[1]) &&
-          Number(x.number) === Number(code[2])
-        : tokens.every((t) => x.search.includes(t)),
-    );
-    select.replaceChildren();
-    const prompt = el('option', '', choices.length ? choices.length + '개 중에서 선택' : '검색 결과 없음');
-    prompt.value = '';
-    select.append(prompt);
-    for (const x of choices) {
-      const op = el('option', '', groupText(x) + ' / ' + x.title);
-      op.value = idOf(x);
-      select.append(op);
-    }
-    select.value = choices.includes(r) && !q ? idOf(r) : '';
-    select.disabled = !choices.length;
-  };
-  input.addEventListener('input', fill);
-  select.addEventListener('change', () => {
-    if (select.value) choose(select.value);
-  });
-  fill();
-  wrap.append(input, select);
-  return wrap;
-}
-
 export function comparison(root, ctx, left, right, params) {
   const { byId, records, guides, statuses } = ctx;
   const ids = [left, right];
@@ -187,7 +148,7 @@ export function comparison(root, ctx, left, right, params) {
     header.append(
       group,
       h,
-      picker(i === 0 ? '왼쪽' : '오른쪽', r, records, (next) => {
+      proofPicker(i === 0 ? '왼쪽' : '오른쪽', r, records, (next) => {
         if (ids[i] === next) return;
         const nextIds = ids.slice();
         if (nextIds[1 - i] === next) nextIds[1 - i] = ids[i];

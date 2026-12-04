@@ -14,6 +14,9 @@ import { GROUP, el, link, sourceLink, button, copyUrl, idOf, groupText, address 
 import { comparison, comparisonLink } from './compare.js';
 import { puzzleRoom, puzzleId, puzzleThumbnail } from './puzzle-room.js';
 import { proofNotebook, notesRoom, worksheet } from './notebook.js';
+import { stageRoom } from './stage.js';
+import { challengeRoom } from './challenge.js';
+import { sceneLabels } from './activity.js';
 const $ = (id) => document.getElementById(id);
 const GUIDES = {
   A1: {
@@ -510,10 +513,7 @@ function renderTools() {
 function setStep(index, update = true) {
   step = Math.max(0, Math.min(index, readerRecord.steps.length - 1));
   if (update) history.replaceState(null, '', address(idOf(readerRecord), step));
-  const names =
-    readerRecord.status === 'circular' || readerRecord.status === 'repair'
-      ? ['출발점', '논증 검토', '근거 확인']
-      : ['도형과 조건', '관계 찾기', '결론 설명'];
+  const names = sceneLabels(readerRecord);
   $('step-name').textContent = step + 1 + '단계 / ' + (names[step] || '이어 보기');
   $('step-text').textContent = readerRecord.steps[step];
   $('step-tabs').replaceChildren(
@@ -578,7 +578,11 @@ function showReader(r, initialStep) {
   setStep(initialStep, false);
   proofNotebook($('proof-notebook'), r);
   const id = idOf(r);
-  const activities = [link(comparisonLink(id), '다른 증명과 비교', 'outline action-link')];
+  const activities = [
+    link('#stage/' + id, '상영관에서 보기', 'solid action-link'),
+    link('#challenge/' + id, '논증 도전', 'outline action-link'),
+    link(comparisonLink(id), '다른 증명과 비교', 'outline action-link'),
+  ];
   if (puzzleId(id))
     activities.push(link('#puzzle/' + puzzleId(id), '이 분할로 퍼즐 풀기', 'outline action-link'));
   activities.push(button('빈 활동지', () => worksheet([r], { diagrams: [workDrawing()] }), 'outline'));
@@ -612,13 +616,17 @@ function route() {
   const room = $('workroom');
   room.hidden = true;
   const [kind, first, second] = hash.split('/');
-  if (['compare', 'puzzle', 'notes'].includes(kind)) {
+  if (['compare', 'puzzle', 'notes', 'stage', 'challenge'].includes(kind)) {
     $('overview').hidden = true;
     $('reader').hidden = true;
     room.hidden = false;
     readerRecord = null;
     const left = byId.has(first?.toUpperCase()) ? first.toUpperCase() : 'A1';
-    if (kind === 'compare') {
+    if (kind === 'stage' || kind === 'challenge') {
+      const record = byId.get(first?.toUpperCase()) || byId.get('G33');
+      const show = kind === 'stage' ? stageRoom : challengeRoom;
+      leaveRoom = show(room, { records, byId, statuses: STATUS }, record, p);
+    } else if (kind === 'compare') {
       const other = byId.has(second?.toUpperCase()) ? second.toUpperCase() : 'G33';
       const right = other === left ? (left === 'G33' ? 'A1' : 'G33') : other;
       comparison(room, { records, byId, guides: GUIDES, statuses: STATUS }, left, right, p);
@@ -779,6 +787,7 @@ async function initialize() {
   $('catalog-intro').textContent =
     '대수부터 역학까지 원전에 번호가 붙은 ' + records.length + '개 항목을 찾아보세요.';
   featured();
+  $('stage-preview').replaceChildren(geometry(gugu(0.75), '구고도의 네 모서리', { mini: true }));
   $('puzzle-preview').replaceChildren(puzzleThumbnail(byId.get('G16').drawing.pieces));
   $('compare-preview').replaceChildren(geometry(euclid(0.45), '두 직사각형', { mini: true, dark: true }));
   loaded = true;

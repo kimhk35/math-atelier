@@ -107,7 +107,7 @@ function drawPanel(d, w, h, opts) {
   const entries = Object.entries(points);
   const panel = svgElement('g');
   if (!entries.length) return panel;
-  const extent = entries.map(([, point]) => point).slice();
+  const extent = [...entries.map(([, point]) => point), ...(opts.extraExtent || [])];
   for (const circle of d.circles || []) {
     const [o, a] = sequence(circle, points);
     if (!points[o] || !points[a]) continue;
@@ -188,6 +188,21 @@ function drawPanel(d, w, h, opts) {
         });
         if (dashed) line.setAttribute('stroke-dasharray', '4 4');
         panel.append(line);
+        if (opts.trace && marked) {
+          panel.append(
+            svgElement('line', {
+              x1: a[0],
+              y1: a[1],
+              x2: b[0],
+              y2: b[1],
+              pathLength: 1,
+              class: 'scene-trace',
+              stroke: colors.accents[1],
+              'stroke-width': 3.4,
+              'stroke-linecap': 'round',
+            }),
+          );
+        }
       }
     }
   };
@@ -281,6 +296,7 @@ function drawPanel(d, w, h, opts) {
       }
     }
   }
+  if (!mini && opts.overlay) opts.overlay(panel, map);
   if (!mini && labels) {
     const center = [w / 2, h / 2],
       placed = [];
@@ -320,7 +336,7 @@ function drawPanel(d, w, h, opts) {
 export function geometry(d, label, opts = {}) {
   const settings = { mini: false, labels: true, dark: true, sentence: '', ...opts };
   const panels = d.panels || [d];
-  const w = settings.mini ? 115 : 455,
+  const w = settings.mini ? 115 : settings.width || 455,
     h = settings.mini ? 82 : 265;
   const svg = svgRoot(w, h, label);
   const cell = w / panels.length;
