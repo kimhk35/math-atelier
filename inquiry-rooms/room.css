@@ -36,3 +36,13 @@ html[data-theme=dark] .st-U{background:#5a3a1e;color:#ffd6b0}html[data-theme=dar
 .topic-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:0 0 .6rem;font-size:.93rem}.topic-meta{margin:.2rem 0}
 @media print{.topic-nav,.catalog{display:none!important}}
 @media(max-width:520px){.cat-grid{grid-template-columns:1fr 1fr;gap:.45rem}.cat-card{padding:.5rem .6rem}.cat-card b{font-size:.92rem}.cat-chips button{padding:.25rem .65rem}}
+/* 공통 그래프 도구 */
+html{--up:#c2410c;--down:#0e7490}html[data-theme=dark]{--up:#fdba74;--down:#67e8f9}
+.viz-chart .axis{fill:none;stroke:var(--sub);opacity:.55}.viz-chart .zero{stroke-dasharray:3 3}.viz-chart .hline{stroke:var(--alt);stroke-width:2;stroke-dasharray:6 4}.viz-chart .hl{fill:var(--alt);font-size:12px}
+.viz-chart .tick text{fill:var(--sub);font-size:12.5px}.viz-chart .ln{fill:none;stroke-width:2.5;stroke-linejoin:round}.viz-chart .ln.main{stroke:var(--accent)}.viz-chart .ln.alt{stroke:var(--alt)}
+.viz-chart .seg{stroke-width:2.6;stroke-linecap:round}.viz-chart .seg.up{stroke:var(--up)}.viz-chart .seg.down{stroke:var(--down)}
+.viz-chart .pt{cursor:pointer}.viz-chart .pt.main{fill:var(--accent)}.viz-chart .pt.alt{fill:var(--alt)}.viz-chart .tip-on{stroke:var(--ink);stroke-width:2.5;r:6px}
+.viz-chart .lg.main{fill:var(--accent)}.viz-chart .lg.alt{fill:var(--alt)}.viz-chart text{font-size:12.5px}
+.tip{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:var(--paper);font-size:.85rem;padding:.25rem .55rem;border-radius:.4rem;pointer-events:none;white-space:nowrap;z-index:2}
+.player{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}.player button{padding:.25rem .65rem;font-size:.9rem}
+@media print{.player,.tip{display:none!important}}
