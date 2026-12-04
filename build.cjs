@@ -17,3 +17,4 @@ require('./integrate-expansion.cjs');
 require("./integrate-explore.cjs");
 
 require('./integrate-pythagoras.cjs');
+require('./integrate-inquiry-rooms.cjs');
