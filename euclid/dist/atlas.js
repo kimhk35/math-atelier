@@ -12,6 +12,7 @@
   const relations = createEuclidRelations({ books, data, byId, code, href, h });
   const activities = createEuclidActivities({ books, byId, code, href, h });
   const construct = createEuclidConstruct({ byId, code, h });
+  const roots = createEuclidRoots({ books, data, byId, code, h });
   const classroom = createEuclidClassroom({
     books,
     data,
@@ -150,7 +151,7 @@
   }
   function proofExploration(id) {
     const { uses, used } = relations.counts(id);
-    return `<div class="proof-explore"><a href="${relations.url(id)}"><span class="proof-explore-label">명제 연결 지도 <b aria-hidden="true">↗</b></span><small>근거로 인용한 명제 ${uses}개 / 이 명제를 인용한 명제 ${used}개</small></a>${construct.has(id) ? `<a class="proof-lab proof-construct" href="${construct.url(id)}"><span class="proof-explore-label">직접 작도해 보기 <b aria-hidden="true">↗</b></span><small>컴퍼스와 자로 그리기</small></a>` : ""}${activities.has(id) ? `<a class="proof-lab" href="${activities.url(id)}"><span class="proof-explore-label">이 명제로 실험하기 <b aria-hidden="true">↗</b></span><small>${h(EUCLID_LABS[id].title)}</small></a>` : ""}<a class="proof-class" id="open-proof-board" href="${classroom.url("board", id)}"><span class="proof-explore-label">수업 칠판</span></a><a class="proof-class" href="${classroom.url("practice", id)}"><span class="proof-explore-label">다음 문장 고르기</span></a></div>`;
+    return `<div class="proof-explore"><a href="${relations.url(id)}"><span class="proof-explore-label">명제 연결 지도 <b aria-hidden="true">↗</b></span><small>근거로 인용한 명제 ${uses}개 / 이 명제를 인용한 명제 ${used}개</small></a><a class="proof-roots" href="${roots.url(id)}"><span class="proof-explore-label">증명의 뿌리 <b aria-hidden="true">↗</b></span><small>앞선 명제 ${roots.size(id)}개</small></a>${construct.has(id) ? `<a class="proof-lab proof-construct" href="${construct.url(id)}"><span class="proof-explore-label">직접 작도해 보기 <b aria-hidden="true">↗</b></span><small>컴퍼스와 자로 그리기</small></a>` : ""}${activities.has(id) ? `<a class="proof-lab" href="${activities.url(id)}"><span class="proof-explore-label">이 명제로 실험하기 <b aria-hidden="true">↗</b></span><small>${h(EUCLID_LABS[id].title)}</small></a>` : ""}<a class="proof-class" id="open-proof-board" href="${classroom.url("board", id)}"><span class="proof-explore-label">수업 칠판</span></a><a class="proof-class" href="${classroom.url("practice", id)}"><span class="proof-explore-label">다음 문장 고르기</span></a></div>`;
   }
   function home() {
     current = null;
@@ -1027,6 +1028,7 @@
           setNav("map");
           setTitle(code(id) + " 명제 연결 지도");
           relations.render(main, id, byId.has(from) ? from : "");
+          main.querySelector(".page-title")?.insertAdjacentHTML("beforeend", `<p><a class="roots-link" href="${roots.url(id)}">${code(id)}의 뿌리 나무 보기 — 앞선 명제 ${roots.size(id)}개를 맨 처음까지 펼치기 →</a></p>`);
           break;
         }
         case "labs": {
@@ -1044,6 +1046,14 @@
           setNav("labs");
           setTitle(code(id) + " " + EUCLID_LABS[id].title);
           activities.detail(main, id);
+          break;
+        }
+        case "roots": {
+          const id = bits[1] + "." + bits[2];
+          if (bits.length !== 3 || !byId.has(id)) return missing();
+          setNav("map");
+          setTitle(code(id) + " 증명의 뿌리 나무");
+          roots.render(main, id);
           break;
         }
         case "construct": {

@@ -1,0 +1,199 @@
+/* 증명의 뿌리 나무 */
+.rt-page {
+  --rt-edge: #b9c2b8;
+  --rt-long: #c8862d;
+  --rt-node-ink: #1d2c25;
+  --rt-me: #1f4a3a;
+  --rt-me-ink: #fff;
+}
+.rt-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rt-select label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  flex: 1 1 260px;
+}
+.rt-select select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.rt-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+.rt-facts div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 12px 14px;
+  display: grid;
+}
+.rt-facts b {
+  font: 700 1.9rem/1.1 var(--latin);
+  color: var(--green);
+}
+.rt-facts span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.rt-q {
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+}
+.rt-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-bottom: 14px;
+  font-family: var(--latin);
+}
+.rt-chain a {
+  border: 1px solid var(--rt-long);
+  border-radius: 7px;
+  padding: 2px 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-style: italic;
+}
+.rt-chain a.me {
+  background: var(--rt-me);
+  border-color: var(--rt-me);
+  color: var(--rt-me-ink);
+}
+.rt-chain span {
+  color: var(--rt-long);
+}
+.rt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.rt-legend span:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+  background: var(--bk, transparent);
+  border: 2px solid var(--bk-line, var(--line));
+}
+.rt-legend .lg-long:before {
+  border-color: var(--rt-long);
+  border-width: 3px;
+}
+.rt-legend .lg-root:before {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+.rt-scroll {
+  overflow: auto;
+  max-height: 78vh;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.rt-svg {
+  display: block;
+  margin: 0 auto;
+}
+.rt-edge {
+  fill: none;
+  stroke: var(--rt-edge);
+  stroke-width: 1.4;
+}
+.rt-edge.long {
+  stroke: var(--rt-long);
+  stroke-width: 3;
+}
+.rt-node rect {
+  fill: var(--bk, #eef1ec);
+  stroke: var(--bk-line, #9fb0a5);
+  stroke-width: 1.5;
+}
+.rt-node text {
+  font: italic 600 15px var(--latin);
+  fill: var(--rt-node-ink);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.rt-node.root rect {
+  stroke-dasharray: 4 3;
+}
+.rt-node.long rect {
+  stroke: var(--rt-long);
+  stroke-width: 3;
+}
+.rt-node.me rect {
+  fill: var(--rt-me);
+  stroke: var(--rt-me);
+}
+.rt-node.me text {
+  fill: var(--rt-me-ink);
+}
+.rt-node:hover rect,
+.rt-node:focus-visible rect {
+  stroke-width: 3.5;
+}
+.rt-node:focus-visible {
+  outline: none;
+}
+.rt-svg.focus .rt-edge:not(.on) {
+  opacity: 0.18;
+}
+.rt-svg.focus .rt-node:not(.on):not(:hover):not(:focus) {
+  opacity: 0.45;
+}
+.rt-edge.on {
+  stroke: var(--green);
+  stroke-width: 2.6;
+  opacity: 1;
+}
+.rt-note {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.roots-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--green);
+}
+/* 권마다 다른 바탕색 (밝은 모드) */
+.rt-page .b1 { --bk: #e3eee6; --bk-line: #7da58c; }
+.rt-page .b2 { --bk: #e6edf5; --bk-line: #7f9cc0; }
+.rt-page .b3 { --bk: #f3e8dc; --bk-line: #c19a6b; }
+.rt-page .b4 { --bk: #efe6f2; --bk-line: #a787b5; }
+.rt-page .b5 { --bk: #f5efd8; --bk-line: #bda24c; }
+.rt-page .b6 { --bk: #f6e3e1; --bk-line: #c2857d; }
+.rt-page .b7 { --bk: #e0f0ef; --bk-line: #6fa9a4; }
+.rt-page .b8 { --bk: #ebeedf; --bk-line: #98a46a; }
+.rt-page .b9 { --bk: #e9e4f5; --bk-line: #8e80bf; }
+.rt-page .b10 { --bk: #f2e6ea; --bk-line: #b77f92; }
+.rt-page .b11 { --bk: #e1ebf2; --bk-line: #6f97b3; }
+.rt-page .b12 { --bk: #efe9e0; --bk-line: #a99273; }
+.rt-page .b13 { --bk: #e5ece8; --bk-line: #6f8f80; }
+@media (max-width: 760px) {
+  .rt-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
