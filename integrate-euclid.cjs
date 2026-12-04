@@ -37,6 +37,30 @@ fs.writeFileSync(
     fs.readFileSync(path.join('euclid', 'atelier-search.template.js'), 'utf8'),
 );
 
+// 3-1) 교과서·Atelier 실험 연결 (원본: euclid/links.json)
+const links = JSON.parse(fs.readFileSync(path.join('euclid', 'links.json'), 'utf8'));
+const stdText = fs.readFileSync(path.join('public', 'lab-chunks', 'standards.js'), 'utf8');
+const grab = (name) => JSON.parse(new RegExp('export const ' + name + ' = (\\{.*?\\});', 's').exec(stdText)[1]);
+const STD = grab('STD'), SUBJ = grab('SUBJ');
+const subjOf = (c) => SUBJ[Object.keys(SUBJ).filter((k) => c.startsWith(k)).sort((a, b) => b.length - a.length)[0]] || '';
+const atelierText = fs.readFileSync(path.join('public', 'atelier.js'), 'utf8') + fs.readdirSync(path.join('public', 'lab-chunks')).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join('public', 'lab-chunks', f), 'utf8')).join('');
+const euData = {}, byLab = {};
+const codeOf = (id) => { const [b, n] = id.split('.'); return ROMAN[+b] + '.' + n; };
+for (const [id, v] of Object.entries(links)) {
+  if (id.startsWith('_')) continue;
+  const p = catalog.find((x) => x.id === id);
+  if (!p) throw Error('links.json: unknown proposition ' + id);
+  for (const c of v.std) if (!STD[c]) throw Error('links.json: unknown standard ' + c);
+  for (const l of v.labs) {
+    if (!links._titles[l]) throw Error('links.json: missing title for lab ' + l);
+    if (!atelierText.includes('"' + l + '"')) throw Error('links.json: unknown Atelier lab ' + l);
+    (byLab[l] ||= []).push([id, codeOf(id), p.title]);
+  }
+  euData[id] = { std: v.std.map((c) => [c, STD[c], subjOf(c)]), labs: v.labs.map((l) => [l, links._titles[l]]) };
+}
+fs.writeFileSync(path.join('public', 'euclid', 'links-data.js'), '// 만든 곳: integrate-euclid.cjs (원본 euclid/links.json)\nglobalThis.EUCLID_LINKS=' + JSON.stringify(euData) + ';\n');
+fs.writeFileSync(path.join('public', 'euclid', 'atelier-links.js'), '// 만든 곳: integrate-euclid.cjs (원본 euclid/links.json)\nconst M=' + JSON.stringify(byLab) + ';\n' + fs.readFileSync(path.join('euclid', 'atelier-links.template.js'), 'utf8'));
+
 function edit(file, fn) {
   const full = path.join('public', file);
   const before = fs.readFileSync(full, 'utf8');
@@ -94,7 +118,8 @@ edit('atelier.js', (text) => {
 edit('index.html', (s) =>
   s
     .replace(/src="atelier\.js\?[^"]+"/, 'src="atelier.js?v=' + version + '"')
-    .replace(/src="updates\/notice\.js\?[^"]+"/, 'src="updates/notice.js?v=' + version + '"'),
+    .replace(/src="updates\/notice\.js\?[^"]+"/, 'src="updates/notice.js?v=' + version + '"')
+    .replace('</body>', '<script type="module" src="/euclid/atelier-links.js?v=' + version + '"></script>\n</body>'),
 );
 
 // 5) 새 소식 창과 업데이트 소식
