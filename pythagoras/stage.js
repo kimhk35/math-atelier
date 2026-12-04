@@ -1,6 +1,8 @@
 import { button, copyUrl, replaceViewHash, el, groupText, idOf } from './elements.js';
 import { activityHeader, activityLinks, sceneLabels } from './activity.js';
 import { sceneCaption, sceneFormula, sceneIllustration, stageDrawing } from './stage-geometry.js';
+import { formulaNode } from './formula.js';
+import { recordRoles } from './roles.js';
 
 const presets = [
   ['G33', '유클리드의 회전'],
@@ -134,7 +136,7 @@ export function stageRoom(root, ctx, record, params) {
       sceneName.textContent = String(index + 1) + '장면 / ' + labels[index];
       narration.textContent = record.steps[index];
       cue.textContent = sceneCaption(record, index);
-      formula.textContent = sceneFormula(record, index, drawing);
+      formula.replaceChildren(formulaNode(sceneFormula(record, index, drawing), recordRoles(record).find(Boolean)?.hypName));
       if (index === 2 && record.visualNote)
         formula.append(el('small', 'scene-formula-note', record.visualNote));
       sceneButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));

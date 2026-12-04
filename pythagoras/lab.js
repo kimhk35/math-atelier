@@ -30,6 +30,7 @@ import { stageRoom } from './stage.js';
 import { challengeRoom } from './challenge.js';
 import { sceneLabels } from './activity.js';
 import { recordRoles, rolesFor } from './roles.js';
+import { formulaNode } from './formula.js';
 const $ = (id) => document.getElementById(id);
 const GUIDES = {
   A1: {
@@ -548,7 +549,7 @@ function setStep(index, update = true) {
   );
   $('step-prev').disabled = step === 0;
   $('step-next').disabled = step === readerRecord.steps.length - 1;
-  $('formula').replaceChildren(document.createTextNode(readerRecord.visual));
+  $('formula').replaceChildren(formulaNode(readerRecord.visual, currentRoles().find(Boolean)?.hypName));
   if (readerRecord.visualNote) $('formula').append(el('small', 'formula-note', readerRecord.visualNote));
   showDiagram();
 }

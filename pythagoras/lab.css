@@ -954,6 +954,13 @@ details div a {
     background: #cbdcd5;
   }
 }
+.formula-lines {
+  display: block;
+}
+.formula-line {
+  display: block;
+  white-space: normal;
+}
 .formula-note {
   display: block;
   font: 400 0.875rem/1.5 var(--sans);
