@@ -81,12 +81,12 @@ export function bitRow(p, cls = 'live') {
 }
 
 // 0선 위아래 막대
-export function barChart(rows, label, {hi, caption} = {}) {
+export function barChart(rows, label, {highlight, caption} = {}) {
   const w = 520, h = 200, L = 46, R = 508, T = 12, B = 170;
   const vals = rows.map(r => r.value), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
   const Y = v => B - (v - lo) * (B - T) / ((hi - lo) || 1), bw = (R - L) / rows.length;
   return '<figure class="viz"><svg class="chart viz-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" tabindex="0" aria-label="' + esc(label) + ' 막대그래프"><path class="axis" d="M' + L + ' ' + T + 'V' + B + '"/><path class="axis" d="M' + L + ' ' + Y(0) + 'H' + R + '"/>'
-    + rows.map((r, i) => { const y = Math.min(Y(0), Y(r.value)), hh = Math.max(1, Math.abs(Y(r.value) - Y(0))); return '<rect class="bar-r ' + (hi != null ? (r.n === hi ? 'up' : 'zero') : r.value > 0 ? 'up' : r.value < 0 ? 'down' : 'zero') + '" x="' + (L + i * bw + 1).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + hh.toFixed(1) + '" data-tip="입력 ' + r.n + ' → ' + esc(label) + ' ' + r.value + '"/>'; }).join('')
+    + rows.map((r, i) => { const y = Math.min(Y(0), Y(r.value)), hh = Math.max(1, Math.abs(Y(r.value) - Y(0))); return '<rect class="bar-r ' + (highlight != null ? (r.n === highlight ? 'up' : 'zero') : r.value > 0 ? 'up' : r.value < 0 ? 'down' : 'zero') + '" x="' + (L + i * bw + 1).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + hh.toFixed(1) + '" data-tip="입력 ' + r.n + ' → ' + esc(label) + ' ' + r.value + '"/>'; }).join('')
     + '<g class="tick"><text x="' + (L - 5) + '" y="' + (T + 5) + '" text-anchor="end">' + hi + '</text><text x="' + (L - 5) + '" y="' + (B + 4) + '" text-anchor="end">' + lo + '</text><text x="' + L + '" y="' + (h - 10) + '">' + rows[0].n + '</text><text x="' + R + '" y="' + (h - 10) + '" text-anchor="end">' + rows.at(-1).n + '</text></g></svg><figcaption>가로축은 입력, 세로축은 ' + esc(label) + '입니다. 0보다 크면 주황, 작으면 청록입니다.</figcaption></figure>';
 }
 

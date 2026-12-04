@@ -254,7 +254,7 @@ export default {
       render: ({pairs, counts}, {k, N}) => {
         const rows = []; for (let g = 2; g <= 40; g += 2) rows.push({n: g, value: counts.get(g) || 0});
         return {metric: N + '까지 간격 ' + k + '인 이웃 소수 쌍 ' + pairs.length + '개',
-          html: barChart(rows, '쌍의 개수', {hi: k, caption: '가로축은 간격 2, 4, …, 40, 세로축은 그런 이웃 소수 쌍의 개수입니다. 주황 막대가 고른 간격 ' + k + '입니다.'}) + '<details><summary>간격 ' + k + '인 쌍 목록</summary>' + (pairs.length ? pillList(pairs.slice(0, 120).map(([a, b]) => a + '→' + b)) + (pairs.length > 120 ? '<p>처음 120개만 보입니다.</p>' : '') : '<p>없습니다.</p>') + '</details>'
+          html: barChart(rows, '쌍의 개수', {highlight: k, caption: '가로축은 간격 2, 4, …, 40, 세로축은 그런 이웃 소수 쌍의 개수입니다. 주황 막대가 고른 간격 ' + k + '입니다.'}) + '<details><summary>간격 ' + k + '인 쌍 목록</summary>' + (pairs.length ? pillList(pairs.slice(0, 120).map(([a, b]) => a + '→' + b)) + (pairs.length > 120 ? '<p>처음 120개만 보입니다.</p>' : '') : '<p>없습니다.</p>') + '</details>'
             + '<details><summary>개수가 늘어나는 계단 그래프</summary>' + stairs(pairs.map(([a, b], i) => [b, i + 1]), '수', '간격 ' + k + ' 쌍') + '</details>'};
       },
       note: ({pairs}, {k, N}) => ['간격 ' + k + ' · 범위 ' + N, pairs.length + '쌍']
