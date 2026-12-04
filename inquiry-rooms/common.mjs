@@ -31,7 +31,7 @@ export function setup(topics, groups, mounts) {
     const nav = '<nav class="topic-nav" aria-label="주제 이동"><a href="#">← 주제 목록</a>'
       + (prev ? '<a href="#' + prev.id + '">이전: ' + prev.name + '</a>' : '')
       + (next ? '<a href="#' + next.id + '">다음: ' + next.name + '</a>' : '') + '</nav>';
-    const sourceName = topic.sourceName || (topic.source?.includes('mathworld') ? 'Wolfram MathWorld' : '더 읽기');
+    const sourceName = topic.sourceName || (topic.source?.includes('mathworld') ? 'Wolfram MathWorld' : topic.source?.includes('wikipedia') ? '위키백과(영어)' : '더 읽기');
     $('#experiment').innerHTML = nav + '<p class="topic-meta"><b>' + topic.name + '</b>' + (label ? ' <span class="cat-st st-' + topic.status + '">' + label + '</span>' : '') + '</p><p>' + topic.rule + '</p><div class="work"><div class="display"></div><aside class="guide"><h3>탐구 질문</h3><p>' + topic.prompt + '</p>' + (topic.guide || '') + (topic.source ? '<a class="source" href="' + topic.source + '">참고 자료 | ' + sourceName + '</a>' : '') + '</aside></div>';
     notebook.hidden = false;
     const record = attachNotebook(topic.id, topic.name, topic.prompt);

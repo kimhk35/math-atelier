@@ -63,3 +63,30 @@ export function stairs(points, xLabel, yLabel) {
 }
 
 export const pillList = items => '<div class="pills">' + items.map(x => '<span>' + x + '</span>').join('') + '</div>';
+
+// 구간 위 점: [a,b] 수직선에 points 표시
+export function segmentDots(a, b, points, {label = '소수', caption = ''} = {}) {
+  const L = 30, R = 490, X = v => L + (v - a) * (R - L) / ((b - a) || 1);
+  const body = '<path class="axis" d="M' + L + ' 60H' + R + '"/><path class="axis" d="M' + L + ' 50V70M' + R + ' 50V70"/>'
+    + points.map(p => '<circle class="pt alt" r="6" cx="' + X(p).toFixed(1) + '" cy="60" data-tip="' + label + ' ' + p + '"/>' + (points.length <= 14 ? '<text class="hl" x="' + X(p).toFixed(1) + '" y="40" text-anchor="middle">' + p + '</text>' : '')).join('')
+    + '<g class="tick"><text x="' + L + '" y="92" text-anchor="middle">' + a + '</text><text x="' + R + '" y="92" text-anchor="middle">' + b + '</text></g>';
+  return svg(520, 104, a + '부터 ' + b + ' 사이 ' + label + ' ' + points.length + '개', body, caption);
+}
+// 1이 p개 늘어선 2진수(메르센 수)
+export function bitRow(p, cls = 'live') {
+  const per = Math.min(p, 32), rows = Math.ceil(p / per), cell = 15;
+  let body = '';
+  for (let i = 0; i < p; i++) body += '<g class="cell ' + cls + '"><rect x="' + (4 + (i % per) * cell) + '" y="' + (4 + Math.floor(i / per) * cell) + '" width="' + (cell - 2) + '" height="' + (cell - 2) + '" rx="2"/></g>';
+  return svg(per * cell + 8, rows * cell + 8, '2진수로 1이 ' + p + '개', body, '2<sup>' + p + '</sup>−1을 2진수로 쓰면 1이 ' + p + '개 늘어섭니다.');
+}
+
+// 0선 위아래 막대
+export function barChart(rows, label, {hi, caption} = {}) {
+  const w = 520, h = 200, L = 46, R = 508, T = 12, B = 170;
+  const vals = rows.map(r => r.value), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
+  const Y = v => B - (v - lo) * (B - T) / ((hi - lo) || 1), bw = (R - L) / rows.length;
+  return '<figure class="viz"><svg class="chart viz-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" tabindex="0" aria-label="' + esc(label) + ' 막대그래프"><path class="axis" d="M' + L + ' ' + T + 'V' + B + '"/><path class="axis" d="M' + L + ' ' + Y(0) + 'H' + R + '"/>'
+    + rows.map((r, i) => { const y = Math.min(Y(0), Y(r.value)), hh = Math.max(1, Math.abs(Y(r.value) - Y(0))); return '<rect class="bar-r ' + (hi != null ? (r.n === hi ? 'up' : 'zero') : r.value > 0 ? 'up' : r.value < 0 ? 'down' : 'zero') + '" x="' + (L + i * bw + 1).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + hh.toFixed(1) + '" data-tip="입력 ' + r.n + ' → ' + esc(label) + ' ' + r.value + '"/>'; }).join('')
+    + '<g class="tick"><text x="' + (L - 5) + '" y="' + (T + 5) + '" text-anchor="end">' + hi + '</text><text x="' + (L - 5) + '" y="' + (B + 4) + '" text-anchor="end">' + lo + '</text><text x="' + L + '" y="' + (h - 10) + '">' + rows[0].n + '</text><text x="' + R + '" y="' + (h - 10) + '" text-anchor="end">' + rows.at(-1).n + '</text></g></svg><figcaption>가로축은 입력, 세로축은 ' + esc(label) + '입니다. 0보다 크면 주황, 작으면 청록입니다.</figcaption></figure>';
+}
+

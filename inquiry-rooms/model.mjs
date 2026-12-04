@@ -117,3 +117,50 @@ export function birthdayClass(n, random = Math.random) {
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (days[i] === days[j]) pairs.push([i, j]);
   return {days, pairs};
 }
+
+// ---- 소수 도구 ----
+const sieveCache = new Map();
+// 0..n 합성수 표시(1이면 합성수 또는 0·1)
+export function compositeTable(n) {
+  if (sieveCache.has(n)) return sieveCache.get(n);
+  const c = new Uint8Array(n + 1); c[0] = 1; if (n >= 1) c[1] = 1;
+  for (let p = 2; p * p <= n; p++) if (!c[p]) for (let m = p * p; m <= n; m += p) c[m] = 1;
+  if (sieveCache.size > 8) sieveCache.clear();
+  sieveCache.set(n, c);
+  return c;
+}
+export function primesUpTo(n) { const c = compositeTable(n), out = []; for (let i = 2; i <= n; i++) if (!c[i]) out.push(i); return out; }
+// a < p < b 인 소수
+export function primesBetween(a, b) { const out = []; for (let i = a + 1; i < b; i++) if (isPrime(i)) out.push(i); return out; }
+
+// 거듭제곱 나머지(BigInt)
+export function modPow(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+
+// 메르센 수 2^p-1: 뤼카–레머 판정(p는 소수)
+export function lucasLehmer(p) {
+  if (p === 2) return true;
+  const M = (1n << BigInt(p)) - 1n; let s = 4n;
+  for (let i = 0; i < p - 2; i++) s = (s * s - 2n) % M;
+  return s === 0n;
+}
+// 2^p-1의 작은 약수(2kp+1 꼴만 가능) — 없으면 null
+export function smallFactorMersenne(p, limit = 200000) {
+  const M = (1n << BigInt(p)) - 1n;
+  if (p > 1 && !isPrime(p)) { for (let d = 2; d < p; d++) if (p % d === 0) return (1n << BigInt(d)) - 1n; }
+  for (let k = 1; 2 * k * p + 1 <= limit * p; k++) { const q = BigInt(2 * k * p + 1); if (q * q > M) return null; if (M % q === 0n) return q; if (k > limit) break; }
+  return null;
+}
+export const fermatNumber = n => (1n << (1n << BigInt(n))) + 1n;
+// 페팽 판정: F_n이 소수이면 3^((F-1)/2) ≡ -1
+export function pepin(n) { if (n === 0) return true; const F = fermatNumber(n); return modPow(3n, (F - 1n) / 2n, F) === F - 1n; }
+// F_n의 작은 약수(k·2^(n+2)+1 꼴)
+export function smallFactorFermat(n, limit = 200000) {
+  const F = fermatNumber(n), step = 1n << BigInt(n + 2);
+  for (let k = 1n; k <= BigInt(limit); k++) { const q = k * step + 1n; if (q * q > F) return null; if (F % q === 0n) return q; }
+  return null;
+}
+export function landauList(N) { const out = []; for (let n = 1; n <= N; n++) if (isPrime(n * n + 1)) out.push(n); return out; }
+export function sophieGermain(N) { return primesUpTo(N).filter(p => isPrime(2 * p + 1)); }
+export function cunningham(p) { const chain = []; let q = p; while (isPrime(q) && chain.length < 20) { chain.push(q); q = 2 * q + 1; } return chain; }
+// 이웃한 두 소수의 차이가 k인 쌍(둘 다 N 이하)
+export function gapPairs(N, k) { const ps = primesUpTo(N), out = []; for (let i = 1; i < ps.length; i++) if (ps[i] - ps[i - 1] === k) out.push([ps[i - 1], ps[i]]); return out; }

@@ -78,3 +78,21 @@ for (const t of ready) {
   }
 }
 console.log('inquiry lab: ' + ready.length + ' topics passed');
+
+// --- 난제 1묶음 수학 값 ---
+{
+  const m = model;
+  const mers = []; for (let p = 2; p <= 127; p++) if (m.isPrime(p) && m.lucasLehmer(p)) mers.push(p);
+  assert.deepEqual(mers, [2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127], '메르센 지수');
+  assert.equal(m.smallFactorMersenne(11), 23n);
+  assert.equal(m.smallFactorMersenne(29), 233n);
+  assert.equal(m.fermatNumber(5), 4294967297n);
+  assert.equal(m.pepin(4), true); assert.equal(m.pepin(5), false); assert.equal(m.pepin(11), false);
+  assert.equal(m.smallFactorFermat(5), 641n); assert.equal(m.smallFactorFermat(6), 274177n);
+  const pr = m.primesUpTo(100); assert.equal(pr.length, 25); assert.equal(pr.at(-1), 97);
+  assert.deepEqual(m.primesBetween(25, 36), [29, 31]);
+  assert.deepEqual(m.landauList(20), [1, 2, 4, 6, 10, 14, 16, 20]);
+  assert.deepEqual(m.sophieGermain(50), [2, 3, 5, 11, 23, 29, 41]);
+  assert.deepEqual(m.cunningham(2), [2, 5, 11, 23, 47]);
+  assert.equal(m.gapPairs(100, 2).length, 8); assert.equal(m.gapPairs(100, 4).length, 7);
+}
