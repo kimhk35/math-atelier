@@ -675,6 +675,7 @@
     );
   }
   function drawStage() {
+    if (current) globalThis.EuclidProgress?.stage(current.id, stage, current.p.en.length);
     if (!current) return;
     const { p, k } = current,
       text = language === "en" ? p.en[stage] : k.steps[stage];
