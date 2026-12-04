@@ -32,6 +32,10 @@ import { sceneLabels } from './activity.js';
 import { recordRoles, rolesFor } from './roles.js';
 import { formulaNode } from './formula.js';
 import { linkSentence } from './linking.js';
+import { createClassMode } from './classroom.js';
+const classMode = createClassMode();
+// 수업 모드에서 밝은 배경을 고르면 그림도 밝은 배경용 색으로 그린다
+const boardDark = () => !(classMode.active && document.documentElement.dataset.classTheme === 'light');
 const $ = (id) => document.getElementById(id);
 const GUIDES = {
   A1: {
@@ -404,6 +408,7 @@ function proofSvg() {
     focusEdge,
     highlight,
     motion,
+    dark: boardDark(),
     roles: currentRoles(),
   });
 }
@@ -664,6 +669,7 @@ function showReader(r, initialStep) {
 }
 function route() {
   if (!loaded) return;
+  classMode.exit();
   const [hash, params = ''] = location.hash.slice(1).split('?'),
     p = new URLSearchParams(params);
   if (leaveRoom) {
@@ -784,6 +790,39 @@ $('pin').addEventListener('click', () => {
   renderPin();
 });
 $('copy-link').addEventListener('click', (event) => copyUrl(event.currentTarget));
+$('reader-class').addEventListener('click', () =>
+  classMode.enter('reader', {
+    next: () => setStep(step + 1),
+    prev: () => setStep(step - 1),
+    theme: showDiagram,
+    exit: () => {
+      showDiagram();
+      $('reader-class').focus({ preventScroll: true });
+    },
+  }),
+);
+// 첫 화면 수업 모드: 다음·이전으로 대표 직각삼각형을 차례로 보여 준다
+const HERO_PRESETS = [
+  [3, 4],
+  [6, 8],
+  [5, 5],
+  [2, 7],
+  [4.5, 6],
+];
+let heroPreset = 0;
+function heroShow(n) {
+  heroPreset = (n + HERO_PRESETS.length) % HERO_PRESETS.length;
+  [$('side-a').value, $('side-b').value] = HERO_PRESETS[heroPreset].map(String);
+  hero();
+}
+$('hero-class').addEventListener('click', () => {
+  $('angle-experiment').open = false;
+  classMode.enter('hero', {
+    next: () => heroShow(heroPreset + 1),
+    prev: () => heroShow(heroPreset - 1),
+    exit: () => $('hero-class').focus({ preventScroll: true }),
+  });
+});
 $('side-a').addEventListener('input', hero);
 $('side-b').addEventListener('input', hero);
 document.querySelector('.skip').addEventListener('click', (e) => {

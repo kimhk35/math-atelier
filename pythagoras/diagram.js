@@ -189,6 +189,7 @@ function drawPanel(d, w, h, opts) {
       );
     }
   const strokes = [];
+  const roleSpots = [];
   const drawLines = (items, dashed = false) => {
     for (const raw of items || []) {
       const names = sequence(raw, points);
@@ -258,6 +259,23 @@ function drawPanel(d, w, h, opts) {
         at = mid(corners[0], corners[2]);
         text = name + '²';
         fontSize = Math.max(13, Math.min(24, distance(p, q) * 0.3));
+        // 가운데에 다른 점(페리갈의 중심 O 등)이 있으면 삼각형 반대쪽으로 비켜 쓴다
+        const others = [
+          ...Object.entries(coords)
+            .filter(([n]) => !square.includes(n))
+            .map(([, c]) => c),
+          ...(d.marks || []).map((m) => m.at || m.point).filter(Array.isArray).map(map),
+        ];
+        const room = (c) => Math.min(Infinity, ...others.map((o) => distance(o, c)));
+        if (room(at) < fontSize * 1.6) {
+          // 가운데와 네 꼭짓점 쪽 1/4 지점 가운데 다른 점에서 가장 먼 곳
+          const centre = at;
+          const toward = (c, f) => [centre[0] + (c[0] - centre[0]) * f, centre[1] + (c[1] - centre[1]) * f];
+          const edges = corners.map((c, i) => mid(c, corners[(i + 1) % 4]));
+          const spots = [centre];
+          for (const f of [0.25, 0.4]) for (const c of [...corners, ...edges]) spots.push(toward(c, f));
+          at = spots.reduce((x, y) => (room(y) > room(x) ? y : x));
+        }
       } else {
         const m = mid(p, q),
           o = coords[corner(k)],
@@ -267,6 +285,7 @@ function drawPanel(d, w, h, opts) {
         text = name;
         fontSize = 15;
       }
+      roleSpots.push(at);
       panel.append(
         svgElement(
           'text',
@@ -416,7 +435,7 @@ function drawPanel(d, w, h, opts) {
   }
   if (!mini && (labels || hl.length)) {
     const center = [w / 2, h / 2],
-      placed = [];
+      placed = [...roleSpots];
     const extra = Object.keys(coords).filter((n) => /^[A-Z][0-9′']*$/.test(n) && sentence?.includes(n));
     const allow = new Set(
       labels

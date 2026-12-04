@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { linkSentence } from '../pythagoras/linking.js';
 import { geometry } from '../pythagoras/diagram.js';
+import { recordRoles } from '../pythagoras/roles.js';
 
 const root = path.dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
 const dataDir = path.join(root, 'pythagoras/data');
@@ -88,6 +89,13 @@ for (const r of entries)
       geometry(r.drawing, '', { highlight: p.names, sentence: s });
     }
   }
+// 정사각형 가운데에 다른 점·숫자가 있으면 a² b² c² 글자가 비켜 선다(페리갈 G9)
+const g9svg = walk(geometry(g9.drawing, '', { roles: recordRoles(g9) })).filter((n) => n.name === 'text');
+const roleTexts = g9svg.filter((n) => n.attrs.class === 'role-label');
+const otherTexts = g9svg.filter((n) => n.attrs.class !== 'role-label');
+for (const r of roleTexts)
+  for (const o of otherTexts)
+    assert(Math.hypot(r.attrs.x - o.attrs.x, r.attrs.y - o.attrs.y) > 12, r.textContent + ' vs ' + o.textContent);
 console.log('linked ' + links + ' / ' + tokens + ' capital tokens');
 assert(links / tokens > 0.6);
 console.log('Linking checked.');

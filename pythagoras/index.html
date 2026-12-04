@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/pythagoras/lab.css" />
     <link rel="stylesheet" href="/pythagoras/workroom.css" />
     <link rel="stylesheet" href="/pythagoras/stage.css" />
+    <link rel="stylesheet" href="/pythagoras/classroom.css" />
     <script>
       if (/^#(?:proof\/|compare(?:\/|$)|(?:puzzle|stage|challenge)(?:\/|$)|notes$)/i.test(location.hash))
         document.documentElement.dataset.opening = 'true';
@@ -73,6 +74,7 @@
                 aria-label="직각변 b의 길이"
               />
             </div>
+            <button type="button" class="outline class-enter" id="hero-class">수업 모드로 크게 보기</button>
             <details id="angle-experiment" class="angle-experiment">
               <summary>두 변 사이의 각이 달라지면?</summary>
               <label for="angle-input">끼인각 <output id="angle-value" for="angle-input">90°</output></label>
@@ -174,7 +176,8 @@
           <a id="back-list" href="#catalog">증명 도감으로</a>
           <div>
             <button type="button" class="outline" id="pin" aria-pressed="false">저장하기</button
-            ><button type="button" class="outline" id="copy-link">주소 복사</button>
+            ><button type="button" class="outline" id="copy-link">주소 복사</button
+            ><button type="button" class="solid class-enter" id="reader-class">수업 모드</button>
           </div>
         </div>
         <p class="type-line" id="proof-tag"></p>
