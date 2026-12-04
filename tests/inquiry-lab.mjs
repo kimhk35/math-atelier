@@ -124,3 +124,25 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.equal(m.aliquot(276, 120).end, 'big');
   console.log('inquiry lab: batch 2 math passed');
 }
+// --- 난제 3묶음 수학 값 ---
+{
+  const m = model;
+  assert.equal(m.piDigits(20), '14159265358979323846'); assert.equal(m.piDigits(800).indexOf('999999') + 1, 762);
+  assert.deepEqual(m.ulamCoords(4), [[0, 0], [1, 0], [1, -1], [0, -1]]);
+  assert.ok(Math.abs(m.logIntegral(1e6) - 78627.549) < 0.01);
+  assert.deepEqual(m.primeCountCurve(100, 4).at(-1), [100, 25]);
+  const r = m.primeRace(30000); let first = 0; for (let n = 1; n <= 30000; n++) if (r.one[n] > r.three[n]) { first = n; break; } assert.equal(first, 26861);
+  assert.deepEqual(m.eulerBricks(300).map(b => [b.a, b.b, b.c]), [[44, 117, 240], [240, 252, 275]]);
+  const cong = []; for (let n = 1; n <= 30; n++) if (m.squarefreePart(n) === n && m.tunnell(n).congruent) cong.push(n);
+  assert.deepEqual(cong, [5, 6, 7, 13, 14, 15, 21, 22, 23, 29, 30]);
+  assert.equal(m.squarefreePart(20), 5); assert.equal(m.squarefreePart(72), 2);
+  for (const n of [5, 6, 7, 20]) { const [[a1, a2], [b1, b2], [c1, c2]] = m.congruentTriangle(n); assert.ok(Math.abs(a1 / a2 * b1 / b2 / 2 - n) < 1e-9); assert.ok(Math.abs((a1 / a2) ** 2 + (b1 / b2) ** 2 - (c1 / c2) ** 2) < 1e-6); }
+  assert.equal(m.congruentTriangle(1), null);
+  const beal = m.bealSearch(10, 5); assert.ok(beal.length > 5 && beal.every(s => s.g > 1 && s.a ** s.x + s.b ** s.y === s.c ** s.z));
+  const g = m.unitGraph('moser'); for (const [a, b] of g.edges) assert.ok(Math.abs(Math.hypot(g.pts[a][0] - g.pts[b][0], g.pts[a][1] - g.pts[b][1]) - 1) < 1e-9);
+  assert.equal(m.colorGraph(7, g.edges, 3), null); assert.ok(m.colorGraph(7, g.edges, 4));
+  assert.deepEqual([5, 6].map(m.triangleFreeColorings), [12, 0]);
+  const circle = Array.from({length: 120}, (_, i) => [Math.cos(i * Math.PI / 60), Math.sin(i * Math.PI / 60)]);
+  assert.ok(Math.abs(m.inscribedSquare(circle, 0.01).diag - 2) < 1e-9);
+  console.log('inquiry lab: batch 3 math passed');
+}
