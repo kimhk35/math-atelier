@@ -3,10 +3,13 @@ const path = require('node:path');
 const root = 'inquiry-rooms';
 const publicDir = 'public';
 const {rooms,renderRoom}=require('./scripts/inquiry-pages.cjs');
-const shared = fs.readdirSync(root).filter(file=>file !== 'room.html');
+const shared = fs.readdirSync(root,{recursive:true}).map(f=>String(f).split(path.sep).join('/'))
+  .filter(file=>!file.endsWith('.html') && fs.statSync(path.join(root,file)).isFile());
 const dest = path.join(publicDir,root);
-fs.mkdirSync(dest,{recursive:true});
-for (const file of shared) fs.copyFileSync(path.join(root,file),path.join(dest,file));
+for (const file of shared) {
+  fs.mkdirSync(path.dirname(path.join(dest,file)),{recursive:true});
+  fs.copyFileSync(path.join(root,file),path.join(dest,file));
+}
 const url = room => '/' + room.slug + '/';
 for (const room of rooms) {
   const folder = path.join(publicDir,room.slug);
@@ -40,7 +43,9 @@ patch('atelier.js',[
   [routeAnchor,'if(e[0] === "lab" && '+JSON.stringify(rooms.map(r=>r.slug))+'.includes(a?.module)){ location.replace("/"+a.module+"/"); return; }\n  '+routeAnchor],
   [homeAnchor,homeAnchor+cards],[hallAnchor,nav+hallAnchor]
 ]);
-const version='20261204-inquiry-workshop';
-patch('index.html',[['src="atelier.js?v=20261204-pythagoras-workshop"','src="atelier.js?v='+version+'"']]);
+const version='20261205-inquiry-v2';
+function patchRe(file,re,value){const target=path.join(publicDir,file);const c=fs.readFileSync(target,'utf8');if(!re.test(c))throw Error('Missing '+file+' pattern '+re);fs.writeFileSync(target,c.replace(re,()=>value));}
+patchRe('index.html',/src="atelier\.js\?[^"]+"/,'src="atelier.js?v='+version+'"');
 const assets=[...rooms.map(url),...shared.map(file=>'/'+root+'/'+file)];
-patch('sw.js',[['const VERSION = "20261204-pythagoras-workshop";','const VERSION = "'+version+'";'],['const CORE = [','const CORE = ['+assets.map(s=>JSON.stringify(s)).join(',')+',']]);
+patchRe('sw.js',/const VERSION = "[^"]+";/,'const VERSION = "'+version+'";');
+patch('sw.js',[['const CORE = [','const CORE = ['+assets.map(s=>JSON.stringify(s)).join(',')+',']]);

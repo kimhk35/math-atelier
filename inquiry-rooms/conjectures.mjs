@@ -1,3 +1,4 @@
+import {topics, groups} from './conjecture-topics.mjs';
 import {addChallenge} from './challenges.mjs';
 import {addRange} from './range.mjs';
 import {orbit, partitions, twins, properDivisors} from './model.mjs';
@@ -25,7 +26,7 @@ function chart(values, peak) {
   const points = values.map((n, i) => x(i) + ' ' + y(n)).join(' ');
   return '<figure><svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="각 단계의 수열 값"><path d="M42 12V130H507" fill="none" stroke="currentColor" opacity=".4"/><g fill="currentColor" font-size="13"><text x="36" y="134" text-anchor="end">1</text>' + (peak > 1 ? '<text x="36" y="18" text-anchor="end">' + peak + '</text>' : '') + '<text x="42" y="154">0단계</text>' + (values.length > 1 ? '<text x="507" y="154" text-anchor="end">' + (values.length-1) + '단계</text>' : '') + '</g><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.7"/><circle cx="42" cy="'+y(values[0])+'" r="4" fill="currentColor"/></svg><figcaption>가로축은 단계입니다. 세로축은 값이 두 배가 될 때마다 같은 높이만큼 올라가는 로그 눈금입니다.</figcaption></figure>';
 }
-setup({
+setup(topics, groups, {
   perfect: {
     name:'홀수 완전수', title:'자기 자신을 빼고 약수를 더하면 원래 수가 될까?',
     rule:'자기 자신을 제외한 양의 약수를 진약수라고 합니다. 진약수의 합이 원래 수와 같으면 완전수입니다.',

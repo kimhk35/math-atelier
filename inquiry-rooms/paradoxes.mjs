@@ -1,3 +1,4 @@
+import {topics, groups as topicGroups} from './paradox-topics.mjs';
 import {repeatedSample, seedField, trace} from './repeat.mjs';
 import {zeno} from './zeno.mjs';
 import {playDoor, sameBirthday, matchesMyBirthday, birthdayTrial, groups} from './model.mjs';
@@ -78,7 +79,7 @@ function simpson(panel, record) {
     result.innerHTML='<p class="metric">'+(winner===guessed?'예상과 같습니다. ':'예상과 다릅니다. ')+['전체는 A팀이 앞섭니다.','전체는 B팀이 앞섭니다.','전체 정답률이 같습니다.'][winner]+'</p><table><caption>맞힌 문제 수 / 푼 문제 수</caption><thead><tr><th>난도</th><th>A팀</th><th>B팀</th></tr></thead><tbody>'+row('쉬움',easy)+row('어려움',hard)+row('전체',[a,200,b,200])+'</tbody></table>'+bars('A팀 전체 '+pct(a/200),a/2)+bars('B팀 전체 '+pct(b/200),b/2,true)+'<p>전체 정답률에는 각 난도의 문제 수가 가중치로 작용합니다. A팀의 쉬운 문제 수를 100으로 바꾸어 두 팀의 구성을 같게 해 보세요.</p>';
   };
 }
-setup({
+setup(topics, topicGroups, {
   zeno:{name:'제논의 이분법',title:'절반씩 끝없이 나누면 1미터를 가는 데 얼마나 걸릴까?',rule:'1미터 앞에 도착점이 있습니다. 남은 거리의 절반씩 이동하면서 각 단계의 위치와 시간을 확인해 보세요.',prompt:'남은 거리가 처음으로 1센티미터보다 작아지는 단계는 언제일까요?',guide:'<p>남은 거리는 n단계에서 1/2ⁿ m입니다. 유한한 단계에서는 늘 거리가 남습니다. 초속 1 m일 때 각 이동 시간의 합은 단계가 늘어날수록 1초에 가까워집니다.</p>',sourceUrl:'https://plato.stanford.edu/entries/paradox-zeno/',mount:zeno},
   monty:{name:'몬티 홀',title:'빈 문이 열리면 선택을 바꿀까?',rule:'문 세 개 중 한 곳에 상품이 있습니다. 상품 위치를 아는 진행자는 내가 고르지 않은 빈 문을 반드시 하나 열고 선택을 바꿀 기회를 줍니다.',prompt:'진행자가 문을 열면 처음 고른 문에 상품이 있을 확률도 달라질까요?',guide:'<p>한 판을 직접 해 본 뒤 유지와 변경을 1000판씩 비교해 보세요. 열 수 있는 빈 문이 두 개이면 진행자는 무작위로 하나를 고릅니다.</p><a href="/#/lab/lab-monty-hall">특별관 몬티 홀 활동</a>',source:'MontyHallProblem',mount:doors},
   birthday:{name:'생일 역설',title:'우리 반에 생일이 같은 두 사람이 있을까?',rule:'윤년을 제외한 365일에 생일이 같은 확률로 분포하며 각 사람의 생일은 서로 독립이라고 가정합니다.',prompt:'내 생일과 같은 친구를 찾는 경우와 반에서 임의의 두 사람을 고르는 경우는 어떻게 다를까요?',guide:'<p>먼저 23명으로 실험하세요. 다음에는 인원을 한 명씩 줄여 이론값이 절반 아래로 내려가는 지점을 찾아보세요.</p><a href="/#/lab/lab-birthday">특별관 생일 문제 활동</a>',source:'BirthdayProblem',mount:birthday},
