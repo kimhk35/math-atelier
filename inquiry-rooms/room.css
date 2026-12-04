@@ -65,3 +65,4 @@ html{--up:#c2410c;--down:#0e7490}html[data-theme=dark]{--up:#fdba74;--down:#67e8
 .viz-chart .bar-r.up{fill:var(--up)}.viz-chart .bar-r.down{fill:var(--down)}.viz-chart .bar-r.zero{fill:var(--accent)}
 .doors.many{grid-template-columns:repeat(10,1fr);gap:.25rem}.doors.many button{min-height:2.4rem;border-radius:.5rem .5rem .15rem .15rem;padding:0;border-width:1.5px}.doors.many button span{font-size:.8rem}
 .doors button.opened{opacity:.35}.doors button.prize{background:var(--up);color:#fff;border-color:var(--up)}
+.tri{width:auto}.tri th{white-space:nowrap;color:var(--sub);font-weight:600}.tri td{padding:.2rem .4rem;text-align:center;white-space:nowrap;border-bottom:0;font-variant-numeric:tabular-nums}.tri td.hi,table tr.hi td{color:var(--accent);font-weight:800}.sequence .hl{color:var(--alt);font-weight:700;word-break:break-all}

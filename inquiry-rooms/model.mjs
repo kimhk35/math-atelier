@@ -164,3 +164,54 @@ export function sophieGermain(N) { return primesUpTo(N).filter(p => isPrime(2 * 
 export function cunningham(p) { const chain = []; let q = p; while (isPrime(q) && chain.length < 20) { chain.push(q); q = 2 * q + 1; } return chain; }
 // 이웃한 두 소수의 차이가 k인 쌍(둘 다 N 이하)
 export function gapPairs(N, k) { const ps = primesUpTo(N), out = []; for (let i = 1; i < ps.length; i++) if (ps[i] - ps[i - 1] === k) out.push([ps[i - 1], ps[i]]); return out; }
+
+// ---- 난제 2묶음 ----
+export function andricaMax(N) { const ps = primesUpTo(N); let best = {p: 2, q: 3, d: 0}; for (let i = 1; i < ps.length; i++) { const d = Math.sqrt(ps[i]) - Math.sqrt(ps[i - 1]); if (d > best.d) best = {p: ps[i - 1], q: ps[i], d}; } return best; }
+export function andricaDiffs(N) { const ps = primesUpTo(N), out = []; for (let i = 1; i < ps.length; i++) out.push([ps[i - 1], Math.sqrt(ps[i]) - Math.sqrt(ps[i - 1])]); return out; }
+// 기록 간격: 그때까지 가장 큰 이웃 소수 간격 (p는 앞 소수)
+export function recordGaps(N) { const ps = primesUpTo(N), out = []; let best = 0; for (let i = 1; i < ps.length; i++) { const g = ps[i] - ps[i - 1]; if (g > best) { best = g; out.push({p: ps[i - 1], gap: g}); } } return out; }
+// 길브레스: 0행은 소수, 다음 행은 이웃 차의 절댓값
+export function gilbreathRows(count, rows) { const out = [primesUpTo(Math.max(10, Math.ceil(count * (Math.log(count + 2) + Math.log(Math.log(count + 2)) + 2)))).slice(0, count)]; for (let r = 1; r <= rows; r++) { const prev = out[r - 1], next = []; for (let i = 1; i < prev.length; i++) next.push(Math.abs(prev[i] - prev[i - 1])); out.push(next); } return out; }
+const isPal = s => s === [...s].reverse().join('');
+// 뒤집어 더하기: steps(회문까지 걸린 횟수, 못 닿으면 null), values(BigInt 문자열)
+export function reverseAdd(n, limit) { let x = BigInt(n); const values = [x.toString()]; for (let k = 1; k <= limit; k++) { x = x + BigInt([...x.toString()].reverse().join('')); values.push(x.toString()); if (isPal(x.toString())) return {steps: k, values}; } return {steps: null, values}; }
+// n!+1이 제곱수인 n
+// 위에서 출발하는 뉴턴 방법: 값이 더 줄지 않으면 그것이 ⌊√v⌋
+export function isqrt(v) { if (v < 2n) return v; let x = 1n << BigInt(Math.ceil(v.toString(2).length / 2)); for (;;) { const y = (x + v / x) >> 1n; if (y >= x) return x; x = y; } }
+export function brocard(N) { const out = []; let f = 1n; for (let n = 1; n <= N; n++) { f *= BigInt(n); const v = f + 1n, mod = Number(v % 64n); if (![0, 1, 4, 9, 16, 17, 25, 33, 36, 41, 49, 57].includes(mod)) continue; const r = isqrt(v); if (r * r === v) out.push(n); } return out; }
+// 4/n = 1/x + 1/y + 1/z (x ≤ y ≤ z) 해를 최대 max개
+export function erdosStraus(n, max = 5, budget = 3e6) {
+  const out = []; let work = 0;
+  for (let x = Math.ceil(n / 4); x <= Math.floor(3 * n / 4) && out.length < max; x++) {
+    const a = 4 * x - n, b = n * x; if (a <= 0) continue;
+    for (let y = Math.max(x, Math.ceil(b / a)); y <= Math.floor(2 * b / a) && out.length < max; y++) {
+      if (++work > budget) return out;
+      const den = a * y - b; if (den <= 0) continue;
+      if ((b * y) % den === 0) { const z = (b * y) / den; if (z >= y) out.push([x, y, z]); }
+    }
+  }
+  return out;
+}
+// 1..N 진약수 합 표
+export function divisorSums(N) { const s = new Uint32Array(N + 1); for (let d = 1; d <= N / 2; d++) for (let m = 2 * d; m <= N; m += d) s[m] += d; return s; }
+export function amicablePairs(N) { const s = divisorSums(N), out = []; for (let a = 2; a <= N; a++) { const b = s[a]; if (b > a && b <= N && s[b] === a) out.push([a, b]); } return out; }
+export function sigmaProper(n) { if (n < 2) return 0; let sum = 1; for (let d = 2; d * d <= n; d++) if (n % d === 0) { sum += d; if (d * d !== n) sum += n / d; } return sum; }
+// 약수합 수열: end = 'zero' | 'cycle' | 'big'(100억을 넘어 멈춤) | 'limit'
+export const ALIQUOT_CAP = 1e10;
+export function aliquot(n, limit) { const values = [n], seen = new Set([n]); let x = n; for (let k = 0; k < limit; k++) { if (x === 0) return {values, end: 'zero'}; if (x > ALIQUOT_CAP) return {values, end: 'big'}; x = sigmaProper(x); values.push(x); if (x === 0) return {values, end: 'zero'}; if (seen.has(x)) return {values, end: 'cycle'}; seen.add(x); } return {values, end: 'limit'}; }
+// 기묘수: 과잉수이지만 진약수 몇 개를 골라 더해 n을 만들 수 없는 수. 만들 수 있는 합을 BigInt 비트로 기억한다.
+export function isSemiperfect(n) { let can = 1n; const bit = 1n << BigInt(n); for (let d = 1; d < n; d++) if (n % d === 0) { can |= can << BigInt(d); if (can & bit) return true; } return false; }
+// n을 만드는 진약수 고르기(없으면 null). 한 수만 다룰 때 쓴다.
+export function semiperfectSubset(n) {
+  const ds = properDivisors(n), from = new Int32Array(n + 1).fill(-1); from[0] = 0;
+  for (let i = 0; i < ds.length; i++) for (let t = n; t >= ds[i]; t--) if (from[t] < 0 && from[t - ds[i]] >= 0) from[t] = i + 1; // t를 내려가며 채우므로 같은 약수를 두 번 쓰지 않는다
+  if (from[n] < 0) return null;
+  const pick = []; for (let t = n; t > 0; t -= ds[from[t] - 1]) pick.push(ds[from[t] - 1]);
+  return pick.sort((a, b) => a - b);
+}
+export function weirdUpTo(N) { const s = divisorSums(N), out = []; for (let n = 2; n <= N; n++) if (s[n] > n && !isSemiperfect(n)) out.push(n); return out; }
+// 1/p 순환마디 길이 = 10의 위수(p는 2, 5가 아닌 소수)
+export function decimalPeriod(p) { if (p % 2 === 0 || p % 5 === 0) return 0; let r = 10 % p, k = 1; while (r !== 1 % p) { r = (r * 10) % p; k++; if (k > p) return 0; } return k; }
+export function fullReptend(N) { return primesUpTo(N).filter(p => p > 5 && decimalPeriod(p) === p - 1); }
+// 1/p 를 긴 나눗셈으로 count자리까지(소수점 아래 숫자 배열)
+export function decimalDigits(p, count) { const out = []; let r = 1; for (let i = 0; i < count; i++) { r *= 10; out.push(Math.floor(r / p)); r %= p; } return out; }

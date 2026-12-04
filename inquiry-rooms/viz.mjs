@@ -45,7 +45,7 @@ export function playerControls(host, player, label = '그리는 과정') {
 const fmt = v => Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toPrecision(3) : String(Math.round(v * 1000) / 1000);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
-// series: [{points:[[x,y],...], label, alt?, updown?, dots?}], 선택: xLabel, yLabel, log(세로 로그), yZero(0선), hline:{y,label}
+// series: [{points:[[x,y],...], label, alt?, updown?, dots?, noLine?(점만)}], 선택: xLabel, yLabel, log(세로 로그), yZero(0선), hline:{y,label}
 export function axisChart({series = [], xLabel = '', yLabel = '', log = false, hline, domain, width = 520, height = 210, aria = ''} = {}) {
   const all = series.flatMap(s => s.points);
   if (!all.length) return '<p class="muted">그릴 자료가 없습니다. 값을 넣고 다시 계산해 보세요.</p>';
@@ -61,6 +61,7 @@ export function axisChart({series = [], xLabel = '', yLabel = '', log = false, h
     const pts = s.points.map(([x, y]) => [X(x), Y(ty(y)), x, y]);
     let path;
     if (s.updown) path = pts.slice(1).map((p, i) => '<line class="seg ' + (p[3] > pts[i][3] ? 'up' : 'down') + '" x1="' + pts[i][0].toFixed(1) + '" y1="' + pts[i][1].toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>').join('');
+    else if (s.noLine) path = '';
     else path = '<polyline class="ln ' + cls + '" points="' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + '"/>';
     const step = Math.max(1, Math.ceil(pts.length / 160));
     const dots = (s.dots !== false) ? pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map(p => '<circle class="pt ' + cls + '" r="' + (pts.length > 60 ? 2.2 : 3.4) + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" data-tip="' + esc((s.label ? s.label + ' · ' : '') + (xLabel || 'x') + ' ' + fmt(p[2]) + ' → ' + (yLabel || 'y') + ' ' + fmt(p[3])) + '"/>').join('') : '';

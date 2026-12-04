@@ -96,3 +96,31 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.deepEqual(m.cunningham(2), [2, 5, 11, 23, 47]);
   assert.equal(m.gapPairs(100, 2).length, 8); assert.equal(m.gapPairs(100, 4).length, 7);
 }
+
+// --- 난제 2묶음 수학 값 ---
+{
+  const m = model;
+  const an = m.andricaMax(1000); assert.equal(an.p, 7); assert.ok(Math.abs(an.d - (Math.sqrt(11) - Math.sqrt(7))) < 1e-12);
+  assert.deepEqual(m.recordGaps(1400).map(r => [r.p, r.gap]), [[2, 1], [3, 2], [7, 4], [23, 6], [89, 8], [113, 14], [523, 18], [887, 20], [1129, 22], [1327, 34]]);
+  const g = m.gilbreathRows(30, 10); assert.ok(g.slice(1).every(r => r[0] === 1)); assert.deepEqual(g[1].slice(0, 5), [1, 2, 2, 4, 2]);
+  assert.equal(m.reverseAdd(89, 100).steps, 24); assert.equal(m.reverseAdd(196, 100).steps, null); assert.equal(m.reverseAdd(56, 10).steps, 1);
+  assert.deepEqual(m.brocard(50), [4, 5, 7]);
+  const es = m.erdosStraus(5, 3); assert.ok(es.length >= 1); for (const [x, y, z] of es) assert.equal(4 * x * y * z, 5 * (x * y + y * z + z * x));
+  assert.deepEqual(m.amicablePairs(10000).map(p => p[0]), [220, 1184, 2620, 5020, 6232]);
+  assert.deepEqual(m.aliquot(12, 50).values, [12, 16, 15, 9, 4, 3, 1, 0]);
+  assert.equal(m.aliquot(220, 50).end, 'cycle'); assert.equal(m.aliquot(6, 50).end, 'cycle');
+  assert.deepEqual(m.weirdUpTo(1000), [70, 836]);
+  assert.deepEqual(m.fullReptend(100), [7, 17, 19, 23, 29, 47, 59, 61, 97]);
+  assert.equal(m.decimalPeriod(7), 6); assert.equal(m.decimalPeriod(3), 1); assert.equal(m.decimalPeriod(11), 2);
+}
+{
+  const m = model;
+  assert.equal(m.isqrt(10n ** 40n), 10n ** 20n); assert.equal(m.isqrt(10n ** 40n - 1n), 10n ** 20n - 1n); assert.equal(m.isqrt(5041n), 71n);
+  assert.deepEqual(m.weirdUpTo(10000), [70, 836, 4030, 5830, 7192, 7912, 9272]);
+  const pick = m.semiperfectSubset(12); assert.equal(pick.reduce((a, b) => a + b, 0), 12); assert.equal(new Set(pick).size, pick.length);
+  assert.equal(m.semiperfectSubset(70), null);
+  assert.deepEqual(m.decimalDigits(7, 6), [1, 4, 2, 8, 5, 7]);
+  assert.equal(m.amicablePairs(20000).find(p => p[0] % 2)?.[0], 12285);
+  assert.equal(m.aliquot(276, 120).end, 'big');
+  console.log('inquiry lab: batch 2 math passed');
+}
