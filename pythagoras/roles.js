@@ -64,7 +64,9 @@ const tokensOf = (text) => String(text || '').match(/[A-Z][A-Z0-9′']*/g) || []
 // 해설에서 "BH=a" 또는 "a=BH" 같은 대응을 찾는다.
 function letterFor(steps, points, edge) {
   const text = steps.join(' ');
-  const re = /([A-Z][A-Z0-9′']*)\s*=\s*([a-z])(?![a-zA-Z0-9])|(?<![a-zA-Z0-9])([a-z])\s*=\s*([A-Z][A-Z0-9′']*)/g;
+  // 글자 앞뒤에 계산 기호가 붙으면(BP=a/2, AB=x+r) 대응이 아니다
+  const re =
+    /([A-Z][A-Z0-9′']*)\s*=\s*([a-z])(?![a-zA-Z0-9²/+×·(−-])|(?<![a-zA-Z0-9²/+×·)−-])([a-z])\s*=\s*([A-Z][A-Z0-9′']*)(?![a-zA-Z0-9²/+×·(−-])/g;
   for (const m of text.matchAll(re)) {
     const token = m[1] || m[4],
       letter = m[2] || m[3];
@@ -96,9 +98,8 @@ export function triangleRoles(panel, steps = []) {
       }
     }
   const mentioned = new Set(tokensOf(steps.join(' ')).flatMap((t) => sequence(t, points)));
-  let best = null,
-    bestScore = -1,
-    tie = false;
+  // 후보마다 직각·정사각형을 먼저 구한다
+  const scored = [];
   for (const { tri, first, face } of candidates.values()) {
     const right = rightVertex(points, tri);
     if (!right) continue;
@@ -110,11 +111,26 @@ export function triangleRoles(panel, steps = []) {
       [right, u],
       [right, v],
       [u, v],
-    ].filter((e) => letterFor(steps, points, e)).length;
-    if (!count && !face && lettered < 2) continue;
+    ].filter((e) => 'abch'.includes(letterFor(steps, points, e) || '-')).length;
+    // 루미스 원전의 기본 삼각형: ABH, H가 직각, AB가 빗변
+    const loomis = right === 'H' && [u, v].sort().join() === 'A,B';
+    if (!count && !face && lettered < 2 && !loomis) continue;
+    scored.push({ tri, first, right, u, v, squares, count, lettered, loomis });
+  }
+  // 정사각형이 둘 이상 붙은 삼각형이 있으면 그 그림의 주인공은 정사각형 쪽이다.
+  // 없을 때만 원전의 기본 삼각형 ABH를 크게 우선한다.
+  const squaredFigure = scored.some((c) => c.count >= 2);
+  let best = null,
+    bestScore = -1,
+    tie = false;
+  for (const c of scored) {
     const score =
-      count * 10 + lettered * 7 + (first ? 5 : 0) + (tri.every((n) => mentioned.has(n)) ? 3 : 0);
-    if (score > bestScore) [best, bestScore, tie] = [{ tri, right, u, v, squares }, score, false];
+      c.count * 10 +
+      c.lettered * 7 +
+      (c.loomis ? (squaredFigure ? 12 : 25) : 0) +
+      (c.first ? 5 : 0) +
+      (c.tri.every((n) => mentioned.has(n)) ? 3 : 0);
+    if (score > bestScore) [best, bestScore, tie] = [c, score, false];
     else if (score === bestScore) tie = true;
   }
   if (!best || tie) return null;
@@ -150,10 +166,19 @@ export function triangleRoles(panel, steps = []) {
     a: [right, aEnd],
     b: [right, bEnd],
     c: [u, v],
-    hypName: hyp && hyp !== 'a' && hyp !== 'b' ? hyp : 'c',
+    hypName: hyp === 'h' ? 'h' : 'c',
     squares: sq,
     source: 'auto',
   };
+}
+
+// 화면에 실제로 그리는 그림(움직이는 모형일 수도 있음)에 맞춘 역할. 손 지정은 원래 그림일 때만 쓴다.
+export function rolesFor(record, drawing) {
+  if (!drawing || drawing === record.drawing) return recordRoles(record);
+  const id = record.group + record.number;
+  if (Object.hasOwn(ROLE_OVERRIDES, id) && ROLE_OVERRIDES[id] === null)
+    return (drawing.panels || [drawing]).map(() => null);
+  return (drawing.panels || [drawing]).map((p) => triangleRoles(p, record.steps));
 }
 
 export function recordRoles(record) {

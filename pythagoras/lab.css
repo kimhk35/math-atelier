@@ -7,9 +7,12 @@
   --line: #cbd6d2;
   --soft: #e7eeea;
   --teal: #06665b;
-  --sea: #84dbc9;
-  --gold: #f3b56b;
-  --blue: #a4badf;
+  --col-a: #ffce8d;
+  --col-b: #8ce9d1;
+  --col-c: #bbd3f8;
+  --sea: var(--col-b);
+  --gold: var(--col-a);
+  --blue: var(--col-c);
   --board: #12343b;
   --boardline: #426068;
   --boardink: #f2f8f5;

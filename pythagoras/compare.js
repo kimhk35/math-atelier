@@ -2,6 +2,7 @@ import { geometry } from './diagram.js';
 import { address, button, copyUrl, replaceViewHash, el, groupText, idOf, link } from './elements.js';
 import { proofPicker } from './activity.js';
 import { worksheet } from './notebook.js';
+import { rolesFor } from './roles.js';
 
 export const PAIRS = [
   {
@@ -195,7 +196,7 @@ export function comparison(root, ctx, left, right, params) {
     const draw = drawings();
     rows.forEach((r, i) => {
       views[i].board.replaceChildren(
-        geometry(draw[i], r.title + ' / ' + r.steps[step], { sentence: r.steps[step] }),
+        geometry(draw[i], r.title + ' / ' + r.steps[step], { sentence: r.steps[step], roles: rolesFor(r, draw[i]) }),
       );
       views[i].explanation.textContent = r.steps[step];
       views[i].eq.hidden = step !== 2;

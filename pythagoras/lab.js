@@ -29,6 +29,7 @@ import { proofNotebook, notesRoom, worksheet } from './notebook.js';
 import { stageRoom } from './stage.js';
 import { challengeRoom } from './challenge.js';
 import { sceneLabels } from './activity.js';
+import { recordRoles, rolesFor } from './roles.js';
 const $ = (id) => document.getElementById(id);
 const GUIDES = {
   A1: {
@@ -226,7 +227,11 @@ function featured() {
     const drawing = el('span', 'featured-icon');
     drawing.setAttribute('aria-hidden', 'true');
     drawing.append(
-      geometry(g.construct ? g.construct(0.62) : r.drawing, g.name, { mini: true, dark: false }),
+      geometry(g.construct ? g.construct(0.62) : r.drawing, g.name, {
+        mini: true,
+        dark: false,
+        roles: rolesFor(r, g.construct ? g.construct(0.62) : r.drawing),
+      }),
     );
     const copy = el('span');
     copy.append(el('small', '', g.aside + ' / ' + groupText(r)), el('strong', '', g.name));
@@ -307,7 +312,7 @@ function renderCatalog() {
       a = link(address(id), '', 'proof-card');
     const thumb = el('span', 'thumb');
     thumb.setAttribute('aria-hidden', 'true');
-    thumb.append(geometry(r.drawing, r.title, { mini: true, dark: false }));
+    thumb.append(geometry(r.drawing, r.title, { mini: true, dark: false, roles: recordRoles(r) }));
     const copy = el('span', 'card-copy');
     copy.append(
       el('small', '', groupText(r) + (r.status ? ' / ' + STATUS[r.status][0] : '')),
@@ -384,12 +389,17 @@ function selectedDrawing() {
   const drawing = workDrawing();
   return drawing.panels?.[whichPanel] || drawing;
 }
+function currentRoles() {
+  const all = rolesFor(readerRecord, workDrawing());
+  return whichPanel >= 0 && workDrawing().panels ? [all[whichPanel]] : all;
+}
 function proofSvg() {
   return geometry(selectedDrawing(), readerRecord.title + ' / ' + readerRecord.steps[step], {
     labels,
     sentence: readerRecord.steps[step],
     focusEdge,
     motion,
+    roles: currentRoles(),
   });
 }
 function showDiagram() {

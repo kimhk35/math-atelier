@@ -24,6 +24,14 @@ assert.deepEqual(sorted(a1.a), ['B', 'H']);
 assert.deepEqual(sorted(a1.b), ['A', 'H']);
 assert.equal(a1.hypName, 'h');
 
+// 루미스의 기본 삼각형 ABH(H 직각)가 있으면 작은 닮은 삼각형보다 먼저 고른다
+for (const id of ['A3', 'A9', 'A15', 'A55']) {
+  const roles = recordRoles(byId.get(id))[0];
+  assert.equal(roles.right, 'H', id);
+  assert.deepEqual(sorted(roles.c), ['A', 'B'], id);
+  assert.deepEqual(sorted(roles.a), ['B', 'H'], id);
+}
+
 // 해설에 대응이 없으면 짧은 직각변이 a
 const plain = triangleRoles(
   { points: { P: [0, 0], Q: [4, 0], R: [0, 3] }, lines: ['PQ', 'QR', 'RP'], polygons: ['PQR'] },
@@ -75,3 +83,12 @@ for (const r of entries) {
 console.log('roles applied: ' + applied + ' / ' + entries.length);
 assert(applied >= 200, '적용 항목이 너무 적음: ' + applied);
 console.log('Roles checked.');
+
+// 원전 기본 삼각형이 주인공인 대수 증명, 빗변 글자는 a·b·c·h 중에서만
+for (const id of ['A75', 'A83', 'A84']) {
+  const roles = recordRoles(byId.get(id))[0];
+  assert.equal(roles.right, 'H', id);
+  assert.deepEqual(sorted(roles.c), ['A', 'B'], id);
+  assert(['c', 'h'].includes(roles.hypName), id + ' ' + roles.hypName);
+}
+console.log('Loomis base triangles checked.');
