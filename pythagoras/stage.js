@@ -1,4 +1,4 @@
-import { button, copyUrl, el, groupText, idOf } from './elements.js';
+import { button, copyUrl, replaceViewHash, el, groupText, idOf } from './elements.js';
 import { activityHeader, activityLinks, sceneLabels } from './activity.js';
 import { sceneCaption, sceneFormula, sceneIllustration, stageDrawing } from './stage-geometry.js';
 
@@ -151,7 +151,7 @@ export function stageRoom(root, ctx, record, params) {
     play.setAttribute('aria-pressed', String(playing));
   }
   function updateUrl() {
-    history.replaceState(null, '', stageAddress(id, position));
+    replaceViewHash(stageAddress(id, position));
   }
   function stop() {
     cancelAnimationFrame(handle);

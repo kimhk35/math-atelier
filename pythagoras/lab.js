@@ -10,7 +10,19 @@ import {
   segmentChoices,
 } from './diagram.js';
 
-import { GROUP, el, link, sourceLink, button, copyUrl, idOf, groupText, address } from './elements.js';
+import {
+  GROUP,
+  el,
+  link,
+  sourceLink,
+  button,
+  copyUrl,
+  idOf,
+  groupText,
+  address,
+  replaceViewHash,
+  isLocalReplacement,
+} from './elements.js';
 import { comparison, comparisonLink } from './compare.js';
 import { puzzleRoom, puzzleId, puzzleThumbnail } from './puzzle-room.js';
 import { proofNotebook, notesRoom, worksheet } from './notebook.js';
@@ -233,7 +245,7 @@ function catalogAddress() {
 }
 function updateSearchUrl() {
   lastList = catalogAddress();
-  history.replaceState(null, '', lastList);
+  replaceViewHash(lastList);
 }
 function normalize(text) {
   return String(text || '')
@@ -512,7 +524,7 @@ function renderTools() {
 }
 function setStep(index, update = true) {
   step = Math.max(0, Math.min(index, readerRecord.steps.length - 1));
-  if (update) history.replaceState(null, '', address(idOf(readerRecord), step));
+  if (update) replaceViewHash(address(idOf(readerRecord), step));
   const names = sceneLabels(readerRecord);
   $('step-name').textContent = step + 1 + '단계 / ' + (names[step] || '이어 보기');
   $('step-text').textContent = readerRecord.steps[step];
@@ -752,17 +764,28 @@ $('angle-experiment').addEventListener('toggle', () => {
   if (!$('angle-experiment').open) $('angle-input').value = 90;
   hero();
 });
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', (event) => {
+  if (!isLocalReplacement(event)) route();
+});
 hero();
 sourceNotes();
-async function initialize() {
-  const groups = await Promise.all(
+async function loadProofGroups() {
+  const embedded = document.getElementById('proof-data');
+  if (embedded) {
+    const sets = JSON.parse(embedded.textContent);
+    return SETS.map((name) => sets[name]);
+  }
+  return Promise.all(
     SETS.map(async (name) => {
       const res = await fetch('/pythagoras/data/' + name + '.json');
       if (!res.ok) throw Error(res.status);
       return res.json();
     }),
   );
+}
+
+async function initialize() {
+  const groups = await loadProofGroups();
   const order = Object.keys(GROUP);
   records = groups
     .flat()

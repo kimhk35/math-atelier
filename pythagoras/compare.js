@@ -1,5 +1,5 @@
 import { geometry } from './diagram.js';
-import { address, button, copyUrl, el, groupText, idOf, link } from './elements.js';
+import { address, button, copyUrl, replaceViewHash, el, groupText, idOf, link } from './elements.js';
 import { proofPicker } from './activity.js';
 import { worksheet } from './notebook.js';
 
@@ -190,7 +190,7 @@ export function comparison(root, ctx, left, right, params) {
     ask.append(detail);
   }
   function update(changeUrl) {
-    if (changeUrl) history.replaceState(null, '', url());
+    if (changeUrl) replaceViewHash(url());
     tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === step)));
     const draw = drawings();
     rows.forEach((r, i) => {
