@@ -1,9 +1,10 @@
 import { altitude, bhaskara, euclid, garfield, geometry, gugu, pieceAt, svgElement } from './diagram.js';
 import { idOf } from './elements.js';
+import { perigal, shear, leonardo, similar } from './stage-models.js';
 import { ROLE_COLORS } from './palette.js';
 
 // 상영관 대표 증명(도감에서 '움직여 보기'가 되는 증명)
-export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16'];
+export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16', 'G9', 'G37', 'G46', 'A18'];
 
 const palette = ['#76e1c8', '#ffc781', '#a8c8ff', '#eba5ba', '#c1d38b', '#c9b7ee', '#80cfe5', '#f1d77e'];
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -32,16 +33,35 @@ function turn(point, pivot, angle) {
   ];
 }
 
-const models = { A1: altitude, G33: euclid, G231: garfield, G253: gugu, A36: bhaskara };
+const models = {
+  A1: altitude,
+  G33: euclid,
+  G231: garfield,
+  G253: gugu,
+  A36: bhaskara,
+  G9: perigal,
+  G37: shear,
+  G46: leonardo,
+  A18: similar,
+};
+const RATIO = { G33: 0.64, A1: 0.64, G9: 0.64, G37: 0.64, G46: 0.64, A18: 0.64 };
 
 export function stageDrawing(r) {
   const id = idOf(r);
-  return models[id] ? models[id](id === 'G33' || id === 'A1' ? 0.64 : 0.75) : r.drawing;
+  return models[id] ? models[id](RATIO[id] || 0.75) : r.drawing;
 }
 
 function stageExtent(id, d, n) {
   if (d.pieces)
     return d.pieces.flatMap((piece) => Array.from({ length: 13 }, (_, i) => pieceAt(piece, i / 12)).flat());
+  // 두 번 밀기: 밀린 평행사변형이 빗변 위로 c만큼 올라간다
+  if (id === 'G37') {
+    const top = d.points.H[1] - d.points.B[0];
+    return [
+      [0, top],
+      [d.points.B[0], top],
+    ];
+  }
   if (id !== 'G253' || n !== 0) return [];
   const s = d.points.B[0];
   const over = ((Math.SQRT2 - 1) * s) / 2;
@@ -52,6 +72,26 @@ function stageExtent(id, d, n) {
 }
 
 const captions = {
+  G9: [
+    '큰 직각변 정사각형의 중심 O를 지나도록 빗변과 평행한 선과 수직인 선을 긋습니다. 네 조각이 생깁니다.',
+    '네 조각을 돌리지 않고 그대로 밀어서 빗변 정사각형의 네 모서리로 옮깁니다.',
+    '가운데 빈 곳에 작은 직각변 정사각형을 밀어 넣으면 빗변 정사각형이 꼭 찹니다.',
+  ],
+  G37: [
+    'H에서 빗변 정사각형까지 수선을 내리면 빗변 정사각형이 두 직사각형으로 나뉩니다.',
+    '정사각형의 한 변을 고정한 채 옆으로 밉니다. 밑변과 높이가 그대로라 평행사변형의 넓이도 그대로입니다.',
+    '한 번 더 밀어 직사각형으로 만들고 아래로 옮기면 빗변 정사각형 안의 직사각형과 꼭 겹칩니다.',
+  ],
+  G46: [
+    '직각변 정사각형 둘에 삼각형 두 개를 붙이고 빗변 정사각형에도 삼각형 두 개를 붙여 육각형 두 개를 만듭니다.',
+    '아래 육각형의 왼쪽 반쪽을 A를 중심으로 90° 돌리면 위 육각형의 반쪽과 꼭 겹칩니다. 두 육각형의 넓이는 같습니다.',
+    '두 육각형에서 똑같은 삼각형 두 개씩을 빼면 한쪽에는 빗변 정사각형이 다른 쪽에는 두 직각변 정사각형이 남습니다.',
+  ],
+  A18: [
+    'B에서 빗변에 수직인 선을 세워 AH의 연장선과 만나는 점을 C라 합니다.',
+    '삼각형 ABC를 AC를 따라 접으면 B는 D에 닿습니다.',
+    '접어서 겹친 두 삼각형은 넓이가 같습니다. 두 넓이를 각각 계산해 같다고 놓습니다.',
+  ],
   A1: [
     'H에서 빗변에 닿는 수선을 따라가세요.',
     '빗변의 양 끝을 각각 고정하고 원래 삼각형의 복사본을 뒤집어 줄이면 두 작은 삼각형에 포개집니다.',
@@ -112,6 +152,14 @@ export function sceneFormula(r, n, d) {
       ][n];
     case 'G231':
       return ['BD = AH　 DC = BH', '△AHB ≅ △BDC\nAB = BC　 ∠ABC = 90°', r.visual][n];
+    case 'G9':
+      return ['O = 큰 정사각형의 중심', '네 조각은 평행이동만 한다', r.visual][n];
+    case 'G37':
+      return ['HL ⟂ AB', '밑변과 높이가 같으면 넓이도 같다', r.visual][n];
+    case 'G46':
+      return ['육각형 = 정사각형 + 삼각형 2개', '반쪽 사각형끼리 합동', r.visual][n];
+    case 'A18':
+      return ['BC ⟂ AB', 'D = B를 AC에 대칭이동한 점', r.visual][n];
     case 'G253':
       return ['네 삼각형의 넓이 합 = 4 × ab/2', '[PQRS] = h²', 'h² = (a + b)² − 2ab = a² + b²'][n];
     case 'A36':
@@ -301,7 +349,146 @@ function bhaskaraFrame(p, scene, t) {
   ];
 }
 
+const plus = (p, q, k = 1) => [p[0] + q[0] * k, p[1] + q[1] * k];
+const minus = (p, q) => [p[0] - q[0], p[1] - q[1]];
+// 축에 나란한 반평면(axis 좌표가 k 이상·이하)으로 다각형 자르기
+function clipHalf(poly, axis, k, sign) {
+  const out = [];
+  poly.forEach((v, i) => {
+    const w = poly[(i + 1) % poly.length];
+    const a = sign * (v[axis] - k),
+      b = sign * (w[axis] - k);
+    if (a >= 0) out.push(v);
+    if (a >= 0 !== b >= 0) {
+      const s = a / (a - b);
+      out.push([v[0] + (w[0] - v[0]) * s, v[1] + (w[1] - v[1]) * s]);
+    }
+  });
+  return out;
+}
+
+// 페리갈(G9): 큰 정사각형의 네 조각을 돌리지 않고 밀어서 빗변 정사각형 네 모서리로, 작은 정사각형은 가운데로
+function perigalFrame(p, scene, t) {
+  const leg = legRoles(p, 'H', 'A', 'B');
+  const leftBig = distance(p.A, p.H) >= distance(p.H, p.B);
+  const bigRole = leftBig ? leg.A : leg.B,
+    smallRole = leftBig ? leg.B : leg.A;
+  const square = points(p, leftBig ? 'AGFH' : 'HBDE');
+  const pieces = [
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
+  ].map(([sx, sy]) => {
+    const part = clipHalf(clipHalf(square, 0, p.O[0], sx), 1, p.O[1], sy);
+    const corner = [sx > 0 ? p.A[0] : p.K[0], sy > 0 ? p.A[1] : p.K[1]];
+    return { from: part, to: part.map((v) => plus(v, minus(corner, p.O))), angle: 0 };
+  });
+  const piece = (pts, i, opacity) => ({ ...face(pts, i, opacity, bigRole), piece: true });
+  if (scene === 0)
+    return [
+      ...pieces.map((pc, i) => piece(pc.from, i, 0.2 + 0.42 * during(t, 0.5, 1))),
+      line([p.P, between(p.P, p.R, during(t, 0, 0.5))], 2),
+      line([p.Q, between(p.Q, p.S, during(t, 0, 0.5))], 2),
+    ];
+  if (scene === 1)
+    return [
+      ...pieces.map((pc, i) => piece(pieceAt(pc, during(t, i * 0.2, 0.4 + i * 0.2)), i, 0.62)),
+      ...pieces.map((pc) => ({ ...line([...pc.to, pc.to[0]], 0), dashed: true })),
+    ];
+  const small = points(p, leftBig ? 'HBDE' : 'AGFH');
+  const shift = minus(between(p.A, p.K, 0.5), centroid(small));
+  return [
+    ...pieces.map((pc, i) => piece(pc.to, i, 0.62)),
+    { ...face(small.map((v) => plus(v, shift, t)), 0, 0.62, smallRole), small: true },
+    ...(t >= 0.97 ? [note(plus(between(p.C, p.K, 0.5), [0, distance(p.A, p.B) * 0.1]))] : []),
+  ];
+}
+
+// 하우프(G37): 정사각형을 한 변을 고정한 채 밀어 평행사변형으로, 다시 밀고 내려서 빗변 정사각형 안의 직사각형으로
+function shearFrame(p, scene, t) {
+  const leg = legRoles(p, 'H', 'A', 'B');
+  const up = [0, -distance(p.A, p.B)];
+  const Gp = plus(p.A, up),
+    Dp = plus(p.B, up);
+  const sL = minus(Gp, p.G),
+    sR = minus(Dp, p.D);
+  if (scene === 0)
+    return [
+      face(points(p, 'AGFH'), 0, 0.48, leg.A),
+      face(points(p, 'HBDE'), 1, 0.48, leg.B),
+      line([p.H, between(p.H, p.L, t)], 2),
+    ];
+  if (scene === 1)
+    return [
+      face([p.A, plus(p.G, sL, t), plus(p.F, sL, t), p.H], 0, 0.48, leg.A),
+      face([p.H, p.B, plus(p.D, sR, t), plus(p.E, sR, t)], 1, 0.48, leg.B),
+      line([p.H, p.L], 2),
+    ];
+  const u1 = during(t, 0, 0.5),
+    down = [0, distance(p.A, p.B) * during(t, 0.5, 1)];
+  const toM = minus(p.M, p.H);
+  const left = [p.A, Gp, plus(plus(p.F, sL), toM, u1), plus(p.H, toM, u1)].map((v) => plus(v, down));
+  const right = [plus(p.H, toM, u1), p.B, Dp, plus(plus(p.E, sR), toM, u1)].map((v) => plus(v, down));
+  return [
+    face(left, 0, 0.55, leg.A),
+    face(right, 1, 0.55, leg.B),
+    ...(t >= 0.97 ? [note(between(p.A, p.K, 0.5))] : []),
+  ];
+}
+
+// 레오나르도(G46): 두 육각형, 아래 육각형의 반쪽 AHLC를 A 중심으로 90° 돌리면 위 육각형의 반쪽 AGDB에 겹친다
+function leonardoFrame(p, scene, t) {
+  const leg = legRoles(p, 'H', 'A', 'B');
+  const grow = scene === 0 ? t : 1;
+  const tri = scene === 2 ? 0.4 * (1 - t) : 0.4 * grow;
+  const dim = scene === 1 ? 0.6 : 1;
+  const shapes = [
+    face(points(p, 'AGFH'), 0, 0.5 * grow * dim, leg.A),
+    face(points(p, 'HBDE'), 1, 0.5 * grow * dim, leg.B),
+    face(points(p, 'ABKC'), 2, 0.5 * grow * dim, 'c'),
+    face(points(p, 'ABH'), 0, tri * dim, 'tri'),
+    face(points(p, 'FHE'), 0, tri * dim, 'tri'),
+    face(points(p, 'CLK'), 0, tri * dim, 'tri'),
+    line(points(p, 'AGFEDBA'), 1),
+    line(points(p, 'AHBKLCA'), 2),
+  ];
+  if (scene === 1)
+    shapes.push(
+      { ...line(points(p, 'AGDBA'), 3), dashed: true },
+      { ...face(points(p, 'AHLC').map((v) => turn(v, p.A, (-t * Math.PI) / 2)), 3, 0.62), moving: true },
+    );
+  if (scene === 2 && t >= 0.97) shapes.push(note(between(p.A, p.K, 0.5)));
+  return shapes;
+}
+
+// 접어서 같은 넓이(A18): 삼각형 ABC를 AC를 따라 접으면 B가 D에 닿는다
+function foldFrame(p, scene, t) {
+  if (scene === 0)
+    return [
+      face(points(p, 'ABH'), 0, 0.3, 'tri'),
+      line([p.B, between(p.B, p.C, t)], 1),
+      line([p.H, between(p.H, p.C, t)], 2),
+    ];
+  if (scene === 1) {
+    const u = minus(p.C, p.A),
+      s = ((p.B[0] - p.A[0]) * u[0] + (p.B[1] - p.A[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2);
+    const foot = plus(p.A, u, s);
+    const Bt = plus(foot, minus(p.B, foot), Math.cos(Math.PI * t));
+    return [face(points(p, 'ABC'), 0, 0.18), { ...face([p.A, Bt, p.C], 0, 0.55), moving: true }];
+  }
+  return [
+    face(points(p, 'ABC'), 0, 0.2 + 0.35 * t),
+    face(points(p, 'ADC'), 0, 0.2 + 0.35 * t),
+    ...(t >= 0.97 ? [note(centroid(points(p, 'ADC')))] : []),
+  ];
+}
+
 const frames = {
+  G9: perigalFrame,
+  G37: shearFrame,
+  G46: leonardoFrame,
+  A18: foldFrame,
   A1: altitudeFrame,
   G33: euclidFrame,
   G231: garfieldFrame,

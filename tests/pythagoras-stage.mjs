@@ -40,6 +40,8 @@ for (const record of rows) {
 }
 assert.equal(illustrated, 1113);
 assert.equal(pieces, 15);
+const points = (p, names) => Array.from(names, (n) => p[n]);
+const lengthSquared = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) ** 2;
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const near = (a, b) => assert(Math.abs(a - b) < 1e-8, a + ' compared with ' + b);
 const pt = (a, b) => near(distance(a, b), 0);
@@ -152,7 +154,7 @@ console.log(
 {
   const { STAGE_IDS, playScene } = await import('../pythagoras/stage-geometry.js');
   const { recordRoles } = await import('../pythagoras/roles.js');
-  assert.equal(STAGE_IDS.length, 6);
+  assert.equal(STAGE_IDS.length, 10);
   const byId = new Map(rows.map((r) => [idOf(r), r]));
   for (const id of STAGE_IDS) {
     const r = byId.get(id);
@@ -206,4 +208,72 @@ console.log(
   assert(fills.includes(ROLE_COLORS.dark[roleAH].fill));
   stop();
   console.log('Stage colors checked.');
+}
+
+// ── 고도화 7단계: 새 대표 장면 4개(페리갈 G9, 두 번 밀기 G37, 레오나르도 G46, 접기 A18) ──
+{
+  const { perigal, shear, leonardo, similar } = await import('../pythagoras/stage-models.js');
+  const { STAGE_IDS } = await import('../pythagoras/stage-geometry.js');
+  const stageSource = readFileSync(new URL('../pythagoras/stage.js', import.meta.url), 'utf8');
+  for (const id of ['G9', 'G37', 'G46', 'A18']) {
+    assert(STAGE_IDS.includes(id), id);
+    assert(stageSource.includes("['" + id + "'"), id + ' 상영관 목록');
+  }
+  const presetBlock = stageSource.slice(stageSource.indexOf('const presets = ['), stageSource.indexOf('];'));
+  const presetCount = presetBlock.split("\n  ['").length - 1;
+  assert.equal(presetCount, 10);
+  const area2 = (v) => area(v);
+  const rel = (x, y) => assert(Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y)), x + ' vs ' + y);
+  const ids = { G9: perigal, G37: shear, G46: leonardo, A18: similar };
+  for (const [id, model] of Object.entries(ids))
+    for (const ratio of [0.14, 0.5, 0.86]) {
+      const d = model(ratio);
+      for (const v of Object.values(d.points)) assert(v.every(Number.isFinite), id + ' ' + ratio);
+      for (let n = 0; n < 3; n++)
+        for (const f of [0, 0.5, 1])
+          for (const s of sceneShapes(id, d, n, f))
+            for (const q of s.pts) assert(q.every(Number.isFinite), id + ' ' + ratio + ' ' + n + ' ' + f);
+    }
+  for (const ratio of [0.14, 0.36, 0.5, 0.64, 0.86]) {
+    // 페리갈: 큰 정사각형의 네 조각 넓이 합 = 큰 정사각형, 옮긴 뒤 조각 + 작은 정사각형 = 빗변 정사각형
+    const d = perigal(ratio),
+      p = d.points;
+    const c2 = lengthSquared(p.A, p.B),
+      big = Math.max(lengthSquared(p.A, p.H), lengthSquared(p.H, p.B)),
+      small = Math.min(lengthSquared(p.A, p.H), lengthSquared(p.H, p.B));
+    const start = sceneShapes('G9', d, 1, 0).filter((s) => s.kind === 'polygon' && s.piece);
+    const end = sceneShapes('G9', d, 2, 1).filter((s) => s.kind === 'polygon' && (s.piece || s.small));
+    assert.equal(start.length, 4);
+    rel(start.reduce((s, x) => s + area2(x.pts), 0), big);
+    rel(end.reduce((s, x) => s + area2(x.pts), 0), c2);
+    // 옮긴 조각과 작은 정사각형은 모두 빗변 정사각형 안에 있다
+    const side = Math.sqrt(c2);
+    for (const s of end) for (const [x, y] of s.pts) assert(x > -1e-9 && x < side + 1e-9 && y > -1e-9 && y < side + 1e-9, 'G9 inside');
+    // 두 번 밀기: 모든 프레임에서 두 도형의 넓이가 각 직각변의 제곱 그대로
+    const s = shear(ratio),
+      q = s.points;
+    for (let n = 1; n < 3; n++)
+      for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+        const faces = sceneShapes('G37', s, n, f).filter((x) => x.kind === 'polygon');
+        rel(area2(faces[0].pts), lengthSquared(q.A, q.H));
+        rel(area2(faces[1].pts), lengthSquared(q.H, q.B));
+      }
+    // 끝에는 빗변 정사각형 안의 두 직사각형 AMLC, MBKL
+    const last = sceneShapes('G37', s, 2, 1).filter((x) => x.kind === 'polygon');
+    for (const v of last[0].pts) assert(points(q, 'AMLC').some((w) => distance(v, w) < 1e-9));
+    for (const v of last[1].pts) assert(points(q, 'MBKL').some((w) => distance(v, w) < 1e-9));
+    // 레오나르도: 두 육각형 넓이가 같고, 돌린 반쪽이 위 육각형의 반쪽에 꼭 겹친다
+    const l = leonardo(ratio),
+      r = l.points;
+    rel(area2(points(r, 'AGFEDB')), area2(points(r, 'AHBKLC')));
+    const turned = sceneShapes('G46', l, 1, 1).find((x) => x.moving);
+    for (const v of turned.pts) assert(points(r, 'AGDB').some((w) => distance(v, w) < 1e-9), 'G46 turned');
+    // 접기: 접은 삼각형이 ADC 에 겹치고 두 삼각형 넓이가 같다
+    const m = similar(ratio),
+      z = m.points;
+    rel(area2(points(z, 'ABC')), area2(points(z, 'ADC')));
+    const folded = sceneShapes('A18', m, 1, 1).find((x) => x.moving);
+    for (const v of folded.pts) assert(points(z, 'ADC').some((w) => distance(v, w) < 1e-9), 'A18 folded');
+  }
+  console.log('Four new scenes checked.');
 }
