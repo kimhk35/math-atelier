@@ -1,0 +1,119 @@
+/* 밝은·어두운 화면 가독성 손질 (2026-12-05 전체 점검 결과)
+   integrate-contrast.cjs가 public/atelier-ui/contrast.css로 복사하고 Atelier 첫 문서에 붙인다.
+   원래 파일은 건드리지 않고, 여기서 덧씌우기만 한다. */
+
+/* 1) 대시보드 「수학 판단 공방 열기 →」 같은 남색 단추: 링크 공통 규칙이 흰 글자를 남색으로 덮어 안 보였다 */
+body.at .ae-new-lab a,
+body.at .ae-new-lab p > a {
+  color: #fff;
+}
+
+/* 3) 교과서 심화 실험(plus-*): 어두운 화면에서도 판이 흰색이고, 흐린 글자만 어두운 화면용 색을 따라가 안 보였다 */
+:root[data-theme="dark"] .ap-root {
+  --ap-ink: var(--at-ink);
+  --ap-muted: var(--at-muted);
+  --ap-line: var(--at-line);
+  --ap-card: var(--at-surface);
+  background: var(--at-surface);
+  color: var(--at-ink);
+}
+:root[data-theme="dark"] body.at .control-panel .ap-root,
+:root[data-theme="dark"] body.at .ap-host-stage .ap-root,
+:root[data-theme="dark"] body.at .ap-host-stage .ap-question,
+:root[data-theme="dark"] .ap-metric,
+:root[data-theme="dark"] .ap-question,
+:root[data-theme="dark"] .ap-side,
+:root[data-theme="dark"] .ap-gallery a {
+  background: var(--at-surface);
+  color: var(--at-ink);
+  border-color: var(--at-line);
+}
+:root[data-theme="dark"] .ap-top,
+:root[data-theme="dark"] .ap-toolbar,
+:root[data-theme="dark"] .ap-canvas-wrap,
+:root[data-theme="dark"] .ap-inspector,
+:root[data-theme="dark"] .ap-question .ap-answer {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+  border-color: var(--at-line);
+}
+:root[data-theme="dark"] .ap-control,
+:root[data-theme="dark"] .ap-question p {
+  color: var(--at-ink);
+}
+:root[data-theme="dark"] .ap-question h3,
+:root[data-theme="dark"] .ap-status {
+  color: #7fd3c8;
+}
+:root[data-theme="dark"] .ap-metric small,
+:root[data-theme="dark"] .ap-source,
+:root[data-theme="dark"] .ap-root .ap-note {
+  color: #b4c3d8;
+}
+:root[data-theme="dark"] .ap-root button,
+:root[data-theme="dark"] .ap-root select,
+:root[data-theme="dark"] .ap-root input,
+:root[data-theme="dark"] .ap-root textarea,
+:root[data-theme="dark"] .ap-tools button {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+  border-color: #3a557e;
+}
+:root[data-theme="dark"] .ap-root button[aria-pressed="true"] {
+  background: #2a9d94;
+  color: #06201f;
+  border-color: #2a9d94;
+}
+
+/* 4) 실험 아래 필기 도구 줄·「예측과 관찰 기록」 칸: 어두운 화면에서도 흰색이라 눈부셨다 */
+:root[data-theme="dark"] .st-toolbar,
+:root[data-theme="dark"] .st-study {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+  border-color: var(--at-line);
+}
+:root[data-theme="dark"] .st-toolrow button,
+:root[data-theme="dark"] .st-file,
+:root[data-theme="dark"] .st-study textarea,
+:root[data-theme="dark"] .st-study input:not([type="color"]):not([type="range"]) {
+  background: var(--at-surface);
+  color: var(--at-ink);
+  border-color: #3a557e;
+}
+:root[data-theme="dark"] .st-toolrow button[aria-pressed="true"] {
+  background: #2a9d94;
+  color: #06201f;
+  border-color: #2a9d94;
+}
+
+/* 5) 과정 옆 단원 번호: 과정 색을 그대로 써서 어두운 바탕에서 너무 어두웠다 */
+:root[data-theme="dark"] body.at .v3-unit .no {
+  color: color-mix(in oklab, var(--course) 50%, var(--at-ink));
+}
+
+/* 8) 휴대폰에서 고른 단원 칩: 흰 글자 아래 과정 색을 조금 더 짙게 */
+@media (max-width: 960px) {
+  body.at .v3-unit.on {
+    background: color-mix(in srgb, var(--course) 78%, #000);
+    border-color: color-mix(in srgb, var(--course) 78%, #000);
+  }
+  :root[data-theme="dark"] body.at .v3-unit.on .no {
+    color: #fff;
+  }
+}
+
+/* 9) 즐겨찾기 ☆: 밝은 화면에서 놋쇠색이 흐렸다 */
+:root:not([data-theme="dark"]) body.at .v3-fav {
+  color: #8a5f12;
+}
+
+/* 기록 칸의 「자동 저장」 같은 작은 글자: 어두운 화면에서 흐렸다 */
+:root[data-theme="dark"] .st-study small,
+:root[data-theme="dark"] .st-study .st-status {
+  color: #b4c3d8;
+}
+
+/* 과정 목록의 마지막 묶음 제목(특별관): 밝은 화면에서 놋쇠색이 흐렸다 */
+:root:not([data-theme="dark"]) body.at .v3-cgroup:last-child h3 {
+  color: #8a5f12;
+}

@@ -1,0 +1,85 @@
+'use strict';
+// 밝은·어두운 화면 가독성 손질 (2026-12-05 전체 점검)
+// 원래 파일은 그대로 두고, 빌드된 public/ 문서에 손질 파일을 붙이거나 어두운 화면 연결 코드를 넣는다.
+//  - Atelier 본 화면: contrast/atelier-contrast.css → /atelier-ui/contrast.css
+//  - 탐구 꾸러미·고등 수학: contrast/subsite-contrast.css → /atelier-ui/subsite-contrast.css
+//  - 피타고라스 탐구실: "컴퓨터 설정이 어두울 때만" 규칙을 "Atelier에서 어두운 화면을 골랐을 때"로 바꾼다
+//  - 사용설명서·큐브 실험실: Atelier의 테마 선택(mckay-theme)을 읽게 하고, 흐린 글자를 진하게
+const fs = require('node:fs');
+const path = require('node:path');
+
+const version = '20261205-contrast';
+const pub = (f) => path.join('public', f);
+
+function edit(file, fn) {
+  const before = fs.readFileSync(pub(file), 'utf8');
+  const after = fn(before);
+  if (before === after) throw Error('Missing contrast integration in ' + file);
+  fs.writeFileSync(pub(file), after);
+}
+function insert(text, anchor, replacement, file) {
+  const i = text.indexOf(anchor);
+  if (i < 0) throw Error('Missing contrast anchor in ' + file + ': ' + anchor);
+  if (i !== text.lastIndexOf(anchor)) throw Error('Contrast anchor is not unique in ' + file + ': ' + anchor);
+  return text.replace(anchor, () => replacement);
+}
+const link = (href) => `<link rel="stylesheet" href="${href}?v=${version}">`;
+
+// 1) 손질 파일 복사
+fs.copyFileSync(path.join('contrast', 'atelier-contrast.css'), pub('atelier-ui/contrast.css'));
+fs.copyFileSync(path.join('contrast', 'subsite-contrast.css'), pub('atelier-ui/subsite-contrast.css'));
+
+// 2) Atelier 본 화면: 맨 마지막 스타일 뒤에 붙인다
+edit('index.html', (t) => insert(t, '</head>', link('/atelier-ui/contrast.css') + '</head>', 'index.html'));
+
+// 3) 탐구 꾸러미(3곳)·고등 수학
+for (const f of ['exploration-pack/index.html', 'exploration-pack/classroom/index.html', 'exploration-pack/denominator/index.html', 'advanced-math/index.html']) {
+  edit(f, (t) => insert(t, '</head>', link('/atelier-ui/subsite-contrast.css') + '</head>', f));
+}
+
+// 4) 피타고라스 탐구실
+const THEME_BOOT = `<script>(()=>{let t=null;try{t=localStorage.getItem('mckay-theme')}catch{}const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';addEventListener('storage',e=>{if(e.key==='mckay-theme'&&e.newValue)document.documentElement.dataset.theme=e.newValue})})();</script>`;
+// @media (prefers-color-scheme: dark) { 규칙들 } → :root[data-theme="dark"] 규칙들
+function mediaDarkToAttr(css, file) {
+  const OPEN = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{/g;
+  let out = '', last = 0, m, n = 0;
+  while ((m = OPEN.exec(css))) {
+    let depth = 1, i = OPEN.lastIndex;
+    for (; i < css.length && depth; i++) depth += css[i] === '{' ? 1 : css[i] === '}' ? -1 : 0;
+    const body = css.slice(OPEN.lastIndex, i - 1);
+    if (/@/.test(body)) throw Error('Nested at-rule inside dark media in ' + file);
+    const rules = body.replace(/([^{}]+)\{([^{}]*)\}/g, (_, sel, decl) => {
+      const s = sel.split(',').map((x) => x.trim()).filter(Boolean).map((x) => (/^(:root|html)\b/.test(x) ? ':root[data-theme="dark"]' + x.replace(/^(:root|html)/, '') : ':root[data-theme="dark"] ' + x)).join(',\n');
+      return `${s} {${decl}}`;
+    });
+    out += css.slice(last, m.index) + '/* 어두운 화면: Atelier 선택을 따름 (integrate-contrast.cjs) */\n' + rules;
+    last = i; OPEN.lastIndex = i; n++;
+  }
+  if (!n) throw Error('No dark media blocks in ' + file);
+  return out + css.slice(last);
+}
+edit('pythagoras/lab.css', (t) => mediaDarkToAttr(t, 'pythagoras/lab.css'));
+edit('pythagoras/index.html', (t) => insert(t, '<head>', '<head>\n    ' + THEME_BOOT, 'pythagoras/index.html'));
+
+// 5) 사용설명서: Atelier의 선택을 읽고, 설명서 안 단추로 바꾸면 Atelier에도 저장. 밝은 화면의 금색 글자는 진하게
+const GUIDE = 'guide/McKay-Math-Atelier-Guide.html';
+edit(GUIDE, (t) =>
+  insert(
+    t,
+    '<head>',
+    `<head><script>(()=>{try{const t=localStorage.getItem('mckay-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}new MutationObserver(()=>{const v=document.documentElement.dataset.theme;if(v==='dark'||v==='light')try{localStorage.setItem('mckay-theme',v)}catch{}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();</script><style>:root:not([data-theme=dark]){--gold:#8f6418}:root:not([data-theme=dark]) .tip b{color:#7a5412}:root[data-theme=dark] .tip b{color:#e8bd6c}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gold:#e0b062}}</style>`,
+    GUIDE,
+  ),
+);
+
+// 6) 큐브 실험실: Atelier 선택을 읽어 어두운 화면 켜기(실험 화면 안에 끼워져 있어도 따라감), 흐린 회색 글자 진하게
+edit('cube-lab/index.html', (t) =>
+  insert(
+    t,
+    '</body>',
+    `<style>html:not(.dark){--muted:#5c6a63}.tab,footer,.empty,.stage-tag,#face-count small,.intro-note>span,.segmented button{color:var(--muted)!important}.net-face h3{color:#4c5c50}footer .brand-footer{color:#3f5f49!important}html.dark .drag-mode,html.dark .segmented,html.dark .history{background:#1a302b;border-color:var(--line)}html.dark .drag-mode button,html.dark .segmented button{color:var(--muted)!important}html.dark .drag-mode button.active,html.dark .segmented button.active{background:#24433b;color:#eef6f1!important}html.dark .stage-steps li.done{color:#9fe0c4}html.dark .net-face{background:#1a302b;border-color:var(--line)}html.dark .net-face h3{color:var(--muted)}html.dark footer .brand-footer{color:#9fd3b5!important}</style><script>(()=>{const apply=()=>{let t=null;try{t=localStorage.getItem('mckay-theme')}catch{}const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(window.CubeLabAPI&&CubeLabAPI.theme)CubeLabAPI.theme(d);else document.documentElement.classList.toggle('dark',d)};apply();addEventListener('storage',e=>{if(e.key==='mckay-theme')apply()})})();</script></body>`,
+    'cube-lab/index.html',
+  ),
+);
+
+console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab.');

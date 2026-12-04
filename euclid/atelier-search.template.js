@@ -24,6 +24,8 @@ function style() {
     ".at-finder-list li.euf a:hover,.at-finder-list li.euf a:focus-visible{background:color-mix(in srgb,#1f4a3a 9%,var(--at-surface,#fff));box-shadow:inset 3px 0 0 #1f4a3a}" +
     ".at-finder-list li.euf .at-finder-c{color:#2c6a50}" +
     ".at-finder-list li.euf-more a{display:block;padding:8px 12px;font-size:14px;color:#2c6a50;font-weight:600}" +
+    ":root[data-theme=dark] .at-finder-list li.euf .at-finder-c,:root[data-theme=dark] .at-finder-list li.euf-more a{color:#7fd6ad}" +
+    ":root[data-theme=dark] .at-finder-list li.euf a:hover,:root[data-theme=dark] .at-finder-list li.euf a:focus-visible{background:color-mix(in srgb,#7fd6ad 12%,var(--at-surface));box-shadow:inset 3px 0 0 #7fd6ad}" +
     "@media (max-width:720px){.at-finder-list li.euf a{grid-template-columns:1fr;gap:2px}}";
   document.head.append(st);
 }

@@ -1,0 +1,19 @@
+/* 하위 사이트(탐구 꾸러미·고등 수학) 가독성 손질 — integrate-contrast.cjs가 각 문서에 붙인다 */
+
+/* 2) 탐구 꾸러미 머리글의 「어두운 화면」 단추: 흰 단추에 흰 글자라 밝은 화면에서 안 보였다 */
+header .atelier-theme,
+header button.atelier-theme {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.6);
+}
+header .atelier-theme:hover,
+header .atelier-theme:focus-visible {
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* 7) 「실험으로 건너뛰기」 링크(키보드로 고를 때 보임): 어두운 화면에서 흰 바탕에 흰 글자였다 */
+.skip {
+  background: var(--ui-sheet, #fff);
+  color: var(--ui-ink, #13233f);
+}
