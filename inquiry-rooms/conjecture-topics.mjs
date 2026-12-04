@@ -1,34 +1,19 @@
 // 난제실험실 50주제. status: U 미해결 / S 해결 / X 반증 / V 검증 중. engine: 실험 틀 이름.
 // 문장 칸(title·rule·prompt·guide·source)이 있는 주제만 실험이 열린다(ready). 나머지는 '준비 중'.
+import b1 from './conj/b1.mjs';
+import b2 from './conj/b2.mjs';
+import b3 from './conj/b3.mjs';
+import b4 from './conj/b4.mjs';
+import b5 from './conj/b5.mjs';
 const T = (id, name, group, status, engine, extra = {}) => ({id, name, group, status, engine, ...extra});
 
 export const groups = ['소수', '수열', '약수', '정수 방정식', '도형', '색칠·조합'];
 
-export const topics = [
-  T('collatz', '콜라츠 추측', '수열', 'U', 'sequence', {
-    title: '어느 수에서 시작해도 1에 닿을까?',
-    rule: '짝수는 2로 나누고 홀수는 3을 곱한 뒤 1을 더하세요. 1에 처음 닿을 때까지 수의 변화를 그립니다.',
-    prompt: '26과 27에서 출발하면 1까지 걸리는 단계는 얼마나 다를까요?',
-    guide: '<p>그래프의 꼭대기와 마지막 점을 찾아보세요. 몇 개의 출발점을 더 확인하면 무엇을 말할 수 있을까요?</p><p>모든 양의 정수에서 1에 닿는다는 명제는 아직 미해결입니다.</p>',
-    source: 'https://mathworld.wolfram.com/CollatzProblem.html'}),
-  T('goldbach', '골드바흐 추측', '소수', 'U', 'checker', {
-    title: '짝수를 두 소수의 합으로 몇 가지나 나타낼까?',
-    rule: '4 이상의 짝수를 골라 보세요. 합이 그 수가 되는 소수 쌍을 모두 찾습니다. 순서만 바뀐 쌍은 한 번 셉니다.',
-    prompt: '짝수가 커지면 가능한 쌍도 매번 늘어날까요? 26과 28을 비교해 보세요.',
-    guide: '<p>같은 소수를 두 번 쓰는 경우도 포함합니다. 모든 짝수에서 적어도 한 쌍이 존재하는지는 여전히 열린 질문입니다.</p>',
-    source: 'https://mathworld.wolfram.com/GoldbachConjecture.html'}),
-  T('twins', '쌍둥이 소수 추측', '소수', 'U', 'sieve', {
-    title: '차이가 2인 소수 쌍은 어디까지 나타날까?',
-    rule: '범위의 끝을 정해 보세요. 두 소수가 모두 범위 안에 있고 차이가 2인 쌍을 작은 수부터 모읍니다.',
-    prompt: '범위를 30에서 60으로 두 배 늘리면 쌍의 수도 두 배가 될까요?',
-    guide: '<p>3과 5처럼 차이가 2인 두 소수를 쌍둥이 소수라고 합니다. 아무리 큰 수를 지나도 이런 쌍이 계속 나타나는지는 아직 밝혀지지 않았습니다.</p>',
-    source: 'https://mathworld.wolfram.com/TwinPrimeConjecture.html'}),
-  T('perfect', '홀수 완전수', '약수', 'U', 'checker', {
-    title: '자기 자신을 빼고 약수를 더하면 원래 수가 될까?',
-    rule: '자기 자신을 제외한 양의 약수를 진약수라고 합니다. 진약수의 합이 원래 수와 같으면 완전수입니다.',
-    prompt: '28과 945의 진약수 합을 비교해 보세요. 홀수의 진약수 합은 언제나 원래 수보다 작을까요?',
-    guide: '<p>6과 28은 완전수입니다. 홀수 완전수가 존재하는지는 아직 열린 문제입니다. 구간 비교에서 세로축이 0인 점을 찾아보세요.</p>',
-    source: 'https://mathworld.wolfram.com/PerfectNumber.html'}),
+const list = [
+  T('collatz', '콜라츠 추측', '수열', 'U', 'sequence'),
+  T('goldbach', '골드바흐 추측', '소수', 'U', 'checker'),
+  T('twins', '쌍둥이 소수 추측', '소수', 'U', 'sieve'),
+  T('perfect', '홀수 완전수', '약수', 'U', 'checker'),
   T('mersenne', '메르센 소수는 끝없이 있을까', '소수', 'U', 'checker'),
   T('fermat-prime', '페르마 소수는 5개뿐일까', '소수', 'U', 'checker'),
   T('legendre', '르장드르 추측: 제곱수 사이의 소수', '소수', 'U', 'count'),
@@ -76,3 +61,7 @@ export const topics = [
   T('collatz-cousins', '콜라츠의 사촌들 (3n−1, 5n+1)', '수열', 'U', 'sequence'),
   T('euclid-primes', '소수는 끝없이 많다 (유클리드)', '소수', 'S', 'checker', {year: -300})
 ];
+
+// 묶음 파일의 내용(문장·실험 설정)을 id로 합친다.
+const details = Object.assign({}, b1, b2, b3, b4, b5);
+export const topics = list.map(t => ({...t, ...(details[t.id] || {})}));

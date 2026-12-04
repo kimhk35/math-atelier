@@ -46,3 +46,22 @@ html{--up:#c2410c;--down:#0e7490}html[data-theme=dark]{--up:#fdba74;--down:#67e8
 .tip{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:var(--paper);font-size:.85rem;padding:.25rem .55rem;border-radius:.4rem;pointer-events:none;white-space:nowrap;z-index:2}
 .player{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}.player button{padding:.25rem .65rem;font-size:.9rem}
 @media print{.player,.tip{display:none!important}}
+/* 공통 실험 화면 */
+.lab-form{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;margin:.4rem 0 1rem}.lab-form .fld{display:flex;flex-direction:column;gap:.2rem}.lab-form .fld small{font-weight:normal;color:var(--sub)}.lab-form input[type=range]{width:min(16rem,70vw)}.lab-form select{padding:.42rem}
+.warn{color:#b42318;font-weight:700}html[data-theme=dark] .warn{color:#ffb4a8}.frame-wrap{margin:.3rem 0}.viz{margin:.6rem 0}.viz svg{max-height:70vh}
+/* 수 그림 */
+.viz-chart .arc{fill:none;stroke-width:3}.viz-chart .arc.c0{stroke:var(--accent)}.viz-chart .arc.c1{stroke:var(--alt)}.viz-chart .arc.c2{stroke:var(--down)}.viz-chart .arc.c3{stroke:var(--up)}.viz-chart .arc:hover,.viz-chart .arc.tip-on{stroke-width:6}
+.viz-chart .blk.base{fill:var(--line)}.viz-chart .blk.c0{fill:var(--accent)}.viz-chart .blk.c1{fill:var(--down)}
+.viz-chart .cell rect{fill:var(--bg);stroke:var(--line)}.viz-chart .cell text{font-size:11px;fill:var(--ink)}.viz-chart .cell.live rect{fill:var(--accent)}.viz-chart .cell.live text{fill:var(--paper);font-weight:700}
+.viz-chart .cell.gone rect{fill:var(--bg);opacity:.5}.viz-chart .cell.gone text{fill:var(--sub);opacity:.6}.viz-chart .cell.one text{fill:var(--sub)}.viz-chart .cell.twin rect{fill:var(--up)}.viz-chart .cell.twin text{fill:#fff;font-weight:800}.viz-chart .cell.cur rect{stroke:var(--alt);stroke-width:3}
+.viz-chart .tr{stroke-width:1.6}.viz-chart .tr.odd{stroke:var(--up)}.viz-chart .tr.even{stroke:var(--down)}.viz-chart .node circle{stroke:var(--paper);stroke-width:1.5}.viz-chart .node.odd circle{fill:var(--up)}.viz-chart .node.even circle{fill:var(--down)}.viz-chart .node text{font-size:9px;fill:#fff;font-weight:700}
+/* 확률 그림 */
+.viz-chart .tk{fill:var(--ink);font-size:14px}.viz-chart .muted-t{fill:var(--sub);font-size:12px}.viz-chart .big{fill:var(--accent);font-size:30px;font-weight:800}.viz-chart .win{fill:var(--accent);font-weight:700;font-size:14px}.viz-chart .lose{fill:var(--alt);font-size:14px}
+.viz-chart .br{stroke:var(--line);stroke-width:2;fill:none}.viz-chart .br.hi{stroke:var(--accent);stroke-width:5}.viz-chart .hi{font-weight:800}
+.viz-chart .g-win{fill:var(--accent)}.viz-chart .g-lose{fill:var(--line)}
+.viz-chart .ring{fill:none;stroke:var(--line)}.viz-chart .faint{stroke:var(--line);stroke-width:.5;opacity:.6}.viz-chart .match{stroke:var(--up);stroke-width:4}.viz-chart .person{fill:var(--accent)}.viz-chart .person.hit{fill:var(--up)}.viz-chart .now{fill:var(--up);stroke:var(--paper);stroke-width:2}
+.viz-chart .m-bg.p0{fill:var(--tint)}.viz-chart .m-bg.p1{fill:var(--bg);stroke:var(--line)}.viz-chart .m-fill.p0{fill:var(--accent)}.viz-chart .m-fill.p1{fill:var(--alt)}
+.viz-chart .sq-frame{fill:none;stroke:var(--sub)}.viz-chart .sq{stroke:var(--paper);stroke-width:1}.viz-chart .s0{fill:var(--accent)}.viz-chart .s1{fill:var(--alt)}.viz-chart .s2{fill:var(--down)}.viz-chart .s3{fill:var(--up)}.viz-chart .s4{fill:var(--sub)}
+.viz-chart .bar-r.up{fill:var(--up)}.viz-chart .bar-r.down{fill:var(--down)}.viz-chart .bar-r.zero{fill:var(--accent)}
+.doors.many{grid-template-columns:repeat(10,1fr);gap:.25rem}.doors.many button{min-height:2.4rem;border-radius:.5rem .5rem .15rem .15rem;padding:0;border-width:1.5px}.doors.many button span{font-size:.8rem}
+.doors button.opened{opacity:.35}.doors button.prize{background:var(--up);color:#fff;border-color:var(--up)}

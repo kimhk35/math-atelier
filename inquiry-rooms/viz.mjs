@@ -46,13 +46,14 @@ const fmt = v => Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toPre
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
 // series: [{points:[[x,y],...], label, alt?, updown?, dots?}], 선택: xLabel, yLabel, log(세로 로그), yZero(0선), hline:{y,label}
-export function axisChart({series = [], xLabel = '', yLabel = '', log = false, hline, width = 520, height = 210, aria = ''} = {}) {
+export function axisChart({series = [], xLabel = '', yLabel = '', log = false, hline, domain, width = 520, height = 210, aria = ''} = {}) {
   const all = series.flatMap(s => s.points);
   if (!all.length) return '<p class="muted">그릴 자료가 없습니다. 값을 넣고 다시 계산해 보세요.</p>';
   const ty = v => log ? Math.log10(Math.max(v, 1)) : v;
   const xs = all.map(p => p[0]), ys = all.map(p => ty(p[1])).concat(hline ? [ty(hline.y)] : []);
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys);
   if (log) y0 = Math.min(...ys);
+  if (domain) { [x0, x1] = domain.x; [y0, y1] = domain.y.map(ty); }
   const L = 54, R = width - 14, T = 14, B = height - 38;
   const X = linear(x0, x1, L, R), Y = linear(y0, y1 === y0 ? y0 + 1 : y1, B, T);
   const lines = series.map((s, si) => {

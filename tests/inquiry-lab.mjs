@@ -1,0 +1,80 @@
+// 주제 실험 설정(params) 전수 시험 + 새 계산 함수 시험. 실행: node tests/inquiry-lab.mjs
+import assert from 'node:assert/strict';
+const model = await import('../inquiry-rooms/model.mjs');
+const {seededRandom} = await import('../inquiry-rooms/repeat.mjs');
+const {topics: conj} = await import('../inquiry-rooms/conjecture-topics.mjs');
+const {topics: para} = await import('../inquiry-rooms/paradox-topics.mjs');
+const {defaults, validate} = await import('../inquiry-rooms/lab-core.mjs');
+
+// --- 새 계산 함수 ---
+assert.deepEqual(model.collatzTree(5).at(-1), [5, 32]);
+assert.deepEqual(model.collatzTree(3), [[1], [2], [4], [8]]);
+{
+  const steps = model.sieveSteps(30);
+  assert.equal(steps[0].p, 2);
+  assert.equal(steps[0].removed.length, 14);
+  const removed = new Set(steps.flatMap(s => s.removed));
+  const left = Array.from({length: 29}, (_, i) => i + 2).filter(n => !removed.has(n));
+  assert.deepEqual(left, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]);
+}
+{
+  const r = seededRandom(2026);
+  let switchWins = 0;
+  for (let i = 0; i < 1000; i++) {
+    const prize = Math.floor(r() * 100), pick = Math.floor(r() * 100);
+    const {open, other} = model.playDoors(prize, pick, 100, r);
+    assert.equal(open.length, 98);
+    assert.ok(!open.includes(prize) && !open.includes(pick));
+    if (other === prize) switchWins++;
+  }
+  assert.ok(switchWins / 1000 > 0.95, '문 100개 변경 성공률 ' + switchWins);
+  const three = model.playDoors(0, 1, 3, () => 0.3);
+  assert.deepEqual(three, {open: [2], other: 0});
+}
+{
+  const {days, pairs} = model.birthdayClass(23, seededRandom(1));
+  assert.equal(days.length, 23);
+  for (const [i, j] of pairs) assert.equal(days[i], days[j]);
+}
+
+// --- 준비된 주제 전수: 기본값·경계값에서 계산과 그림이 깨지지 않고 빨리 끝남 ---
+const ready = [...conj, ...para].filter(t => t.params);
+assert.ok(ready.length >= 8, '준비된 주제 ' + ready.length);
+const bad = /NaN|Infinity|undefined/;
+function check(t, values, tag) {
+  const t0 = performance.now();
+  const result = t.params.compute(values, seededRandom(7));
+  const out = t.params.render(result, values);
+  const ms = performance.now() - t0;
+  assert.ok(ms < 500, t.id + ' ' + tag + ' 느림 ' + ms.toFixed(0) + 'ms');
+  for (const part of [out.metric, out.html]) assert.doesNotMatch(String(part ?? ''), bad, t.id + ' ' + tag + ' 그림 이상');
+  if (out.frames) {
+    assert.ok(out.frames.count >= 1);
+    for (const k of [0, out.frames.count - 1]) assert.doesNotMatch(out.frames.draw(k), bad, t.id + ' 장면 ' + k);
+  }
+  if (t.params.note) { const n = t.params.note(result, values); assert.equal(n.length, 2); assert.doesNotMatch(n.join(' '), bad); }
+}
+for (const t of ready) {
+  for (const key of ['title', 'rule', 'prompt', 'source']) assert.ok(t[key], t.id + ' ' + key);
+  const base = defaults(t.params.inputs || []);
+  check(t, base, '기본값');
+  for (const input of t.params.inputs || []) {
+    if (input.kind === 'select' || input.kind === 'text') continue;
+    for (const edge of [input.min, input.max]) check(t, {...base, [input.name]: edge}, input.name + '=' + edge);
+    assert.ok(validate(t.params.inputs, {...base, [input.name]: input.max + input.step}), t.id + ' 범위 밖 안내');
+  }
+  if (t.params.range) {
+    const g = t.params.range;
+    const t0 = performance.now();
+    for (let n = g.end; n > g.end - 60 * g.step && n >= g.bounds[0]; n -= g.step) assert.ok(Number.isFinite(g.measure(n)), t.id + ' 범위 ' + n);
+    assert.ok(performance.now() - t0 < 800, t.id + ' 범위 비교 느림');
+  }
+  if (t.params.sim) {
+    const s = t.params.sim, r = seededRandom(3), v = base;
+    const t0 = performance.now();
+    for (const st of s.strategies) for (let i = 0; i < 10000; i++) { const x = st.trial(r, v); assert.ok(typeof x === 'boolean' || Number.isFinite(x)); }
+    assert.ok(performance.now() - t0 < 1500, t.id + ' 모의실험 느림');
+    const th = s.theory?.(v); if (th != null) assert.ok(th >= 0 && (s.payoff || th <= 1), t.id + ' 이론값');
+  }
+}
+console.log('inquiry lab: ' + ready.length + ' topics passed');

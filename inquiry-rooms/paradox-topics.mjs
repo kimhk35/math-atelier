@@ -1,27 +1,17 @@
 // 역설 시험실 50주제. engine: 실험 틀 이름. 문장 칸이 있는 주제만 실험이 열린다(ready).
+import b1 from './para/b1.mjs';
+import b2 from './para/b2.mjs';
+import b3 from './para/b3.mjs';
+import b4 from './para/b4.mjs';
+import b5 from './para/b5.mjs';
 const T = (id, name, group, engine, extra = {}) => ({id, name, group, engine, ...extra});
 
 export const groups = ['확률·통계', '선택·사회', '무한·극한', '도형 착시', '논리'];
 
-export const topics = [
-  T('monty', '몬티 홀', '확률·통계', 'game', {
-    title: '빈 문이 열리면 선택을 바꿀까?',
-    rule: '문 세 개 중 한 곳에 상품이 있습니다. 상품 위치를 아는 진행자는 내가 고르지 않은 빈 문을 반드시 하나 열고 선택을 바꿀 기회를 줍니다.',
-    prompt: '진행자가 문을 열면 처음 고른 문에 상품이 있을 확률도 달라질까요?',
-    guide: '<p>한 판을 직접 해 본 뒤 유지와 변경을 1000판씩 비교해 보세요. 열 수 있는 빈 문이 두 개이면 진행자는 무작위로 하나를 고릅니다.</p><a href="/#/lab/lab-monty-hall">특별관 몬티 홀 활동</a>',
-    source: 'https://mathworld.wolfram.com/MontyHallProblem.html'}),
-  T('birthday', '생일 역설', '확률·통계', 'probability', {
-    title: '우리 반에 생일이 같은 두 사람이 있을까?',
-    rule: '윤년을 제외한 365일에 생일이 같은 확률로 분포하며 각 사람의 생일은 서로 독립이라고 가정합니다.',
-    prompt: '내 생일과 같은 친구를 찾는 경우와 반에서 임의의 두 사람을 고르는 경우는 어떻게 다를까요?',
-    guide: '<p>먼저 23명으로 실험하세요. 다음에는 인원을 한 명씩 줄여 이론값이 절반 아래로 내려가는 지점을 찾아보세요.</p><a href="/#/lab/lab-birthday">특별관 생일 문제 활동</a>',
-    source: 'https://mathworld.wolfram.com/BirthdayProblem.html'}),
-  T('simpson', '심슨의 역설', '확률·통계', 'mosaic', {
-    title: '두 난도에서 모두 앞선 팀이 전체에서는 뒤질까?',
-    rule: '두 팀의 난도별 정답률을 고정합니다. 쉬운 문제와 어려운 문제가 각 팀에 배분되는 비율만 바꾸어 보세요.',
-    prompt: '문제를 한데 모았을 때 순위가 뒤집힌다면 어느 팀에 어려운 문제가 더 많이 배정됐을까요?',
-    guide: '<p>각 팀에서 쉬운 문제와 어려운 문제의 정답 수를 먼저 더하세요. 두 정답률의 단순 평균과 어떻게 다른지 살펴보세요.</p>',
-    source: 'https://mathworld.wolfram.com/SimpsonsParadox.html'}),
+const list = [
+  T('monty', '몬티 홀', '확률·통계', 'game'),
+  T('birthday', '생일 역설', '확률·통계', 'probability'),
+  T('simpson', '심슨의 역설', '확률·통계', 'mosaic'),
   T('two-child', '두 아이 문제', '확률·통계', 'probability'),
   T('bertrand-box', '베르트랑의 상자', '확률·통계', 'probability'),
   T('bertrand-chord', '베르트랑의 현 역설', '확률·통계', 'geometry'),
@@ -47,12 +37,7 @@ export const topics = [
   T('alabama', '앨라배마 역설: 의석 배분', '선택·사회', 'mosaic'),
   T('braess', '길을 늘렸더니 더 막힘 (브라에스)', '선택·사회', 'geometry'),
   T('prisoners-dilemma', '반복하는 죄수의 딜레마', '선택·사회', 'game'),
-  T('zeno', '제논의 이분법', '무한·극한', 'infinite', {
-    title: '절반씩 끝없이 나누면 1미터를 가는 데 얼마나 걸릴까?',
-    rule: '1미터 앞에 도착점이 있습니다. 남은 거리의 절반씩 이동하면서 각 단계의 위치와 시간을 확인해 보세요.',
-    prompt: '남은 거리가 처음으로 1센티미터보다 작아지는 단계는 언제일까요?',
-    guide: '<p>남은 거리는 n단계에서 1/2ⁿ m입니다. 유한한 단계에서는 늘 거리가 남습니다. 초속 1 m일 때 각 이동 시간의 합은 단계가 늘어날수록 1초에 가까워집니다.</p>',
-    source: 'https://plato.stanford.edu/entries/paradox-zeno/', sourceName: '스탠퍼드 철학백과'}),
+  T('zeno', '제논의 이분법', '무한·극한', 'infinite'),
   T('achilles', '아킬레스와 거북', '무한·극한', 'infinite'),
   T('arrow', '날아가는 화살', '무한·극한', 'infinite'),
   T('hilbert-hotel', '힐베르트 호텔', '무한·극한', 'infinite'),
@@ -75,3 +60,7 @@ export const topics = [
   T('surprise-exam', '예고 없는 시험', '논리', 'logic'),
   T('sorites', '모래 무더기 역설', '논리', 'logic')
 ];
+
+// 묶음 파일의 내용(문장·실험 설정)을 id로 합친다.
+const details = Object.assign({}, b1, b2, b3, b4, b5);
+export const topics = list.map(t => ({...t, ...(details[t.id] || {})}));

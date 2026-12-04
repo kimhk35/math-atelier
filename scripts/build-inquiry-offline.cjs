@@ -17,7 +17,7 @@ const cached=new Map();
 function moduleURL(name) {
   if(cached.has(name)) return cached.get(name);
   const source=read('inquiry-rooms/'+name)
-    .replace(/from '(\.\/[^']+\.mjs)'/g,(_,dep)=>"from '"+moduleURL(dep.slice(2))+"'")
+    .replace(/from '(\.\.?\/[^']+\.mjs)'/g,(_,dep)=>"from '"+moduleURL(path.posix.normalize(path.posix.join(path.posix.dirname(name),dep)))+"'")
     .replaceAll('href="/#/lab/', 'href="'+site+'/#/lab/');
   const url='data:text/javascript;base64,'+Buffer.from(source).toString('base64');
   cached.set(name,url);
