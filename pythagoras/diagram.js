@@ -119,16 +119,24 @@ function drawPanel(d, w, h, opts) {
   }
   const map = project(extent, w, h, mini ? 7 : 23);
   const coords = Object.fromEntries(entries.map(([k, p]) => [k, map(p)]));
-  const face = (names, shade, alpha) => {
+  const face = (names, shade, alpha, cls) => {
     if (names.length < 3 || names.some((n) => !coords[n])) return;
-    panel.append(
-      svgElement('polygon', {
-        points: pointString(names.map((n) => coords[n])),
-        fill: shade,
-        'fill-opacity': alpha,
-      }),
-    );
+    const node = svgElement('polygon', {
+      points: pointString(names.map((n) => coords[n])),
+      fill: shade,
+      'fill-opacity': alpha,
+    });
+    if (cls) node.setAttribute('class', cls);
+    panel.append(node);
   };
+  const area = (names) =>
+    Math.abs(
+      names.reduce((t, n, i) => {
+        const p = coords[n],
+          q = coords[names[(i + 1) % names.length]];
+        return t + p[0] * q[1] - q[0] * p[1];
+      }, 0),
+    ) / 2;
   const role = opts.role && ['right', ...role3].every((k) => k === 'right' ? coords[opts.role.right] : opts.role[k]?.every((n) => coords[n])) ? opts.role : null;
   const rc = dark ? ROLE_COLORS.dark : ROLE_COLORS.light;
   const same = (x, y) => x.length === y.length && x.every((n) => y.includes(n));
@@ -142,7 +150,11 @@ function drawPanel(d, w, h, opts) {
   });
   for (const [k, sq] of roleSquares) face(sq, rc[k].fill, mini ? 0.78 : dark ? 0.42 : 0.32);
   const refs = references(sentence, points);
-  if (!mini) refs.regions.slice(0, 4).forEach((r, i) => face(r, colors.fill[i % 3], 0.18));
+  // 이 단계 해설에 나온 도형 중 가장 큰 것 하나를 옅게 칠해 단계마다 그림이 달라 보이게 한다
+  if (!mini && refs.regions.length) {
+    const biggest = refs.regions.reduce((x, y) => (area(y) > area(x) ? y : x));
+    face(biggest, dark ? '#f6e7b0' : '#e2b350', 0.3, 'step-face');
+  }
   for (const circle of d.circles || []) {
     const [o, a] = sequence(circle, points);
     if (!coords[o] || !coords[a]) continue;
@@ -367,15 +379,50 @@ function drawPanel(d, w, h, opts) {
     }
   }
   if (!mini && opts.overlay) opts.overlay(panel, map);
-  if (!mini && labels) {
+  // 해설 글자를 가리키면 그 점·선분·도형을 강조한다
+  const hl = (opts.highlight || []).every((n) => coords[n]) ? opts.highlight || [] : [];
+  if (!mini && hl.length) {
+    const ink = dark ? '#ffe08a' : '#b06a00';
+    const at = hl.map((n) => coords[n]);
+    if (hl.length >= 3)
+      panel.append(
+        svgElement('polygon', {
+          points: pointString(at),
+          fill: ink,
+          'fill-opacity': 0.55,
+          stroke: ink,
+          'stroke-width': 3,
+          'stroke-linejoin': 'round',
+          class: 'hl-face',
+        }),
+      );
+    else if (hl.length === 2)
+      panel.append(
+        svgElement('line', {
+          x1: at[0][0],
+          y1: at[0][1],
+          x2: at[1][0],
+          y2: at[1][1],
+          stroke: ink,
+          'stroke-width': 5,
+          'stroke-linecap': 'round',
+          class: 'hl-edge',
+        }),
+      );
+    else
+      panel.append(
+        svgElement('circle', { cx: at[0][0], cy: at[0][1], r: 6, fill: ink, stroke: dark ? '#12343b' : '#fff', 'stroke-width': 2, class: 'hl-point' }),
+      );
+  }
+  if (!mini && (labels || hl.length)) {
     const center = [w / 2, h / 2],
       placed = [];
     const extra = Object.keys(coords).filter((n) => /^[A-Z][0-9′']*$/.test(n) && sentence?.includes(n));
-    const allow = new Set([
-      ...(d.labels || Object.keys(coords)),
-      ...extra,
-      ...(focusEdge || '').split('|').filter(Boolean),
-    ]);
+    const allow = new Set(
+      labels
+        ? [...(d.labels || Object.keys(coords)), ...extra, ...(focusEdge || '').split('|').filter(Boolean), ...hl]
+        : hl,
+    );
     for (const name of allow) {
       const p = coords[name];
       if (!p) continue;

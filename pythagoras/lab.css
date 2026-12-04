@@ -954,6 +954,26 @@ details div a {
     background: #cbdcd5;
   }
 }
+.ref {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 0.08em;
+  margin: 0;
+  border-bottom: 2px dotted var(--teal);
+  border-radius: 0.2em;
+  cursor: pointer;
+  min-height: 0;
+}
+.ref:hover,
+.ref:focus-visible,
+.ref[aria-pressed='true'] {
+  background: #ffe08a;
+  color: #1b2a2c;
+  border-bottom-color: transparent;
+  outline: none;
+}
 .formula-lines {
   display: block;
 }

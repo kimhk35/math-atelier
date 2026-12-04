@@ -31,6 +31,7 @@ import { challengeRoom } from './challenge.js';
 import { sceneLabels } from './activity.js';
 import { recordRoles, rolesFor } from './roles.js';
 import { formulaNode } from './formula.js';
+import { linkSentence } from './linking.js';
 const $ = (id) => document.getElementById(id);
 const GUIDES = {
   A1: {
@@ -95,6 +96,8 @@ let readerRecord = null,
   labels = true,
   lastList = '',
   focusEdge = '',
+  highlight = [],
+  pinned = null,
   whichPanel = -1,
   motion = { selection: '', fraction: 0 },
   loaded = false;
@@ -399,6 +402,7 @@ function proofSvg() {
     labels,
     sentence: readerRecord.steps[step],
     focusEdge,
+    highlight,
     motion,
     roles: currentRoles(),
   });
@@ -533,12 +537,42 @@ function renderTools() {
     );
   $('diagram-tools').replaceChildren(...controls);
 }
+// 해설 문장: 그림에 있는 이름은 눌러서 그림에서 찾을 수 있는 단추가 된다
+function stepParts() {
+  const panels = whichPanel >= 0 && workDrawing().panels ? [selectedDrawing()] : workDrawing().panels || [workDrawing()];
+  return linkSentence(readerRecord.steps[step], panels).map((part) => {
+    if (!part.names) return document.createTextNode(part.text);
+    const ref = button(part.text, () => {
+      pinned = pinned === ref ? null : ref;
+      for (const other of $('step-text').querySelectorAll('.ref')) other.setAttribute('aria-pressed', String(other === pinned));
+      showHighlight(pinned ? part.names : []);
+    }, 'ref');
+    ref.setAttribute('aria-pressed', 'false');
+    ref.setAttribute('aria-label', part.text + ' 그림에서 찾기');
+    const on = () => showHighlight(part.names);
+    const off = () => showHighlight(pinned ? pinnedNames() : []);
+    ref.addEventListener('pointerenter', on);
+    ref.addEventListener('focus', on);
+    ref.addEventListener('pointerleave', off);
+    ref.addEventListener('blur', off);
+    ref.dataset.names = part.names.join(' ');
+    return ref;
+  });
+}
+const pinnedNames = () => (pinned ? pinned.dataset.names.split(' ') : []);
+function showHighlight(names) {
+  if (names.join() === highlight.join()) return;
+  highlight = names;
+  showDiagram();
+}
 function setStep(index, update = true) {
   step = Math.max(0, Math.min(index, readerRecord.steps.length - 1));
   if (update) replaceViewHash(address(idOf(readerRecord), step));
   const names = sceneLabels(readerRecord);
   $('step-name').textContent = step + 1 + '단계 / ' + (names[step] || '이어 보기');
-  $('step-text').textContent = readerRecord.steps[step];
+  highlight = [];
+  pinned = null;
+  $('step-text').replaceChildren(...stepParts());
   $('step-tabs').replaceChildren(
     ...readerRecord.steps.map((_, i) => {
       const b = button(String(i + 1), () => setStep(i), 'step-tab');
