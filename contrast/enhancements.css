@@ -1,0 +1,41 @@
+/* 개선 안내 화면(enhancements.html): Atelier 본 화면과 같은 어두운 색을 쓴다.
+   심화 실험 손질(contrast.css)은 Atelier 색 이름(--at-*)을 쓰므로 여기서 같은 이름을 정해 준다. */
+:root {
+  --at-bg: #edf4f5;
+  --at-surface: #fff;
+  --at-surface-2: #f8fbfd;
+  --at-ink: #17394d;
+  --at-muted: #4f6672;
+  --at-line: #d3dee4;
+}
+:root[data-theme="dark"] {
+  --at-bg: #0a1424;
+  --at-surface: #0f1d34;
+  --at-surface-2: #13243f;
+  --at-ink: #e6edf7;
+  --at-muted: #93a3bd;
+  --at-line: #23385a;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body {
+  background: var(--at-bg);
+  color: var(--at-ink);
+}
+:root[data-theme="dark"] a {
+  color: #7fd3c8;
+}
+:root[data-theme="dark"] .ap-gallery a strong {
+  color: var(--at-ink);
+}
+:root[data-theme="dark"] .ap-gallery a span,
+:root[data-theme="dark"] header p:first-of-type + h1 + p,
+:root[data-theme="dark"] header > p {
+  color: #b4c3d8;
+}
+/* 실험 목록 그림: 밝은 종이 그림이라 어두운 화면에서 밝기를 조금 낮춘다 */
+:root[data-theme="dark"] .ap-gallery img {
+  filter: brightness(0.8) saturate(0.95);
+}
+.mk-theme-btn.inline {
+  margin-bottom: 10px;
+}

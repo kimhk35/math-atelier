@@ -97,4 +97,30 @@ edit(GUIDE, (t) => {
   return insert(t, 'b.textContent=dark()?"밝게":"다크"', 'b.textContent=dark()?"밝은 화면":"어두운 화면"', GUIDE);
 });
 
-console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab, theme button names.');
+// 8) 입체 수업실(solid-classroom): 어두운 화면 새로 만들기 + 밝은 화면 흐린 글자 진하게
+//    solid-dark-auto.css = contrast/tools/gen-dark-page.cjs로 만든 자동 색, solid-polish.css = 손 다듬기
+fs.copyFileSync(path.join('contrast', 'solid-dark-auto.css'), pub('atelier-ui/solid-dark-auto.css'));
+fs.copyFileSync(path.join('contrast', 'solid-polish.css'), pub('atelier-ui/solid-polish.css'));
+for (const f of ['solid-classroom/index.html', 'solid-classroom/offline.html']) {
+  edit(f, (t) => {
+    t = insert(t, '<head>', '<head>' + THEME_BOOT, f);
+    // 원래 스타일 뒤에 읽히도록 마지막 </head> 바로 앞에
+    const i = t.lastIndexOf('</head>');
+    if (i < 0) throw Error('Missing </head> in ' + f);
+    return t.slice(0, i) + link('/atelier-ui/solid-dark-auto.css') + link('/atelier-ui/solid-polish.css') + `<script defer src="/atelier-ui/theme-button.js?v=${version}" data-slot="header .badge"></script>` + t.slice(i);
+  });
+}
+
+// 9) 개선 안내 화면(enhancements.html, 심화 실험 8개를 따로 여는 곳): Atelier 손질 파일을 같이 쓴다
+edit('enhancements.html', (t) =>
+  insert(
+    t,
+    '</head>',
+    THEME_BOOT + link('atelier-ui/contrast.css') + link('atelier-ui/enhancements.css') + `<script defer src="atelier-ui/svg-text-contrast.js?v=${version}"></script><script defer src="atelier-ui/theme-button.js?v=${version}" data-slot="header .ap-back" data-place="before"></script></head>`,
+    'enhancements.html',
+  ),
+);
+fs.copyFileSync(path.join('contrast', 'enhancements.css'), pub('atelier-ui/enhancements.css'));
+fs.copyFileSync(path.join('contrast', 'theme-button.js'), pub('atelier-ui/theme-button.js'));
+
+console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab, theme button names, solid-classroom, enhancements.');

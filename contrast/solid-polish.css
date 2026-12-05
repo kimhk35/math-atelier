@@ -1,0 +1,53 @@
+/* 입체 수업실 손 다듬기 (solid-dark-auto.css 뒤에 읽힘)
+   solid-dark-auto.css는 contrast/tools/gen-dark-page.cjs로 만든다:
+   node contrast/tools/gen-dark-page.cjs public/solid-classroom/index.html contrast/solid-dark-auto.css '^header\b|\.hero' 200,0.3 */
+
+/* 머리글: 원래 진한 남색 바탕에 흰 글자. --navy가 어두운 화면에서 밝은 글자색으로 바뀌므로 바탕은 원래 남색으로 고정 */
+html[data-theme="dark"] header {
+  background: #10283a;
+  color: #fff;
+}
+/* 교과서 쪽 그림(밝은 종이 사진): 어두운 화면에서 밝기만 조금 낮춘다 */
+html[data-theme="dark"] img[src*="pages/"],
+html[data-theme="dark"] img[src^="data:image/webp"] {
+  filter: brightness(0.86);
+}
+html[data-theme="dark"] header .brandline {
+  color: #a9cecb;
+}
+html[data-theme="dark"] header .badge {
+  color: #d6e9e8;
+  border-color: #5d7c84;
+}
+/* 밝기 단추: 머리글 오른쪽 이름표 바로 옆에 */
+header .mk-theme-btn.inline {
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+/* 밝은 화면: 원래부터 흐리던 회색 작은 글자(쪽수·출처·안내)를 기준(4.5) 넘게 진하게 */
+html:not([data-theme="dark"]) .sidebar h3,
+html:not([data-theme="dark"]) .muted,
+html:not([data-theme="dark"]) .board-title,
+html:not([data-theme="dark"]) footer,
+html:not([data-theme="dark"]) .chapter small,
+html:not([data-theme="dark"]) .counter,
+html:not([data-theme="dark"]) #completion {
+  color: #4f6670;
+}
+html:not([data-theme="dark"]) .tag {
+  color: #006a66;
+}
+/* 어두운 화면: 쪽수·출처 */
+html[data-theme="dark"] .chapter small,
+html[data-theme="dark"] footer {
+  color: #93a9b3;
+}
+/* 어두운 화면: 「단면을 정면에서 보면」 흰 그림판은 원론 도형처럼 밝기를 뒤집는다(색조는 유지) */
+html[data-theme="dark"] .slice-result svg {
+  filter: invert(0.9) hue-rotate(180deg) saturate(1.15);
+}
+/* 선택된 단원(진한 청록 바탕)의 쪽수: 원래 연한 민트(대비 3.7)라 흰색으로 */
+html:not([data-theme="dark"]) .chapter[aria-pressed="true"] small {
+  color: #ffffff;
+}
