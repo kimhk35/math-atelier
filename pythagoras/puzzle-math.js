@@ -148,3 +148,29 @@ export function inside(point, polygon) {
   }
   return hit;
 }
+
+// 대신 놓아 줄 다음 조각: 안 놓은 조각 중 앞 번호부터, 제자리가 비었으면 제자리, 아니면 모양이 맞는 빈 자리
+export function nextPlacement(model, placed) {
+  const used = new Set(placed.values());
+  for (const p of model.parts) {
+    if (placed.has(p.label)) continue;
+    const fits = model.solutions.get(p.label);
+    if (!used.has(p.label) && fits.get(p.label)?.length) return { piece: p.label, slot: p.label };
+    const other = model.slots.find((s) => !used.has(s.key) && fits.get(s.key)?.length);
+    if (other) return { piece: p.label, slot: other.key };
+  }
+  return null;
+}
+
+// 완성 장면의 세 변: 직각 꼭짓점 H, 빗변 AB. 가장 간단한 정수비가 되면 그 수로
+export function squareNumbers(points) {
+  const d = (u, v) => Math.hypot(points[u][0] - points[v][0], points[u][1] - points[v][1]);
+  const [a, b] = [d('A', 'H'), d('B', 'H')].sort((x, y) => x - y);
+  const c = d('A', 'B');
+  const near = (x) => Math.abs(x - Math.round(x)) < 1e-6;
+  if (![a, b, c].every(near)) return { a, b, c, whole: false };
+  const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+  const [ra, rb, rc] = [a, b, c].map(Math.round);
+  const g = gcd(gcd(ra, rb), rc);
+  return { a: ra / g, b: rb / g, c: rc / g, whole: true };
+}

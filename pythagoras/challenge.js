@@ -30,6 +30,7 @@ export function newRound(previous = null, random = Math.random) {
     outcome: 'open',
     checks: 0,
     choice: null,
+    hints: 0,
     everOrdered: Boolean(previous?.everOrdered),
     everReasoned: Boolean(previous?.everReasoned),
   };
@@ -50,6 +51,7 @@ export function validateRound(s) {
     Number.isInteger(s.checks) &&
     s.checks >= 0 &&
     (s.choice === null || (Number.isInteger(s.choice) && s.choice >= 0 && s.choice < 3)) &&
+    (s.hints === undefined || (Number.isInteger(s.hints) && s.hints >= 0)) &&
     typeof s.everOrdered === 'boolean' &&
     typeof s.everReasoned === 'boolean'
   );
@@ -57,6 +59,12 @@ export function validateRound(s) {
 export function firstMismatch(picks) {
   for (let i = 0; i < 3; i++) if (picks[i] !== i) return i;
   return -1;
+}
+// 힌트로 대신 놓기: 맞게 놓인 앞부분은 두고 뒤는 걷어낸 뒤, 그다음 자리에 맞는 문장을 놓는다
+export function hintStep(picks) {
+  const right = firstMismatch(picks);
+  if (right < 0) return [0, 1, 2];
+  return [...picks.slice(0, right), right];
 }
 export function challengeStore(storage) {
   const unsaved = new Map();
