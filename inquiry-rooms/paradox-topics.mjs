@@ -1,5 +1,6 @@
 // 역설 시험실 50주제. engine: 실험 틀 이름. 문장 칸이 있는 주제만 실험이 열린다(ready).
 import b1 from './para/b1.mjs';
+import b1b from './para/b1b.mjs';
 import b2 from './para/b2.mjs';
 import b3 from './para/b3.mjs';
 import b4 from './para/b4.mjs';
@@ -62,5 +63,5 @@ const list = [
 ];
 
 // 묶음 파일의 내용(문장·실험 설정)을 id로 합친다.
-const details = Object.assign({}, b1, b2, b3, b4, b5);
+const details = Object.assign({}, b1, b1b, b2, b3, b4, b5);
 export const topics = list.map(t => ({...t, ...(details[t.id] || {})}));

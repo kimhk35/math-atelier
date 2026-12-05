@@ -83,3 +83,11 @@ input[type=text]{color:var(--ink);background:var(--paper);padding:.46rem .55rem;
 .viz-chart .land{fill:var(--tint);stroke:var(--ink);stroke-width:1.5}.viz-chart .land.odd{fill:color-mix(in srgb,var(--alt) 45%,var(--paper));stroke:var(--alt)}
 .viz-chart .tour{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}.viz-chart .rg.hot{stroke:#d1343a;stroke-width:3}
 .viz-chart .ed-hit{fill:none}
+.callout{border-left:4px solid var(--alt);background:color-mix(in srgb,var(--alt) 10%,var(--paper));padding:.6rem .8rem;border-radius:6px;margin:.6rem 0}
+.viz-chart .cs{fill:var(--paper);stroke:var(--line)}.viz-chart .cs.k{fill:var(--tint);stroke:var(--accent)}.viz-chart .cs.bb{fill:var(--accent);stroke:var(--accent)}
+.viz-chart .kid.b{fill:var(--accent)}.viz-chart .kid.g{fill:var(--alt)}.viz-chart .fam.out{opacity:.22}.viz-chart .tk.on{fill:#fff}
+.viz-chart .bx{fill:var(--tint);stroke:var(--ink);stroke-width:1.2}.viz-chart .coin.g{fill:#e0b23a;stroke:#9a7414;stroke-width:1.5}.viz-chart .coin.s{fill:#c9ced6;stroke:#7b8390;stroke-width:1.5}
+.viz-chart .chd{stroke:var(--line);stroke-width:1}.viz-chart .chd.l{stroke:var(--accent);stroke-width:1.2;opacity:.8}.viz-chart .tri-in{fill:none;stroke:var(--alt);stroke-width:1.6;stroke-dasharray:5 4}.viz-chart .md{fill:var(--sub)}.viz-chart .md.l{fill:var(--accent)}
+.viz-chart .wk{fill:var(--accent)}.viz-chart .wk.t{fill:var(--alt)}
+.viz-chart .cl.c-tp{fill:var(--accent)}.viz-chart .cl.c-fn{fill:color-mix(in srgb,var(--accent) 40%,var(--paper))}.viz-chart .cl.c-fp{fill:var(--alt)}.viz-chart .cl.c-tn{fill:var(--tint)}
+.viz-chart .tk.on{font-size:11px;pointer-events:none}

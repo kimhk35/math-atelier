@@ -587,3 +587,59 @@ export function smallestFactor(N, trial = 200000) {
 export function primorial(k) { let p = 1n; for (const q of primesUpTo(Math.max(2, Math.ceil(k * (Math.log(k + 2) + Math.log(Math.log(k + 2)) + 3)))).slice(0, k)) p *= BigInt(q); return p; }
 // 유클리드–멀린 수열: 지금까지 곱 + 1의 가장 작은 소인수
 export function euclidMullin(count, trial = 200000) { const out = []; let prod = 1n; while (out.length < count) { const f = smallestFactor(prod + 1n, trial); if (f == null) break; out.push(f); prod *= f; } return out; }
+
+// ---- 역설 5a ----
+// 두 아이 문제. 아이 = {boy, day(0=월 … 6=일)}. kind: any(적어도 한 명 아들) · older(첫째가 아들) · tuesday(화요일생 아들이 적어도 한 명)
+export const TWO_CHILD_THEORY = {any: 1 / 3, older: 1 / 2, tuesday: 13 / 27};
+export const twoChildFamily = random => [0, 1].map(() => ({boy: random() < .5, day: Math.floor(random() * 7)}));
+export function twoChildCond(kind, f) { return kind === 'older' ? f[0].boy : kind === 'tuesday' ? f.some(c => c.boy && c.day === 1) : f.some(c => c.boy); }
+export function twoChildSample(kind, n, random) {
+  const fams = []; let kept = 0, both = 0;
+  for (let i = 0; i < n; i++) { const f = twoChildFamily(random); if (i < 80) fams.push(f); if (twoChildCond(kind, f)) { kept++; if (f[0].boy && f[1].boy) both++; } }
+  return {fams, kept, both};
+}
+// 같은 확률의 모든 경우를 세어 정확한 값: 조건 맞는 경우 수, 그중 둘 다 아들
+export function twoChildExact(kind) {
+  const kids = []; for (const boy of [true, false]) for (let day = 0; day < 7; day++) kids.push({boy, day});
+  let kept = 0, both = 0; for (const a of kids) for (const b of kids) if (twoChildCond(kind, [a, b])) { kept++; if (a.boy && b.boy) both++; }
+  return {kept, both, total: kids.length ** 2};
+}
+// 베르트랑의 상자: 금금·은은·금은 상자 중 하나, 그 안의 동전 하나를 꺼낸다
+export const BOXES = [['금', '금'], ['은', '은'], ['금', '은']];
+export function boxDraw(random) { const box = Math.floor(random() * 3), c = Math.floor(random() * 2); return {box, drawn: BOXES[box][c], other: BOXES[box][1 - c]}; }
+export function boxSample(n, random) {
+  let gold = 0, both = 0; const byBox = [0, 0, 0], first = [];
+  for (let i = 0; i < n; i++) { const d = boxDraw(random); if (i < 40) first.push(d); if (d.drawn === '금') { gold++; byBox[d.box]++; if (d.other === '금') both++; } }
+  return {gold, both, byBox, first};
+}
+// 베르트랑의 현: 반지름 1인 원의 무작위 현. ends(양 끝점) · radius(반지름 위 한 점) · mid(원 안 한 점이 가운데)
+export const CHORD_THEORY = {ends: 1 / 3, radius: 1 / 2, mid: 1 / 4};
+export function randomChord(method, random) {
+  let p, q, m;
+  if (method === 'ends') { const a = 2 * Math.PI * random(), b = 2 * Math.PI * random(); p = [Math.cos(a), Math.sin(a)]; q = [Math.cos(b), Math.sin(b)]; m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }
+  else {
+    if (method === 'radius') { const t = 2 * Math.PI * random(), d = random(); m = [d * Math.cos(t), d * Math.sin(t)]; }
+    else { do m = [2 * random() - 1, 2 * random() - 1]; while (m[0] ** 2 + m[1] ** 2 >= 1); }
+    const d = Math.hypot(...m) || 1e-9, h = Math.sqrt(Math.max(0, 1 - d * d)), u = [-m[1] / d, m[0] / d];
+    p = [m[0] + h * u[0], m[1] + h * u[1]]; q = [m[0] - h * u[0], m[1] - h * u[1]];
+  }
+  const len = Math.hypot(p[0] - q[0], p[1] - q[1]);
+  return {p, q, m, len, long: len > Math.sqrt(3)};
+}
+// 상트페테르부르크: 앞면이 처음 나온 차례가 k면 2^k원. cap = 상금 한도(은행이 가진 돈)
+export function stPeteGame(random, cap = Infinity) { let k = 1; while (random() < .5 && k < 60) k++; return Math.min(2 ** k, cap); }
+export function stPeteExpect(cap) { if (!Number.isFinite(cap)) return Infinity; let s = 0, k = 1; while (2 ** k <= cap) { s += 1; k++; } return s + cap * 2 ** -(k - 1); }
+// 두 봉투: x(1~maxX 만원)와 2x 중 하나를 받는다
+export function envelopeGame(random, maxX) { const x = 1 + Math.floor(random() * maxX), mineBig = random() < .5; return {x, mine: mineBig ? 2 * x : x, other: mineBig ? x : 2 * x}; }
+// 잠자는 공주: 앞면이면 1번, 뒷면이면 wakes번 깨어난다
+export function sleepingBeauty(n, wakes, random) {
+  const flips = []; let heads = 0;
+  for (let i = 0; i < n; i++) { const h = random() < .5; if (i < 40) flips.push(h); if (h) heads++; }
+  return {flips, heads, wH: heads, wT: (n - heads) * wakes, n};
+}
+// 기저율: 인원 pop, 유병률·민감도·특이도(0~1) → 자연 빈도 네 칸과 양성 중 실제 환자 비율
+export function baseRate(pop, prev, sens, spec) {
+  const sick = Math.round(pop * prev), tp = Math.round(sick * sens), fp = Math.round((pop - sick) * (1 - spec));
+  return {sick, tp, fn: sick - tp, fp, tn: pop - sick - fp, ppv: tp + fp ? tp / (tp + fp) : 0, exact: prev * sens / (prev * sens + (1 - prev) * (1 - spec) || 1)};
+}
+export const ppvAfter = (prev, sens, spec, times = 1) => { let o = prev / (1 - prev); for (let i = 0; i < times; i++) o *= sens / (1 - spec); return o / (1 + o); };

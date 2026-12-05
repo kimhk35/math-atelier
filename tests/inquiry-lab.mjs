@@ -199,3 +199,20 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.deepEqual(m.euclidMullin(10), [2n, 3n, 7n, 43n, 13n, 53n, 5n, 6221671n, 38709183810571n, 139n]);
   console.log('inquiry lab: batch 5 math passed');
 }
+
+// --- 역설 5a 수학 값 ---
+{
+  const m = model;
+  const e = m.twoChildExact('any'); assert.equal(e.both / e.kept, 1 / 3, '두 아이 1/3');
+  const o = m.twoChildExact('older'); assert.equal(o.both / o.kept, 1 / 2);
+  const t = m.twoChildExact('tuesday'); assert.deepEqual([t.kept, t.both], [27, 13], '화요일 아들 13/27');
+  const bs = m.boxSample(60000, seededRandom(5)); assert.ok(Math.abs(bs.both / bs.gold - 2 / 3) < 0.01, '베르트랑 상자 2/3');
+  for (const [k, th] of Object.entries(m.CHORD_THEORY)) { const r = seededRandom(9); let L = 0; for (let i = 0; i < 40000; i++) if (m.randomChord(k, r).long) L++; assert.ok(Math.abs(L / 40000 - th) < 0.012, '현 ' + k); }
+  assert.equal(m.stPeteExpect(2 ** 20), 21, '상트페테르부르크 한도 기댓값');
+  assert.equal(m.stPeteExpect(Infinity), Infinity);
+  const br = m.baseRate(1000, .01, .99, .99); assert.deepEqual([br.tp, br.fp], [10, 10]); assert.equal(br.ppv, .5, '기저율 50%');
+  assert.ok(Math.abs(m.ppvAfter(.01, .99, .99) - .5) < 1e-12); assert.ok(Math.abs(m.ppvAfter(.01, .99, .99, 2) - .99) < 1e-12);
+  const sb = m.sleepingBeauty(50000, 2, seededRandom(4)); assert.ok(Math.abs(sb.wH / (sb.wH + sb.wT) - 1 / 3) < 0.01, '잠자는 공주 1/3');
+  let k = 0, s = 0; const r = seededRandom(8); for (let i = 0; i < 50000; i++) { const g = m.envelopeGame(r, 10); k += g.mine; s += g.other; } assert.ok(Math.abs(k - s) / 50000 < 0.15, '두 봉투 평균 같음');
+  console.log('inquiry lab: paradox 5a math passed');
+}
