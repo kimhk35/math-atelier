@@ -71,7 +71,8 @@ export function createClassMode() {
     try {
       if (document.fullscreenElement) {
         selfExit = true;
-        await document.exitFullscreen();
+        // 거절되면 표시를 되돌려 다음 Esc 가 수업 모드를 같이 나가게 한다
+        await document.exitFullscreen().catch(() => (selfExit = false));
       }
       else if (root.requestFullscreen) await root.requestFullscreen();
     } catch {}

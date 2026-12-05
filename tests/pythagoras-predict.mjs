@@ -205,7 +205,16 @@ assert(/d\.hidden/.test(src('diagram.js')), '도형 그리기가 숨길 이름�
 const setMovingBody = lab.slice(lab.indexOf('function setMoving'), lab.indexOf('function setPredict'));
 assert(setMovingBody.includes('showDiagram()'), '움직여 보기 끄면 원래 그림');
 assert(/action === 'step' && step < readerRecord\.steps\.length - 1/.test(lab), '마지막 단계 → 무시');
-assert(render.includes('아니에요'), '틀렸을 때 판정 말');
+// 질문 카드는 도감과 수업 화면이 같이 쓰는 predict-card.js 에서 그린다
+const card = src('predict-card.js');
+for (const w of ['아니에요', '맞아요!', '✓ 정답', 'predict-play', 'predict-result']) assert(card.includes(w), '공용 카드: ' + w);
+assert(render.includes('predictCard('), '도감이 공용 카드 사용');
+// 3차 함께 고침: 선택 뒤 포커스 유지, 대화상자 열려 있으면 1·2·3 무시, 수업 모드 확인 화면은 원전 해설 숨김
+const pickBody = lab.slice(lab.indexOf('function pickGuess'), lab.indexOf('function setMoving'));
+assert(pickBody.includes(".predict-choice')") && pickBody.includes('.focus('), '고른 선택지에 포커스');
+const keyBody = lab.slice(lab.indexOf('// 질문 카드가 보일 때만'), lab.indexOf('const classMode'));
+assert(keyBody.includes('dialog[open]'), '대화상자 열려 있으면 1·2·3 무시');
+assert(/html\[data-class-view='reader'\] #source-label/.test(ccss) && /#step-text\.source-small/.test(ccss), '수업 모드 확인 화면은 장면 설명만');
 // (4) 문장: 사실과 다른 해설·빗변 글자·답을 알려 주는 질문
 const all = JSON.stringify(PREDICT);
 assert(!all.includes('A에서 멀어집니다'), 'G33 회전 해설');

@@ -151,6 +151,19 @@ assert.equal(classTheme(undefined), 'board');
   assert.equal(document.fullscreenElement, null);
   assert.equal(mode.active, true, 'F 로 끄면 수업 모드 유지');
   mode.exit();
+  // 전체 화면 끄기가 거절되면 표시를 되돌려, 그 뒤 Esc 로 풀릴 때 수업 모드도 나간다
+  mode.enter('reader', handlers);
+  await flush();
+  const realExit = document.exitFullscreen;
+  document.exitFullscreen = async () => {
+    throw new Error('거절');
+  };
+  listeners.keydown({ key: 'f', target: null, preventDefault() {} });
+  await flush();
+  document.exitFullscreen = realExit;
+  full = null;
+  listeners.fullscreenchange?.();
+  assert.equal(mode.active, false, '거절 뒤 Esc 로 풀리면 수업 모드도 나감');
 }
 
 // (c) 첫 화면 수업 모드: 3·4부터, 해설 가리기는 관계식 숫자를 가림

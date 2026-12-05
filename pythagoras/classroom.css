@@ -226,9 +226,13 @@ html[data-class-view='reader'] .predict-choice {
   font-size: 0.85em;
   padding: 0.35rem 0.7rem;
 }
-html[data-class-view='reader'] .step-content .predict-result p,
-html[data-class-view='reader'] .step-content #step-text.source-small {
+html[data-class-view='reader'] .step-content .predict-result p {
   font-size: 0.8em;
+}
+/* 수업 모드 확인 화면: 원전 해설은 숨기고 장면 설명만(한 화면에 들어오게, 수업 모드 밖에서는 그대로) */
+html[data-class-view='reader'] #source-label,
+html[data-class-view='reader'] .step-content #step-text.source-small {
+  display: none;
 }
 /* 첫 화면 수업 모드의 해설 가리기: 관계식 숫자를 가려 학생이 먼저 계산해 보게 */
 html.class-notes-hidden[data-class-view='hero'] #hero-equation {
