@@ -61,14 +61,55 @@ function playMove() {
   };
   moveHandle = requestAnimationFrame(tick);
 }
-import { STAGE_IDS, playScene } from './stage-geometry.js';
-// 도감 그림 자리에서 상영관 장면을 움직여 보기
+import { STAGE_IDS, sceneController, sceneCaption } from './stage-geometry.js';
+import {
+  predictEnabled,
+  setPredictEnabled,
+  stepEnter,
+  choose,
+  startPlay,
+  finish,
+  verdict,
+  classNext,
+  choiceKey,
+} from './predict.js';
+// 도감 그림 자리에서 상영관 장면을 움직여 보기. '예측 먼저'가 켜져 있으면 장면을 멈춘 채 질문부터.
 let moving = false,
-  stopMotion = () => {};
+  stopMotion = () => {},
+  scene = null,
+  guess = { phase: 'off' };
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const storage = () => {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return null;
+  }
+};
 function playStep() {
   stopMotion();
-  stopMotion = playScene($('proof-drawing'), readerRecord, step, { reduce: reduceMotion(), dark: boardDark() });
+  guess = stepEnter(idOf(readerRecord), step, predictEnabled(storage()));
+  scene = sceneController($('proof-drawing'), readerRecord, step, {
+    reduce: reduceMotion(),
+    dark: boardDark(),
+    onDone: () => {
+      guess = finish(guess);
+      renderStepText();
+    },
+  });
+  stopMotion = scene.stop;
+  if (guess.phase === 'off') scene.play();
+  renderStepText();
+}
+function playGuess() {
+  if (guess.phase !== 'ask') return;
+  guess = startPlay(guess);
+  renderStepText();
+  scene.play();
+}
+function pickGuess(i) {
+  guess = choose(guess, i);
+  renderStepText();
 }
 function setMoving(value) {
   moving = value;
@@ -77,12 +118,82 @@ function setMoving(value) {
     b.textContent = value ? '원래 그림 보기' : '움직여 보기';
     b.setAttribute('aria-pressed', String(value));
   }
+  classMode?.refresh?.();
   if (value) playStep();
   else {
     stopMotion();
     stopMotion = () => {};
+    scene = null;
+    guess = { phase: 'off' };
+    renderStepText();
   }
 }
+function setPredict(on) {
+  setPredictEnabled(storage(), on);
+  const b = document.getElementById('predict-toggle');
+  if (b) b.setAttribute('aria-pressed', String(on));
+  if (moving) playStep();
+}
+// 해설 칸: 움직여 보기를 끄면 원전 해설만, 켜면 질문 카드 → (확인 뒤) 장면 설명 + 작은 원전 해설
+function renderStepText() {
+  const card = $('predict-card'),
+    caption = $('scene-caption'),
+    label = $('source-label'),
+    text = $('step-text');
+  if (!card || !readerRecord) return;
+  const asking = moving && (guess.phase === 'ask' || guess.phase === 'playing');
+  const explained = moving && !asking;
+  card.hidden = !(moving && guess.phase !== 'off');
+  caption.hidden = !explained;
+  label.hidden = !explained;
+  text.hidden = asking;
+  text.classList.toggle('source-small', explained);
+  caption.textContent = explained ? sceneCaption(readerRecord, step) : '';
+  if (card.hidden) return card.replaceChildren();
+  const q = guess.q;
+  const head = el('p', 'predict-label', guess.phase === 'done' ? '확인' : '예측해 보세요');
+  const ask = el('p', 'predict-ask', q.ask);
+  const choices = el('div', 'predict-choices');
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', '선택지');
+  q.choices.forEach((c, i) => {
+    const b = button(['①', '②', '③'][i] + ' ' + c.text, () => pickGuess(i), 'outline predict-choice');
+    b.setAttribute('aria-pressed', String(guess.pick === i));
+    b.disabled = guess.phase !== 'ask';
+    if (guess.phase === 'done' && i === q.answer) {
+      b.classList.add('is-answer');
+      b.append(el('span', 'answer-mark', '✓ 정답'));
+    }
+    choices.append(b);
+  });
+  const parts = [head, ask, choices];
+  if (guess.phase !== 'done') {
+    const play = button(guess.phase === 'playing' ? '움직이는 중…' : '재생해서 확인 ▶', playGuess, 'solid');
+    play.id = 'predict-play';
+    play.disabled = guess.phase === 'playing';
+    parts.push(play);
+  } else {
+    const v = verdict(guess);
+    const result = el('div', 'predict-result ' + v);
+    result.id = 'predict-result';
+    if (v === 'right') result.append(el('p', 'verdict', '맞아요!'));
+    if (v === 'wrong') result.append(el('p', 'verdict', '고른 답: ' + q.choices[guess.pick].why));
+    result.append(el('p', '', '정답: ' + q.because));
+    parts.push(result);
+  }
+  card.replaceChildren(...parts);
+  // 수업 모드처럼 칸이 좁으면 확인 결과가 보이게 내린다
+  if (guess.phase === 'done') card.querySelector('#predict-result')?.scrollIntoView?.({ block: 'nearest' });
+}
+// 질문 카드가 보일 때만 1·2·3으로 고른다
+document.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+  if (!moving || guess.phase !== 'ask' || $('reader').hidden) return;
+  const i = choiceKey(event.key, event.target);
+  if (i === null) return;
+  event.preventDefault();
+  pickGuess(i);
+});
 const classMode = createClassMode();
 // 수업 모드에서 밝은 배경을 고르면 그림도 밝은 배경용 색으로 그린다
 const boardDark = () => !(classMode.active && document.documentElement.dataset.classTheme === 'light');
@@ -708,7 +819,11 @@ function showReader(r, initialStep) {
     const motion = button('움직여 보기', () => setMoving(!moving), 'solid');
     motion.id = 'motion-toggle';
     motion.setAttribute('aria-pressed', 'false');
-    activities.push(motion);
+    const ahead = button('예측 먼저', () => setPredict(!predictEnabled(storage())), 'outline');
+    ahead.id = 'predict-toggle';
+    ahead.title = '움직여 보기를 켰을 때 장면을 틀기 전에 질문을 먼저 보여 줍니다';
+    ahead.setAttribute('aria-pressed', String(predictEnabled(storage())));
+    activities.push(motion, ahead);
   }
   activities.push(
     link('#stage/' + id, '상영관에서 보기', STAGE_IDS.includes(id) ? 'outline action-link' : 'solid action-link'),
@@ -864,7 +979,12 @@ $('pin').addEventListener('click', () => {
 $('copy-link').addEventListener('click', (event) => copyUrl(event.currentTarget));
 $('reader-class').addEventListener('click', () =>
   classMode.enter('reader', {
-    next: () => setStep(step + 1),
+    // 질문이면 재생, 재생 중이면 기다림, 확인 뒤에는 다음 단계
+    next: () => {
+      const action = moving ? classNext(guess) : 'step';
+      if (action === 'play') playGuess();
+      else if (action === 'step') setStep(step + 1);
+    },
     prev: () => setStep(step - 1),
     theme: showDiagram,
     exit: () => {

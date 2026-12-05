@@ -110,8 +110,12 @@ html[data-class-view='reader'] .step-tab {
   min-width: 3rem;
   min-height: 3rem;
 }
-html.class-notes-hidden .step-content,
+/* 해설 가리기(H): 질문 카드는 남기고 해설·확인 결과만 가린다 */
+html.class-notes-hidden .step-content > :not(.predict-card),
 html.class-notes-hidden #formula {
+  visibility: hidden;
+}
+html.class-notes-hidden #predict-result {
   visibility: hidden;
 }
 @media (max-width: 760px) {
@@ -210,4 +214,19 @@ html[data-class-theme='light'] .board .c-ink {
 }
 html[data-class-view='reader'] .step-content p {
   font-size: inherit;
+}
+/* 수업 모드: 질문 카드가 한 화면에 들어오게 */
+html[data-class-view='reader'] #steps-heading {
+  display: none;
+}
+html[data-class-view='reader'] .step-content .predict-ask {
+  font-size: 1em;
+}
+html[data-class-view='reader'] .predict-choice {
+  font-size: 0.85em;
+  padding: 0.35rem 0.7rem;
+}
+html[data-class-view='reader'] .step-content .predict-result p,
+html[data-class-view='reader'] .step-content #step-text.source-small {
+  font-size: 0.8em;
 }

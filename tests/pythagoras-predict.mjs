@@ -168,4 +168,20 @@ const g33 = byId('G33');
   delete globalThis.requestAnimationFrame;
   delete globalThis.cancelAnimationFrame;
 }
+// 6. 도감 연결(소스 검사: lab.js 는 실제 화면 없이 불러올 수 없음)
+const src = (f) => readFileSync(new URL('../pythagoras/' + f, import.meta.url), 'utf8');
+const lab = src('lab.js'),
+  html = src('index.html'),
+  ccss = src('classroom.css');
+const playStepBody = lab.slice(lab.indexOf('function playStep'), lab.indexOf('function setMoving'));
+assert(playStepBody.includes('stepEnter('), '단계마다 질문 상태를 새로 만듦');
+assert(playStepBody.includes('sceneController('), '멈춰 시작하는 장면 사용');
+for (const id of ['predict-card', 'scene-caption', 'source-label']) assert(html.includes('id="' + id + '"'), id);
+assert(lab.includes("'predict-toggle'"), '예측 먼저 단추');
+assert(/classNext\(/.test(lab), '수업 모드 다음 키가 classNext 를 따름');
+assert(/choiceKey\(/.test(lab), '1·2·3 키');
+// 해설 가리기(H)는 질문 카드를 가리지 않고 결과만 가림
+const hideRule = ccss.slice(ccss.indexOf('html.class-notes-hidden'), ccss.indexOf('}', ccss.indexOf('html.class-notes-hidden')));
+assert(/predict-card/.test(hideRule) && /:not\(/.test(hideRule), '해설 가리기 규칙이 질문 카드를 빼고 가림');
+assert(ccss.includes('html.class-notes-hidden #predict-result'), '해설 가리기가 확인 결과는 가림');
 console.log('Predict questions checked.');

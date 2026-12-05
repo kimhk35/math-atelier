@@ -1059,3 +1059,90 @@ details div a {
 .hero-move input {
   flex: 1;
 }
+
+/* 예측하고 확인하기: 해설 칸의 질문 카드 */
+.predict-card {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.predict-card[hidden],
+.scene-caption[hidden],
+.source-label[hidden],
+#step-text[hidden] {
+  display: none;
+}
+.step-content .predict-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.4;
+}
+.step-content .predict-ask {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.predict-choices {
+  display: grid;
+  gap: 0.45rem;
+}
+.predict-choice {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  white-space: normal;
+}
+.predict-choice:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.predict-choice.is-answer {
+  border: 3px solid var(--teal);
+}
+.predict-choice .answer-mark {
+  font-weight: 800;
+  color: inherit;
+}
+#predict-play {
+  justify-self: start;
+}
+.predict-result {
+  border-left: 4px solid var(--teal);
+  padding: 0.3rem 0 0.3rem 0.8rem;
+}
+.step-content .predict-result p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.predict-result .verdict {
+  font-weight: 700;
+}
+.step-content .scene-caption {
+  font-weight: 650;
+}
+.source-label {
+  display: block;
+  color: var(--sub);
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+.step-content #step-text.source-small {
+  font-size: 0.95rem;
+  color: var(--sub);
+}
+.predict-choice .answer-mark {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--card);
+  font-size: 0.85em;
+}
+.predict-choice[aria-pressed='true'] .answer-mark {
+  background: var(--card);
+  color: var(--teal);
+}
