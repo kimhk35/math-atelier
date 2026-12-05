@@ -38,6 +38,9 @@ for (const f of ['exploration-pack/index.html', 'exploration-pack/classroom/inde
   edit(f, (t) => insert(t, '</head>', link('/atelier-ui/subsite-contrast.css') + '</head>', f));
 }
 
+// 종이접기: 문서에 </head>가 없어 <body 앞에 붙인다(단계 표시 동그라미 색 손질)
+edit('origami/index.html', (t) => insert(t, '<body', link('/atelier-ui/subsite-contrast.css') + '<body', 'origami/index.html'));
+
 // 4) 피타고라스 탐구실
 const THEME_BOOT = `<script>(()=>{let t=null;try{t=localStorage.getItem('mckay-theme')}catch{}const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';addEventListener('storage',e=>{if(e.key==='mckay-theme'&&e.newValue)document.documentElement.dataset.theme=e.newValue})})();</script>`;
 // @media (prefers-color-scheme: dark) { 규칙들 } → :root[data-theme="dark"] 규칙들
@@ -68,7 +71,7 @@ edit(GUIDE, (t) =>
   insert(
     t,
     '<head>',
-    `<head><script>(()=>{try{const t=localStorage.getItem('mckay-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}new MutationObserver(()=>{const v=document.documentElement.dataset.theme;if(v==='dark'||v==='light')try{localStorage.setItem('mckay-theme',v)}catch{}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();</script><style>:root:not([data-theme=dark]){--gold:#8f6418}:root:not([data-theme=dark]) .tip b{color:#7a5412}:root[data-theme=dark] .tip b{color:#e8bd6c}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gold:#e0b062}}</style>`,
+    `<head><script>(()=>{try{const t=localStorage.getItem('mckay-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}new MutationObserver(()=>{const v=document.documentElement.dataset.theme;if(v==='dark'||v==='light')try{localStorage.setItem('mckay-theme',v)}catch{}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();</script><style>:root:not([data-theme=dark]){--gold:#8f6418}:root:not([data-theme=dark]) .tip b{color:#7a5412}:root[data-theme=dark] .tip b{color:#e8bd6c}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gold:#e0b062}}main li,main p{overflow-wrap:anywhere}</style>`,
     GUIDE,
   ),
 );
@@ -123,4 +126,24 @@ edit('enhancements.html', (t) =>
 fs.copyFileSync(path.join('contrast', 'enhancements.css'), pub('atelier-ui/enhancements.css'));
 fs.copyFileSync(path.join('contrast', 'theme-button.js'), pub('atelier-ui/theme-button.js'));
 
-console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab, theme button names, solid-classroom, enhancements.');
+// 9-1) 업데이트 소식: 밝은 화면의 갈색 안내 글자(p.where, 대비 4.03)를 진하게
+edit('updates/index.html', (x) => insert(x, '</head>', '<style>html:not([data-theme=dark]) p.where{color:#83540f}</style></head>', 'updates/index.html'));
+
+// 10) 하위 화면 글자 크기: Atelier에서 고른 「크게/더 크게」(atelier-reading:v1)를 따라 화면 전체를 그 비율만큼 확대한다.
+//     하위 화면은 글자 크기를 px로 정한 곳이 많아 바탕 글자 크기만 바꾸면 커지지 않으므로 zoom을 쓴다.
+//     고르지 않았으면(저장값 없음) 원래 크기 그대로. 다른 탭에서 바꾸면 바로 따라간다.
+//     끌기·그리기가 있는 화면(피타고라스·종이접기·큐브·입체 수업실·개선 안내)은 넣지 않는다: 확대하면 브라우저가
+//     마우스 위치와 그림 위치를 다른 기준으로 재서 누른 곳이 어긋난다(2026-12-05 SVG 가운데가 (240,129) 대신 (84,55)로 잡힘).
+const READING_BOOT = `<script>(()=>{const K='atelier-reading:v1',Z={large:1.125,extra:1.3125},a=()=>{let v=null;try{v=localStorage.getItem(K)}catch{}document.documentElement.style.zoom=Z[v]?String(Z[v]):'';};a();addEventListener('storage',e=>{if(e.key===K)a()})})();</script>`;
+for (const f of [
+  'exploration-pack/index.html', 'exploration-pack/classroom/index.html', 'exploration-pack/denominator/index.html', 'advanced-math/index.html', 'fair-share/index.html',
+  GUIDE, 'updates/index.html',
+]) {
+  edit(f, (t) => {
+    const m = /<head[^>]*>/.exec(t);
+    if (!m) throw Error('Missing <head> in ' + f);
+    return t.slice(0, m.index + m[0].length) + READING_BOOT + t.slice(m.index + m[0].length);
+  });
+}
+
+console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab, theme button names, solid-classroom, enhancements, reading size on 7 reading pages.');

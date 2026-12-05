@@ -17,3 +17,9 @@ header .atelier-theme:focus-visible {
   background: var(--ui-sheet, #fff);
   color: var(--ui-ink, #13233f);
 }
+
+/* 단계 표시 동그라미의 「지금 단계」: 놋쇠색이 연한 바탕에서 흐렸다(4.22) */
+:root:not([data-theme="dark"]) .atelier-progress li[aria-current="step"] {
+  color: #7f5212;
+  font-weight: 700;
+}
