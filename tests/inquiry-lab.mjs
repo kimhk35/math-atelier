@@ -283,3 +283,21 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.equal(m.kochPoints(2).length, 49); assert.equal(m.kochStats(1).perim, 4); assert.ok(Math.abs(m.kochStats(40).area - 1.6) < 1e-9, '코흐 넓이 8/5');
   console.log('inquiry lab: paradox 5d math passed');
 }
+
+// --- 역설 5e 수학 값 ---
+{
+  const m = model;
+  { const P = m.coastPoints('smooth', seededRandom(1)), d = m.divider(P, .01); assert.ok(Math.abs(d.L - Math.PI / 2) < .002, '매끈한 반원은 π/2'); }
+  { const P = m.coastPoints('koch', seededRandom(1)); assert.ok(m.divider(P, 1 / 27).L > 1.8 && m.divider(P, 1 / 243).L > m.divider(P, 1 / 27).L * 1.6, '코흐 해안은 자를 줄이면 길어짐'); }
+  { const c = m.cantorTable(12, 10, seededRandom(2)); assert.ok(c.rows.every(r => r.join() !== c.diag.join()) && c.differ.every(Boolean), '대각선 수는 목록에 없음'); }
+  assert.equal(m.staircase(64).len, 2); assert.ok(m.staircase(64).gap < .012);
+  for (const n of [4, 5, 6, 7]) assert.equal(Math.abs(m.curryPuzzle(n).diff), 1, '커리 퍼즐 한 칸 차이');
+  assert.equal(m.curryPuzzle(5).rectB - m.curryPuzzle(5).pieces, 1);
+  assert.equal(m.coinTurns(1, false), 2); assert.equal(m.coinTurns(3, true), 2); assert.equal(m.coinTurns(3, false), 4);
+  assert.ok(Math.abs(m.wheelPathLen(1) - 8) < 1e-5 && Math.abs(m.wheelPathLen(0) - 2 * Math.PI) < 1e-9, '사이클로이드 길이 8');
+  { const e = m.ropeLift(6371000, 1), b = m.ropeLift(.11, 1); assert.ok(Math.abs(e.even - 1 / (2 * Math.PI)) < 1e-12 && e.even === b.even, '틈은 크기와 무관'); assert.ok(Math.abs(e.peak - 121.5) < .5, '지구 한 점 당기면 약 121 m'); }
+  assert.deepEqual(['liar', 'truth', 'card', 'barber', 'russell', 'friends'].map(k => m.selfRefCheck(k).filter(o => o.fixed).length), [0, 2, 0, 0, 0, 2], '자기 지시 문장 고정점');
+  assert.ok(m.surpriseKnown(5, 5) && !m.surpriseKnown(4, 5)); assert.equal(m.surpriseSim(5, 'noLast', 2000, seededRandom(3)), 1);
+  assert.ok(Math.abs(m.heapFuzzy(100, 100) - .5) < 1e-12 && m.heapFuzzy(1000, 100) > .95 && m.heapFuzzy(10, 100) < .05, '무더기 정도');
+  console.log('inquiry lab: paradox 5e math passed');
+}

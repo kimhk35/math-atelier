@@ -976,3 +976,127 @@ export function kochPoints(n) {
   return P;
 }
 export const kochStats = n => ({sides: 3 * 4 ** n, perim: 3 * (4 / 3) ** n, area: 1 + (3 / 5) * (1 - (4 / 9) ** n)}); // 넓이는 처음 삼각형의 몇 배
+
+// ---- 역설 5e ----
+// 해안선: 가로 0~1 위의 꺾은선(코흐 한 변·울퉁불퉁 해안·매끈한 반원)
+export function coastPoints(kind, rand) {
+  if (kind === 'koch') {
+    let P = [[0, 0], [1, 0]];
+    for (let k = 0; k < 6; k++) {
+      const Q = [];
+      for (let i = 0; i < P.length - 1; i++) {
+        const [x1, y1] = P[i], [x2, y2] = P[i + 1], dx = (x2 - x1) / 3, dy = (y2 - y1) / 3, a = [x1 + dx, y1 + dy], b = [x1 + 2 * dx, y1 + 2 * dy];
+        Q.push(P[i], a, [a[0] + dx * .5 - dy * Math.sqrt(3) / 2, a[1] + dy * .5 + dx * Math.sqrt(3) / 2], b);
+      }
+      Q.push(P.at(-1)); P = Q;
+    }
+    return P;
+  }
+  if (kind === 'smooth') { const P = []; for (let i = 0; i <= 2048; i++) { const t = Math.PI * (1 - i / 2048); P.push([.5 + .5 * Math.cos(t), .5 * Math.sin(t)]); } return P; }
+  // 울퉁불퉁 해안: 가운데 점 옮기기(크기가 반씩 줄 때 흔들림은 1/√2배) — 자기 닮음 곡선
+  let P = [[0, 0], [1, 0]], amp = .55;
+  for (let k = 0; k < 12; k++) {
+    const Q = [P[0]];
+    for (let i = 0; i < P.length - 1; i++) {
+      const [x1, y1] = P[i], [x2, y2] = P[i + 1], dx = x2 - x1, dy = y2 - y1, s = (rand() * 2 - 1) * amp;
+      Q.push([(x1 + x2) / 2 - dy * s, (y1 + y2) / 2 + dx * s], P[i + 1]);
+    }
+    P = Q;
+  }
+  return P;
+}
+// 컴퍼스 걷기: 자 길이 r로 곡선을 따라 재기. 반환 {n: 자 놓은 횟수, L: 잰 길이(마지막 짜투리 포함), path}
+export function divider(P, r) {
+  let cur = P[0], idx = 0, n = 0; const path = [cur];
+  const end = P.at(-1);
+  for (;;) {
+    let found = null;
+    for (let i = idx; i < P.length - 1 && !found; i++) {
+      const a = i === idx ? cur : P[i], b = P[i + 1];
+      if (Math.hypot(b[0] - cur[0], b[1] - cur[1]) < r) continue;
+      // a→b 위에서 cur와의 거리가 r인 첫 점 (a는 r 안쪽)
+      const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - cur[0], fy = a[1] - cur[1], A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - r * r;
+      const t = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * C))) / (2 * A);
+      found = [[a[0] + t * dx, a[1] + t * dy], i];
+    }
+    if (!found) break;
+    [cur, idx] = found; n++; path.push(cur);
+  }
+  const rest = Math.hypot(end[0] - cur[0], end[1] - cur[1]); path.push(end);
+  return {n, L: n * r + rest, path};
+}
+export const polyLength = P => { let s = 0; for (let i = 1; i < P.length; i++) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return s; };
+
+// 칸토어의 대각선: n개의 0/1 수열(길이 n)과 대각선을 뒤집은 새 수열
+export function cantorTable(n, base, rand) {
+  const rows = Array.from({length: n}, () => Array.from({length: n}, () => Math.floor(rand() * base)));
+  const flip = d => base === 2 ? 1 - d : d % 8 + 1; // 0~7은 1 큰 수, 8→1, 9→2 (0과 9는 안 나옴)
+  const diag = rows.map((r, i) => flip(r[i]));
+  return {rows, diag, differ: rows.map((r, i) => r[i] !== diag[i])};
+}
+
+// 계단 역설: (0,1)→(1,0) 계단 n칸
+export const staircase = n => ({len: 2, diag: Math.SQRT2, gap: 1 / (n * Math.SQRT2), area: 1 / (2 * n)});
+
+// 사라진 한 칸(커리 삼각형): 피보나치 F로 만든 두 삼각형과 나머지 조각
+export const FIB = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55];
+export function curryPuzzle(n) {
+  const t1 = [FIB[n + 1], FIB[n - 1]], t2 = [FIB[n], FIB[n - 2]], W = t1[0] + t2[0], H = t1[1] + t2[1];
+  const rectA = t2[0] * t1[1], rectB = t1[0] * t2[1]; // A: 큰 삼각형 먼저 → 나머지 조각이 채우는 직사각형, B: 작은 삼각형 먼저
+  return {t1, t2, W, H, rectA, rectB, pieces: rectA, diff: rectB - rectA, slope1: t1[1] / t1[0], slope2: t2[1] / t2[0], slope: H / W};
+}
+
+// 동전 돌리기: 반지름 비 k = R/r, 바깥(out)·안(in). t(0~1)만큼 한 바퀴 돌았을 때 움직이는 동전이 스스로 돈 바퀴 수
+export function coinTurns(k, inside, t = 1) { return (inside ? k - 1 : k + 1) * t; }
+
+// 아리스토텔레스의 바퀴: 반지름 1, 안쪽 r. 한 바퀴 굴릴 때 두 원 위 한 점이 그리는 길의 길이
+export function wheelPathLen(r, m = 4000) {
+  let s = 0, px = 0, py = 1 - r;
+  for (let i = 1; i <= m; i++) { const th = 2 * Math.PI * i / m, x = th - r * Math.sin(th), y = 1 - r * Math.cos(th); s += Math.hypot(x - px, y - py); px = x; py = y; }
+  return s;
+}
+
+// 지구 둘레 밧줄: 반지름 R(m)인 구에 밧줄을 d(m) 더 늘였을 때. 고르게 띄우면 d/2π, 한 점에서 당기면 높이 h
+export function ropeLift(R, d) {
+  const even = d / (2 * Math.PI), x = d / (2 * R); // tanθ − θ = x
+  let th = Math.cbrt(3 * x);
+  if (th > 1.2) th = 1.2;
+  for (let i = 0; i < 60; i++) { const f = Math.tan(th) - th - x, fp = Math.tan(th) ** 2; const nt = th - f / fp; if (!(nt > 0)) break; if (Math.abs(nt - th) < 1e-15 * th) { th = nt; break; } th = Math.min(nt, Math.PI / 2 - 1e-9); }
+  const h = R * 2 * Math.sin(th / 2) ** 2 / Math.cos(th);
+  return {even, peak: h, theta: th};
+}
+
+// 자기 자신을 말하는 문장들: 참·거짓을 모두 맞춰 보고 앞뒤가 맞는 경우만 고른다
+export const SELF_REF = {
+  liar: {name: '거짓말쟁이 문장', vars: ['S'], next: {S: v => !v.S}, text: ['S: 「이 문장은 거짓이다.」']},
+  truth: {name: '참말쟁이 문장', vars: ['S'], next: {S: v => v.S}, text: ['S: 「이 문장은 참이다.」']},
+  card: {name: '앞뒤 카드 (주르댕)', vars: ['A', 'B'], next: {A: v => v.B, B: v => !v.A}, text: ['카드 앞면 A: 「뒷면 문장은 참이다.」', '카드 뒷면 B: 「앞면 문장은 거짓이다.」']},
+  barber: {name: '마을 이발사 (러셀)', vars: ['S'], next: {S: v => !v.S}, text: ['규칙: 이발사는 「스스로 수염을 깎지 않는 마을 사람」 모두의 수염을, 그리고 그런 사람의 수염만 깎는다.', 'S: 「이발사는 자기 수염을 깎는다.」 → 규칙에 따르면 S가 참이면 깎으면 안 되고, 거짓이면 깎아야 한다.']},
+  russell: {name: '러셀의 집합', vars: ['S'], next: {S: v => !v.S}, text: ['R = 자기 자신을 원소로 갖지 않는 집합을 모두 모은 집합', 'S: 「R은 R의 원소이다.」 → R의 정의상 S가 참이면 R에 들어갈 수 없고, 거짓이면 들어가야 한다.']},
+  friends: {name: '서로 믿는 두 문장', vars: ['A', 'B'], next: {A: v => v.B, B: v => v.A}, text: ['A: 「B의 말은 참이다.」', 'B: 「A의 말은 참이다.」']}
+};
+// 참·거짓을 모두 대 보고, 문장 내용이 요구하는 값(next)과 같은 경우(고정점)만 앞뒤가 맞는다
+export function selfRefCheck(kind) {
+  const K = SELF_REF[kind], out = [], key = v => K.vars.map(x => v[x] ? 'T' : 'F').join('');
+  for (let m = 0; m < 2 ** K.vars.length; m++) {
+    const v = {}; K.vars.forEach((x, i) => { v[x] = !!(m >> (K.vars.length - 1 - i) & 1); });
+    const nx = {}; K.vars.forEach(x => { nx[x] = K.next[x](v); });
+    out.push({v, nx, key: key(v), nkey: key(nx), fixed: key(v) === key(nx)});
+  }
+  return out;
+}
+
+// 예고 없는 시험: n일 중 하루. 전날 밤 학생이 알아챌 수 있는 날은 마지막 날뿐(앞날에 시험이 없었을 때).
+export const surpriseKnown = (d, n) => d === n;
+export function surpriseSim(n, mode, trials, rand) {
+  let sur = 0; for (let i = 0; i < trials; i++) { const d = mode === 'noLast' ? 1 + Math.floor(rand() * (n - 1)) : 1 + Math.floor(rand() * n); if (!surpriseKnown(d, n)) sur++; }
+  return sur / trials;
+}
+
+// 모래 무더기: 알갱이 n개가 「무더기」인 정도. 칼같은 기준·정도(0~1)·사람들 투표
+export const heapSharp = (n, T) => n >= T ? 1 : 0;
+export const heapFuzzy = (n, T, s = .35) => 1 / (1 + Math.exp(-(Math.log10(Math.max(n, 1)) - Math.log10(T)) / s * 2.2));
+export function heapVoters(T, people, rand) { // 사람마다 기준이 다름(로그 눈금으로 흩어짐)
+  return Array.from({length: people}, () => { let z = 0; for (let i = 0; i < 6; i++) z += rand(); return T * 10 ** ((z - 3) * .45); });
+}
+export const heapVote = (n, th) => th.filter(t => n >= t).length / th.length;
