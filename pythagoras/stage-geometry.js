@@ -617,26 +617,45 @@ export function sceneIllustration(r, d, n, compactView = false, dark = true) {
 
 // 도감 그림 자리에서 한 장면을 2.4초 동안 움직여 보인다. 움직임 줄이기 설정이면 바로 끝 장면.
 export function playScene(container, record, n, { reduce = false, dark = true } = {}) {
+  const scene = sceneController(container, record, n, { reduce, dark });
+  scene.play();
+  return scene.stop;
+}
+
+// 장면을 시작 모습(t=0)에 멈춰 그려 두고, play() 하면 2.4초 재생 뒤 onDone() 을 한 번 부른다.
+// 움직임 줄이기거나 프레임 함수가 없으면 바로 끝 장면. stop() 뒤에는 아무것도 하지 않는다.
+export function sceneController(container, record, n, { reduce = false, dark = true, onDone = () => {} } = {}) {
   const illustration = sceneIllustration(record, stageDrawing(record), n, false, dark);
   container.replaceChildren(illustration.svg);
-  if (reduce || typeof requestAnimationFrame !== 'function') {
-    illustration.update(1);
-    return () => {};
-  }
-  let handle = 0,
-    start = 0,
-    stopped = false;
   illustration.update(0);
-  const tick = (now) => {
-    if (stopped) return;
-    if (!start) start = now;
-    const t = Math.min(1, (now - start) / 2400);
-    illustration.update(t);
-    if (t < 1) handle = requestAnimationFrame(tick);
+  let handle = 0,
+    stopped = false,
+    played = false;
+  const end = () => {
+    if (!stopped) onDone();
   };
-  handle = requestAnimationFrame(tick);
-  return () => {
-    stopped = true;
-    cancelAnimationFrame(handle);
+  return {
+    play() {
+      if (stopped || played) return;
+      played = true;
+      if (reduce || typeof requestAnimationFrame !== 'function') {
+        illustration.update(1);
+        return end();
+      }
+      let start = 0;
+      const tick = (now) => {
+        if (stopped) return;
+        if (!start) start = now;
+        const t = Math.min(1, (now - start) / 2400);
+        illustration.update(t);
+        if (t < 1) handle = requestAnimationFrame(tick);
+        else end();
+      };
+      handle = requestAnimationFrame(tick);
+    },
+    stop() {
+      stopped = true;
+      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(handle);
+    },
   };
 }

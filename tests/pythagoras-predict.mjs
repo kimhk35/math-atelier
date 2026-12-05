@@ -74,4 +74,98 @@ for (const [id, n, pick, names, word] of overlapChecks) {
   for (const c of corners) assert(pieces.some((s) => s.pts.some((v) => Math.hypot(v[0] - c[0], v[1] - c[1]) < 1e-6)));
   assert(end.some((s) => s.small));
 }
+// 4. 상태 규칙(predict.js)
+const P = await import('../pythagoras/predict.js');
+assert.equal(P.PREDICT_KEY, 'atelier-pythagoras-predict');
+const mem = (init = {}) => {
+  const m = { ...init };
+  return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => (m[k] = String(v)) };
+};
+assert.equal(P.predictEnabled(mem()), true);
+assert.equal(P.predictEnabled(mem({ 'atelier-pythagoras-predict': 'off' })), false);
+assert.equal(P.predictEnabled({ getItem: () => { throw new Error('x'); } }), true);
+assert.equal(P.predictEnabled(null), true);
+{
+  const s = mem();
+  P.setPredictEnabled(s, false);
+  assert.equal(P.predictEnabled(s), false);
+  P.setPredictEnabled(s, true);
+  assert.equal(P.predictEnabled(s), true);
+}
+assert.deepEqual(P.stepEnter('G33', 1, false), { phase: 'off' });
+assert.deepEqual(P.stepEnter('G1', 0, true), { phase: 'off' });
+let s = P.stepEnter('G33', 1, true);
+assert.equal(s.phase, 'ask');
+assert.equal(s.pick, null);
+assert.equal(s.q, PREDICT.G33[1]);
+assert.equal(P.classNext(s), 'play');
+s = P.choose(s, 2);
+assert.equal(s.pick, 2);
+s = P.choose(s, 0);
+assert.equal(s.pick, 0);
+s = P.startPlay(s);
+assert.equal(s.phase, 'playing');
+assert.equal(P.classNext(s), 'wait');
+assert.equal(P.choose(s, 1).pick, 0, '재생 중에는 답을 바꾸지 않음');
+s = P.finish(s);
+assert.equal(s.phase, 'done');
+assert.equal(P.classNext(s), 'step');
+assert.equal(P.verdict(s), PREDICT.G33[1].answer === 0 ? 'right' : 'wrong');
+assert.equal(P.choose(s, 1).pick, 0, '확인 뒤에는 답을 바꾸지 않음');
+assert.equal(P.verdict(P.finish(P.startPlay(P.stepEnter('G33', 1, true)))), 'none');
+const right = PREDICT.G9[0].answer;
+assert.equal(P.verdict(P.finish(P.startPlay(P.choose(P.stepEnter('G9', 0, true), right)))), 'right');
+assert.equal(P.verdict(P.finish(P.startPlay(P.choose(P.stepEnter('G9', 0, true), (right + 1) % 3)))), 'wrong');
+assert.equal(P.classNext({ phase: 'off' }), 'step');
+assert.equal(P.finish(P.stepEnter('G9', 0, true)).phase, 'ask', '재생 전 finish 는 무시');
+assert.equal(P.choiceKey('2', { tagName: 'INPUT' }), null);
+assert.equal(P.choiceKey('1', { tagName: 'DIV', isContentEditable: true }), null);
+assert.equal(P.choiceKey('3', { tagName: 'BUTTON' }), 2);
+assert.equal(P.choiceKey('1'), 0);
+assert.equal(P.choiceKey('4'), null);
+
+// 5. 멈춰 시작하는 장면(sceneController)
+const { sceneController } = await import('../pythagoras/stage-geometry.js');
+const g33 = byId('G33');
+{
+  let done = 0;
+  const box = new Node();
+  const c = sceneController(box, g33, 2, { reduce: true, onDone: () => done++ });
+  assert.equal(box.nodes.length, 1, '처음부터 그림이 있음');
+  assert.equal(done, 0, '만들기만 하면 끝나지 않음');
+  c.play();
+  assert.equal(done, 1, '움직임 줄이기면 바로 끝');
+}
+{
+  let done = 0;
+  const saved = globalThis.requestAnimationFrame;
+  delete globalThis.requestAnimationFrame;
+  const c = sceneController(new Node(), g33, 1, { onDone: () => done++ });
+  c.play();
+  assert.equal(done, 1, 'requestAnimationFrame 이 없으면 바로 끝');
+  if (saved) globalThis.requestAnimationFrame = saved;
+}
+{
+  let done = 0;
+  const c = sceneController(new Node(), g33, 1, { reduce: true, onDone: () => done++ });
+  c.stop();
+  c.play();
+  assert.equal(done, 0, '멈춘 뒤에는 끝 알림 없음');
+}
+{
+  // 프레임 흉내: 2.4초 뒤 한 번만 끝 알림
+  const queue = [];
+  globalThis.requestAnimationFrame = (f) => (queue.push(f), queue.length);
+  globalThis.cancelAnimationFrame = () => {};
+  let done = 0;
+  const c = sceneController(new Node(), g33, 1, { onDone: () => done++ });
+  c.play();
+  for (const now of [1, 1200, 2500, 2600]) {
+    const f = queue.shift();
+    if (f) f(now);
+  }
+  assert.equal(done, 1);
+  delete globalThis.requestAnimationFrame;
+  delete globalThis.cancelAnimationFrame;
+}
 console.log('Predict questions checked.');
