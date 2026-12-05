@@ -1,6 +1,6 @@
 // 3차-① 한 차시 수업 흐름: 자료와 진행 규칙
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const { LESSON } = await import('../pythagoras/lesson-plan.js');
 const { lessonStart, lessonNext, lessonPrev, lessonPick, lessonDone } = await import('../pythagoras/lesson-flow.js');
@@ -129,6 +129,8 @@ assert(room.includes('dialog[open]') && room.includes('choiceKey('), '1·2·3 �
 assert(/removeEventListener\('keydown'/.test(room), '나갈 때 키 처리 해제');
 assert(room.includes('location.hash.startsWith') , '스스로 나갈 때만 첫 화면으로');
 // 5. 오프라인 저장 목록이 폴더의 화면 파일을 모두 담는다(손으로 적은 목록은 새 파일을 빠뜨림)
-const integrate = readFileSync(new URL('../integrate-pythagoras.cjs', import.meta.url), 'utf8');
-assert(/readdirSync\(folder\)/.test(integrate) && /\\\.\(js\|css\|svg\)\$/.test(integrate), '오프라인 목록 자동');
+// (배포용 스크립트는 저장소에만 있다. 전체 코드 zip 에는 없으므로 있을 때만 본다)
+const integrateFile = new URL('../integrate-pythagoras.cjs', import.meta.url);
+const integrate = existsSync(integrateFile) ? readFileSync(integrateFile, 'utf8') : null;
+if (integrate) assert(/readdirSync\(folder\)/.test(integrate) && /\\\.\(js\|css\|svg\)\$/.test(integrate), '오프라인 목록 자동');
 console.log('Lesson checked.');
