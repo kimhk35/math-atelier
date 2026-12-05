@@ -301,3 +301,17 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.ok(Math.abs(m.heapFuzzy(100, 100) - .5) < 1e-12 && m.heapFuzzy(1000, 100) > .95 && m.heapFuzzy(10, 100) < .05, '무더기 정도');
   console.log('inquiry lab: paradox 5e math passed');
 }
+
+// --- 자료실: 형식과 주제 id 1:1 ---
+{
+  const {conjMaterials, paraMaterials, checkMaterial} = await import('../inquiry-rooms/materials/index.mjs');
+  for (const [mats, topics, name] of [[conjMaterials, conj, '난제'], [paraMaterials, para, '역설']]) {
+    const ids = new Set(topics.map(t => t.id));
+    for (const id of Object.keys(mats)) assert.ok(ids.has(id), name + ' 자료실에 없는 주제 id: ' + id);
+    const bad = Object.entries(mats).flatMap(([id, m]) => checkMaterial(id, m));
+    assert.deepEqual(bad, [], name + ' 자료 형식');
+    assert.equal(Object.keys(mats).length, topics.length, name + ' 자료 수');
+  }
+  const both = conj.map(t => t.id).filter(id => para.some(p => p.id === id)); assert.deepEqual(both, [], '두 실험실 id 겹침');
+  console.log('inquiry lab: materials ' + (Object.keys(conjMaterials).length + Object.keys(paraMaterials).length) + '/100 checked');
+}

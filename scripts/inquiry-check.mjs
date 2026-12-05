@@ -43,8 +43,8 @@ fs.mkdirSync(outDir, {recursive: true});
 let bad = 0;
 for (const raw of targets) {
   let [spec, run] = raw.split('|run:');
-  let width = 1280, dark = false;
-  while (/^(375|dark):/.test(spec)) { if (spec.startsWith('375:')) width = 375; else dark = true; spec = spec.replace(/^(375|dark):/, ''); }
+  let width = 1280, dark = false, pdf = false; // "pdf:" = 화면 대신 A4 PDF로 저장(인쇄 모양 점검)
+  while (/^(375|dark|pdf):/.test(spec)) { if (spec.startsWith('375:')) width = 375; else if (spec.startsWith('pdf:')) pdf = true; else dark = true; spec = spec.replace(/^(375|dark|pdf):/, ''); }
   await cdp('Emulation.setDeviceMetricsOverride', {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
   events.length = 0;
   await cdp('Page.navigate', {url: 'http://127.0.0.1:18431' + spec});
@@ -56,8 +56,8 @@ for (const raw of targets) {
   const h = (await cdp('Runtime.evaluate', {expression: 'document.documentElement.scrollHeight', returnByValue: true})).result.result.value;
   const overflow = (await cdp('Runtime.evaluate', {expression: 'document.documentElement.scrollWidth>innerWidth+1', returnByValue: true})).result.result.value;
   await cdp('Emulation.setDeviceMetricsOverride', {width, height: Math.min(h, 6000), deviceScaleFactor: 1, mobile: width < 500});
-  const shot = await cdp('Page.captureScreenshot', {format: 'png'});
-  const name = raw.replace(/\|run:.*/, '-run').replace(/[^a-z0-9가-힣-]+/gi, '_').replace(/^_|_$/g, '') + '.png';
+  const shot = pdf ? await cdp('Page.printToPDF', {preferCSSPageSize: true, printBackground: true}) : await cdp('Page.captureScreenshot', {format: 'png'});
+  const name = raw.replace(/\|run:.*/, '-run').replace(/[^a-z0-9가-힣-]+/gi, '_').replace(/^_|_$/g, '') + (pdf ? '.pdf' : '.png');
   fs.writeFileSync(path.join(outDir, name), Buffer.from(shot.result.data, 'base64'));
   if (errs.length || overflow) bad++;
   console.log((errs.length || overflow ? '✖ ' : '✔ ') + raw.slice(0, 80) + (overflow ? '  [가로 넘침]' : '') + (errs.length ? '  오류: ' + errs.join(' / ').slice(0, 300) : '') + '  → ' + name);

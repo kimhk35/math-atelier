@@ -13,6 +13,13 @@ const T = (x, y, s, cls = 'tk', anchor = 'start') => '<text class="' + cls + '" 
 const wiki = name => 'https://en.wikipedia.org/wiki/' + name;
 const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
 const share = (a, b) => b ? pct(a / b) : '—';
+// 죄수의 딜레마 대회 결과를 실제 순위대로 읽어 주는 설명
+function pdVerdict(t, order) {
+  const rank = k => order.indexOf(k) + 1, mostWins = [...t.keys].sort((x, y) => t.wins[y] - t.wins[x])[0];
+  return '이번 대회 1위는 「' + PD_STRATS[order[0]].name + '」, 맞대응은 ' + rank('tft') + '위, 「늘 배신」은 ' + rank('alld') + '위입니다. '
+    + '맞대결에서 가장 많이 이긴 전략은 「' + PD_STRATS[mostWins].name + '」입니다. 이기는 횟수와 총점은 다릅니다. 협력하는 전략끼리 만나면 둘 다 점수를 많이 모으기 때문입니다. '
+    + '이 대회는 전략이 여섯 개뿐이라, 액설로드 대회(1차 14개, 2차 60여 개)와 순위가 다를 수 있습니다. 실수 확률을 올리면 협력이 자주 깨져 순위가 크게 흔들립니다. 재현 번호를 바꿔 가며 확인해 보세요.';
+}
 const arrow = (x1, y1, x2, y2, cls = 'arw', cut = 0) => {
   const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, sx = x1 + ux * cut, sy = y1 + uy * cut, ex = x2 - ux * cut, ey = y2 - uy * cut, a = Math.atan2(uy, ux);
   const head = [a + 2.6, a - 2.6].map(t => (ex + 11 * Math.cos(t)).toFixed(1) + ' ' + (ey + 11 * Math.sin(t)).toFixed(1));
@@ -338,7 +345,7 @@ export default {
         return '<p>여섯 전략이 서로 한 번씩, 자기 자신과도 한 번 ' + v.rounds + '판씩 겨룬 총점입니다(실수 ' + v.noise + '%).</p>'
           + '<table class="tri"><thead><tr><th>순위</th><th>전략</th><th>총점</th><th>이긴 대결</th></tr></thead><tbody>' + order.map((k, i) => '<tr' + (k === 'tft' ? ' class="on"' : '') + '><td>' + (i + 1) + '</td><td class="lt">' + PD_STRATS[k].name + '</td><td>' + fmtNum(t.total[k]) + '</td><td>' + t.wins[k] + '</td></tr>').join('') + '</tbody></table>'
           + order.map(k => bars(PD_STRATS[k].name + ' ' + fmtNum(t.total[k]), 100 * t.total[k] / mx, k === 'alld')).join('')
-          + '<p>「늘 배신」은 맞대결에서 가장 많이 이기지만 총점은 낮습니다. 협력하는 전략끼리 만나 점수를 많이 모으기 때문입니다. 실수 확률을 올리면 너그러운 전략이 유리해집니다.</p>';
+          + '<p>' + pdVerdict(t, order) + '</p>';
       }}],
       sim: {
         summary: '10판 대결을 아주 많이 해서 평균 점수 보기 (모의실험)',

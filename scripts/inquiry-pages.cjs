@@ -29,8 +29,15 @@ function renderRoom(room, url) {
   const values = {
     TITLE:room.title, SCRIPT:room.script, SLUG:room.slug, INTRO:room.intro, FIRST:room.first, HALL:room.grade,
     TOPICS:room.topics.map(([id,name])=>'<li><a class="cat-card" href="#'+id+'"><b>'+name+'</b></a></li>').join(''),
-    ROOMLINKS:rooms.map(r=>'<a href="'+url(r)+'"'+(r===room?' aria-current="page"':'')+'>'+r.title+'</a>').join('')
+    ROOMLINKS:rooms.map(r=>'<a href="'+url(r)+'"'+(r===room?' aria-current="page"':'')+'>'+r.title+'</a>').join('')+'<a href="'+(url.materials||'/inquiry-materials/')+'">학습자료실</a>'
   };
   return template.replace(/@([A-Z]+)@/g,(_,key)=>values[key]);
 }
-module.exports={rooms,renderRoom};
+// 자료실 쪽. url(room)은 실험실 주소, matUrl은 자료실 자신의 주소(nav 표시용).
+function renderMaterials(url, matUrl) {
+  const template=fs.readFileSync(path.join(__dirname,'../inquiry-rooms/materials.html'),'utf8');
+  const values={CONJ:url(rooms[0]), PARA:url(rooms[1]),
+    ROOMLINKS:rooms.map(r=>'<a href="'+url(r)+'">'+r.title+'</a>').join('')+'<a href="'+matUrl+'" aria-current="page">학습자료실</a>'};
+  return template.replace(/@([A-Z]+)@/g,(_,key)=>values[key]);
+}
+module.exports={rooms,renderRoom,renderMaterials};

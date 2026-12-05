@@ -129,3 +129,4 @@ table.cantor td.dg{background:var(--accent);color:#fff;font-weight:800}table.can
 .viz-chart .day{fill:var(--tint);stroke:var(--line);cursor:pointer}.viz-chart .day.past{fill:var(--paper)}.viz-chart .day.exam{fill:var(--accent);stroke:var(--accent)}
 .viz-chart .grain{fill:#d6a75a;stroke:#9a7414;stroke-width:.5}
 html[data-theme=dark] table.cantor td.dg{color:#1b1030}
+.guide .mat-link{display:block;margin-top:.5rem}

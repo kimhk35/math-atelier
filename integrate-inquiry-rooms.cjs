@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = 'inquiry-rooms';
 const publicDir = 'public';
-const {rooms,renderRoom}=require('./scripts/inquiry-pages.cjs');
+const {rooms,renderRoom,renderMaterials}=require('./scripts/inquiry-pages.cjs');
 const shared = fs.readdirSync(root,{recursive:true}).map(f=>String(f).split(path.sep).join('/'))
   .filter(file=>!file.endsWith('.html') && fs.statSync(path.join(root,file)).isFile());
 const dest = path.join(publicDir,root);
@@ -16,6 +16,9 @@ for (const room of rooms) {
   fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'index.html'),renderRoom(room,url));
 }
+// 학습자료실 쪽
+fs.mkdirSync(path.join(publicDir,'inquiry-materials'),{recursive:true});
+fs.writeFileSync(path.join(publicDir,'inquiry-materials','index.html'),renderMaterials(url,'/inquiry-materials/'));
 function patch(file, pairs) {
   const target=path.join(publicDir,file);
   let content=fs.readFileSync(target,'utf8');
