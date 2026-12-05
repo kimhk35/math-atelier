@@ -736,3 +736,134 @@ export function regressionData(n, rel, top, random) {
 // 쿠폰 모으기: n종을 다 모을 때까지 뽑은 횟수, steps[i] = i+1종째가 처음 나온 뽑기 번호
 export function couponRun(n, random) { const got = new Uint8Array(n); let have = 0, draws = 0; const steps = []; while (have < n) { draws++; const c = Math.floor(random() * n); if (!got[c]) { got[c] = 1; have++; steps.push(draws); } } return {draws, steps}; }
 export const harmonic = n => { let s = 0; for (let k = 1; k <= n; k++) s += 1 / k; return s; };
+
+// ---- 역설 5c ----
+// 벤포드: 첫 자리 수(1~9) 세기. kind: pow2(2의 거듭제곱) · fib(피보나치) · mult(무작위 수 여러 개 곱) · growth(인구 늘리기) · uniform(1~999 고르게)
+export const benfordP = d => Math.log10(1 + 1 / d);
+const lead = x => { if (!(x > 0)) return 0; const e = Math.floor(Math.log10(x)); let d = Math.floor(x / 10 ** e + 1e-9); if (d > 9) d = 9; if (d < 1) d = 1; return d; };
+export function benfordData(kind, n, random) {
+  const counts = new Array(10).fill(0), sample = [];
+  const push = (x, show) => { counts[lead(x)]++; if (sample.length < 24) sample.push(show); };
+  if (kind === 'pow2') { const L = Math.log10(2); for (let k = 1; k <= n; k++) { const f = (k * L) % 1; push(10 ** f, k <= 60 ? String(2 ** k) : '2^' + k); } }
+  else if (kind === 'fib') { let a = 1, b = 1, e = 0; for (let k = 1; k <= n; k++) { push(a, e ? a.toPrecision(4) + '×10^' + e : String(a)); [a, b] = [b, a + b]; if (b > 1e15) { a /= 10; b /= 10; e++; } } }
+  else if (kind === 'mult') { for (let i = 0; i < n; i++) { let x = 1; for (let j = 0; j < 4; j++) x *= 1 + 99 * random(); push(x, String(Math.round(x))); } }
+  else if (kind === 'growth') { for (let i = 0; i < n; i++) { let x = 1000 + 9000 * random(); const years = Math.floor(random() * 60); for (let y = 0; y < years; y++) x *= 1 + .1 * random(); push(x, String(Math.round(x))); } }
+  else for (let i = 0; i < n; i++) { const x = 1 + Math.floor(random() * 999); push(x, String(x)); }
+  return {counts, sample, n};
+}
+// 세 죄수: 0=A, 1=B, 2=C 중 한 명 사면. 간수는 A에게 B·C 중 처형될 한 명을 말한다. A가 사면이면 q 확률로 B라고 말한다.
+export function prisonerTrial(q, random) { const pardon = Math.floor(random() * 3); const said = pardon === 0 ? (random() < q ? 1 : 2) : pardon === 1 ? 2 : 1; return {pardon, said}; }
+export function prisonerSample(n, q, random) {
+  let saidB = 0, aB = 0, cB = 0; const first = [];
+  for (let i = 0; i < n; i++) { const t = prisonerTrial(q, random); if (i < 40) first.push(t); if (t.said === 1) { saidB++; if (t.pardon === 0) aB++; if (t.pardon === 2) cB++; } }
+  return {saidB, aB, cB, first};
+}
+export const prisonerTheory = q => ({a: q / (1 + q), c: 1 / (1 + q)});
+// 엘리베이터(가모프·스턴): 1~N층을 쉬지 않고 오르내리는 엘리베이터 k대, 나는 f층. 먼저 오는 엘리베이터가 내려가는 중인가
+export function elevatorState(N, s) { const C = 2 * (N - 1), t = ((s % C) + C) % C; return t < N - 1 ? {pos: 1 + t, up: true} : {pos: N - (t - (N - 1)), up: false}; }
+export function elevatorTrial(N, f, k, random) {
+  const C = 2 * (N - 1), u = f - 1, d = 2 * N - 1 - f; let best = Infinity, down = false; const phases = [];
+  for (let i = 0; i < k; i++) { const s = random() * C; phases.push(s); const tu = ((u - s) % C + C) % C, td = ((d - s) % C + C) % C; if (tu < best) { best = tu; down = false; } if (td < best) { best = td; down = true; } }
+  return {down, wait: best, phases};
+}
+export const elevatorTheory1 = (N, f) => (N - f) / (N - 1);
+// 투표 묶음 [{order:'ABC', n}] → 맞대결 표 win[x][y] = x를 y보다 앞에 둔 표 수
+export function pairwise(ballots, cands) {
+  const win = {}; for (const x of cands) { win[x] = {}; for (const y of cands) win[x][y] = 0; }
+  for (const b of ballots) for (let i = 0; i < b.order.length; i++) for (let j = i + 1; j < b.order.length; j++) win[b.order[i]][b.order[j]] += b.n;
+  return win;
+}
+export function condorcetWinner(ballots, cands) { const w = pairwise(ballots, cands); return cands.find(x => cands.every(y => y === x || w[x][y] > w[y][x])) || null; }
+export const ORDERS3 = ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'];
+// 유권자 v명이 무작위 순위로 투표할 때 맞대결 순환(콩도르세 승자 없음)이 생기나
+export function randomElectionCycle(v, random) { const c = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < v; i++) c[Math.floor(random() * 6)]++; return !condorcetWinner(ORDERS3.map((order, i) => ({order, n: c[i]})), ['A', 'B', 'C']); }
+// 여러 투표 방식의 당선자
+export function plurality(ballots, cands) { const s = Object.fromEntries(cands.map(c => [c, 0])); for (const b of ballots) s[b.order[0]] += b.n; return s; }
+const top = s => Object.entries(s).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
+export function borda(ballots, cands) { const s = Object.fromEntries(cands.map(c => [c, 0])), m = cands.length; for (const b of ballots) [...b.order].forEach((c, i) => { s[c] += b.n * (m - 1 - i); }); return s; }
+export function runoff(ballots, cands) {
+  const p = plurality(ballots, cands), [x, y] = Object.entries(p).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(e => e[0]), w = pairwise(ballots, cands);
+  return {pair: [x, y], votes: [w[x][y], w[y][x]], winner: w[x][y] >= w[y][x] ? x : y};
+}
+export function instantRunoff(ballots, cands) {
+  let left = [...cands]; const rounds = [];
+  while (left.length > 1) {
+    const s = Object.fromEntries(left.map(c => [c, 0])), tot = ballots.reduce((a, b) => a + b.n, 0);
+    for (const b of ballots) { const c = [...b.order].find(x => left.includes(x)); s[c] += b.n; }
+    rounds.push({...s});
+    const best = top(s); if (s[best] * 2 > tot) return {winner: best, rounds};
+    const out = Object.entries(s).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? 1 : -1))[0][0]; left = left.filter(c => c !== out);
+  }
+  return {winner: left[0], rounds};
+}
+export function votingWinners(ballots, cands) {
+  const p = plurality(ballots, cands), b = borda(ballots, cands);
+  return {plurality: top(p), runoff: runoff(ballots, cands).winner, irv: instantRunoff(ballots, cands).winner, borda: top(b), condorcet: condorcetWinner(ballots, cands), scores: {p, b}};
+}
+// 의석 배분: 해밀턴(최대 나머지) · 웹스터(나눗수, 반올림)
+export function hamilton(pops, H) {
+  const tot = pops.reduce((a, b) => a + b, 0), q = pops.map(p => p * H / tot), seats = q.map(Math.floor);
+  let rest = H - seats.reduce((a, b) => a + b, 0); const order = q.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let j = 0; j < rest; j++) seats[order[j][1]]++;
+  return {seats, quota: q};
+}
+export function webster(pops, H) {
+  const seats = pops.map(() => 0);
+  for (let h = 0; h < H; h++) { let bi = 0, bv = -1; pops.forEach((p, i) => { const v = p / (2 * seats[i] + 1); if (v > bv) { bv = v; bi = i; } }); seats[bi]++; }
+  const tot = pops.reduce((a, b) => a + b, 0); return {seats, quota: pops.map(p => p * H / tot)};
+}
+export function apportionScan(pops, method, h0, h1) {
+  const f = method === 'webster' ? webster : hamilton, rows = [];
+  for (let H = h0; H <= h1; H++) rows.push(f(pops, H).seats);
+  const drops = []; for (let i = 1; i < rows.length; i++) rows[i].forEach((s, j) => { if (s < rows[i - 1][j]) drops.push({H: h0 + i, state: j}); });
+  return {rows, drops};
+}
+// 브라에스: 출발→가 (차 x대면 x/100분) → 도착 45분, 출발→나 45분 → 도착 x/100분. 지름길 가→나 c분(open일 때)
+export function braessTimes(f, c) { const a = (f[0] + f[2]) / 100, b = (f[1] + f[2]) / 100; return [a + 45, 45 + b, a + c + b]; }
+export function braessEq(N, open, c = 0) {
+  const unit = Math.max(1, Math.round(N / 400)), f = open ? [0, 0, N] : [Math.ceil(N / 2), Math.floor(N / 2), 0];
+  const R = open ? 3 : 2;
+  for (let it = 0; it < 20000; it++) {
+    const t = braessTimes(f, c); let worst = -1, best = -1;
+    for (let i = 0; i < R; i++) { if (f[i] > 0 && (worst < 0 || t[i] > t[worst])) worst = i; if (best < 0 || t[i] < t[best]) best = i; }
+    if (worst === best) break;
+    const mv = Math.min(unit, f[worst]); const g = f.slice(); g[worst] -= mv; g[best] += mv; const t2 = braessTimes(g, c);
+    if (t2[best] >= t[worst] - 1e-9) break; f.splice(0, 3, ...g);
+  }
+  const t = braessTimes(f, c), avg = f.reduce((s, x, i) => s + x * t[i], 0) / N;
+  return {flow: f, times: t, avg};
+}
+// 반복 죄수의 딜레마: 수 'C'(협력) · 'D'(배신). 점수 T5 R3 P1 S0
+export const PD_PAY = {CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1]};
+export const PD_STRATS = {
+  tft: {name: '맞대응', play: (me, op) => op.length ? op.at(-1) : 'C'},
+  allc: {name: '늘 협력', play: () => 'C'},
+  alld: {name: '늘 배신', play: () => 'D'},
+  grudger: {name: '한 번 당하면 끝까지 배신', play: (me, op) => op.includes('D') ? 'D' : 'C'},
+  gtft: {name: '너그러운 맞대응', play: (me, op, r) => op.length && op.at(-1) === 'D' && r() > .1 ? 'D' : 'C'},
+  random: {name: '무작위', play: (me, op, r) => r() < .5 ? 'C' : 'D'}
+};
+export function pdGame(a, b, rounds, noise, random) {
+  const ma = [], mb = []; let sa = 0, sb = 0;
+  for (let t = 0; t < rounds; t++) {
+    let x = PD_STRATS[a].play(ma, mb, random), y = PD_STRATS[b].play(mb, ma, random);
+    if (noise && random() < noise) x = x === 'C' ? 'D' : 'C'; if (noise && random() < noise) y = y === 'C' ? 'D' : 'C';
+    ma.push(x); mb.push(y); const [p, q] = PD_PAY[x + y]; sa += p; sb += q;
+  }
+  return {ma, mb, sa, sb};
+}
+// 모든 전략끼리 한 번씩(자기 자신 포함) 겨룬 총점
+export function pdTournament(rounds, noise, random) {
+  const keys = Object.keys(PD_STRATS), total = Object.fromEntries(keys.map(k => [k, 0])), wins = Object.fromEntries(keys.map(k => [k, 0]));
+  for (let i = 0; i < keys.length; i++) for (let j = i; j < keys.length; j++) {
+    const g = pdGame(keys[i], keys[j], rounds, noise, random);
+    total[keys[i]] += g.sa; if (i !== j) { total[keys[j]] += g.sb; if (g.sa > g.sb) wins[keys[i]]++; else if (g.sb > g.sa) wins[keys[j]]++; }
+  }
+  return {total, wins, keys};
+}
+// 아킬레스: 거북이 d m 앞, 속도 비 ratio(아킬레스 v, 거북 v/ratio). k단계까지 따라잡기 단계
+export function achillesStages(d, v, ratio, k) {
+  const vt = v / ratio, st = []; let pa = 0, pt = d, t = 0;
+  for (let i = 0; i < k; i++) { const dt = (pt - pa) / v; t += dt; pa = pt; pt += vt * dt; st.push({t, pa, pt, gap: pt - pa}); }
+  return {stages: st, catchT: d / (v - vt), catchX: d * v / (v - vt)};
+}

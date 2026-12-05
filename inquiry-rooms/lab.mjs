@@ -67,10 +67,11 @@ export function mountLab(panel, record, topic) {
   for (const x of P.extras || []) {
     const box = document.createElement('details');
     box.className = 'range-box';
-    box.innerHTML = '<summary>' + esc(x.summary) + '</summary><div class="extra"></div>';
+    box.innerHTML = '<summary>' + esc(x.summary) + '</summary><div class="extra"><div class="extra-body"></div></div>';
     panel.append(box);
-    const host = box.querySelector('.extra'); attachTips(host);
-    box.addEventListener('toggle', () => { if (box.open && !host.hasChildNodes()) { const r = x.render(values()); host.innerHTML = typeof r === 'string' ? r : r.html; r.bind?.(host, record); } });
+    // 말풍선(.tip)은 .extra에 붙고 내용은 .extra-body에 그린다(말풍선 때문에 '이미 그림'으로 오인해 비어 있던 문제 수정).
+    const host = box.querySelector('.extra'), body = host.querySelector('.extra-body'); attachTips(host);
+    box.addEventListener('toggle', () => { if (box.open && !body.hasChildNodes()) { const r = x.render(values()); body.innerHTML = typeof r === 'string' ? r : r.html; r.bind?.(body, record); } });
   }
   return () => { if (stopPlayer) stopPlayer(); cleanups.forEach(f => f && f()); };
 }

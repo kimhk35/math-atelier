@@ -237,3 +237,31 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   { const r = seededRandom(8); let s = 0; for (let i = 0; i < 5000; i++) s += m.couponRun(6, r).draws; assert.ok(Math.abs(s / 5000 - 14.7) < .4, '쿠폰 6종 14.7'); }
   console.log('inquiry lab: paradox 5b math passed');
 }
+
+// --- 역설 5c 수학 값 ---
+{
+  const m = model;
+  const b2 = m.benfordData('pow2', 1000, seededRandom(1)).counts; assert.equal(b2[1], 301, '2의 거듭제곱 1000개 중 첫 자리 1은 301개');
+  assert.ok(Math.abs(m.benfordP(1) - .30103) < 1e-5 && Math.abs(m.benfordP(9) - .04576) < 1e-5);
+  const fb = m.benfordData('fib', 1000, seededRandom(1)).counts; assert.ok(Math.abs(fb[1] / 1000 - .301) < .01, '피보나치 벤포드');
+  const un = m.benfordData('uniform', 9000, seededRandom(2)).counts; assert.ok(Math.abs(un[1] / 9000 - 1 / 9) < .015, '고른 수는 벤포드 아님');
+  const ps = m.prisonerSample(60000, .5, seededRandom(3)); assert.ok(Math.abs(ps.aB / ps.saidB - 1 / 3) < .012 && Math.abs(ps.cB / ps.saidB - 2 / 3) < .012, '세 죄수 1/3, 2/3');
+  assert.equal(m.prisonerTheory(1).a, .5); assert.equal(m.prisonerTheory(0).a, 0);
+  assert.ok(Math.abs(m.elevatorTheory1(15, 2) - 13 / 14) < 1e-12);
+  { const r = seededRandom(4); let d = 0; for (let i = 0; i < 30000; i++) if (m.elevatorTrial(15, 2, 1, r).down) d++; assert.ok(Math.abs(d / 30000 - 13 / 14) < .01, '엘리베이터 1대'); }
+  { const r = seededRandom(5); let d = 0; for (let i = 0; i < 30000; i++) if (m.elevatorTrial(15, 2, 10, r).down) d++; assert.ok(d / 30000 < .7 && d / 30000 > .5, '엘리베이터 10대는 1/2에 가까워짐'); }
+  assert.equal(m.condorcetWinner([{order: 'ABC', n: 40}, {order: 'BCA', n: 35}, {order: 'CAB', n: 25}], ['A', 'B', 'C']), null, '콩도르세 순환');
+  assert.equal(m.condorcetWinner([{order: 'ABC', n: 70}, {order: 'BCA', n: 35}, {order: 'CAB', n: 25}], ['A', 'B', 'C']), 'A');
+  { const r = seededRandom(6); let c = 0; for (let i = 0; i < 20000; i++) if (m.randomElectionCycle(101, r)) c++; assert.ok(Math.abs(c / 20000 - .085) < .012, '무작위 순환 약 8.5%'); }
+  const V = [['ADECB', 18], ['BEDCA', 12], ['CBEDA', 10], ['DCEBA', 9], ['EBDCA', 4], ['ECDBA', 2]].map(([order, n]) => ({order, n})), w = m.votingWinners(V, ['A', 'B', 'C', 'D', 'E']);
+  assert.deepEqual([w.plurality, w.runoff, w.irv, w.borda, w.condorcet], ['A', 'B', 'C', 'D', 'E'], '다섯 방법 다섯 당선자');
+  assert.deepEqual(m.hamilton([6, 6, 2], 10).seats, [4, 4, 2]); assert.deepEqual(m.hamilton([6, 6, 2], 11).seats, [5, 5, 1], '앨라배마 역설');
+  assert.deepEqual(m.apportionScan([5300, 3200, 1100, 400], 'hamilton', 10, 11).drops, [{H: 11, state: 3}]);
+  assert.equal(m.apportionScan([5300, 3200, 1100, 400], 'webster', 2, 61).drops.length, 0, '웹스터는 역설 없음');
+  assert.equal(m.braessEq(4000, false).avg, 65, '브라에스 지름길 없음 65분'); assert.equal(m.braessEq(4000, true, 0).avg, 80, '지름길 있음 80분');
+  assert.ok(m.braessEq(1000, true, 0).avg < m.braessEq(1000, false).avg, '차가 적으면 지름길이 도움');
+  const g = m.pdGame('tft', 'alld', 10, 0, seededRandom(7)); assert.deepEqual([g.sa, g.sb], [9, 14], '맞대응 대 늘 배신');
+  const t = m.pdTournament(200, 0, seededRandom(8)); assert.ok(t.wins.tft === 0 && t.total.tft > t.total.alld, '맞대응은 못 이기지만 총점이 높음');
+  const a = m.achillesStages(100, 10, 10, 30); assert.ok(Math.abs(a.catchT - 100 / 9) < 1e-12 && Math.abs(a.stages.at(-1).t - a.catchT) < 1e-9, '아킬레스 등비급수');
+  console.log('inquiry lab: paradox 5c math passed');
+}

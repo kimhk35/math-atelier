@@ -98,3 +98,10 @@ input[type=text]{color:var(--ink);background:var(--paper);padding:.46rem .55rem;
 .viz-chart .gap{fill:var(--tint);stroke:var(--paper)}.viz-chart .gap.long{fill:color-mix(in srgb,var(--alt) 40%,var(--paper))}.viz-chart .bus{stroke:var(--ink);stroke-width:2.5}
 .viz-chart .plane{fill:var(--tint);stroke:var(--ink);stroke-width:1.2}.viz-chart .eng{fill:color-mix(in srgb,var(--sub) 30%,var(--paper));stroke:var(--ink);stroke-width:1.2}.viz-chart .hole{fill:#d1343a}
 .viz-chart .sp{fill:var(--sub);opacity:.4}.viz-chart .sp.hi{fill:var(--accent);opacity:.85}.viz-chart .sp.lo{fill:var(--alt);opacity:.85}
+/* 역설 5c */
+.viz-chart .bf{fill:var(--accent);opacity:.85;cursor:pointer}.viz-chart .above{fill:var(--tint)}.viz-chart .flr{stroke:var(--line);stroke-width:1}.viz-chart .flr.me{stroke:var(--alt);stroke-width:2.5}
+.viz-chart .elv{fill:var(--accent);cursor:pointer}.viz-chart .arw.off{stroke-dasharray:6 5}
+.viz-chart .road{fill:none;stroke:var(--accent);opacity:.75;stroke-linecap:round}.viz-chart .road.off{stroke:var(--sub);opacity:.6;stroke-dasharray:6 6}.viz-chart .stop{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.viz-chart .mv.C{fill:var(--accent)}.viz-chart .mv.D{fill:var(--alt)}
+.viz-chart .trk{stroke:var(--line);stroke-width:3}.viz-chart .stg{fill:var(--sub);cursor:pointer}.viz-chart .ach{fill:var(--accent)}.viz-chart .tor{fill:var(--alt)}
+.tri td.drop{color:#d1343a;font-weight:800}html[data-theme=dark] .tri td.drop{color:#ff8a8a}
