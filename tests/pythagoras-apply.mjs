@@ -106,4 +106,29 @@ for (const n of [0, 1]) {
 }
 const slots = all.map(({ q }) => q.answer);
 for (const s of [0, 1, 2]) assert(slots.includes(s), '정답 자리 ' + s);
+// 5. 화면 연결(소스 검사)
+const src = (f) => readFileSync(new URL('../pythagoras/' + f, import.meta.url), 'utf8');
+const lab = src('lab.js'),
+  html = src('index.html'),
+  room = src('apply.js');
+assert(/'apply'/.test(lab.slice(lab.indexOf('function route'))) && lab.includes('applyRoom('), 'route 에 응용 실험실');
+assert(html.includes('href="#apply"') && html.includes('href="/pythagoras/apply.css"'), '활동 카드와 스타일');
+assert(room.includes("classMode.enter('apply'"), '수업 모드');
+assert(room.includes('replaceViewHash('), '탭을 바꾸면 주소만 바꿈');
+assert(room.includes('predictCard('), '공용 질문 카드');
+assert(room.includes('dialog[open]') && room.includes('choiceKey('), '1·2·3 키');
+assert(/removeEventListener\('keydown'/.test(room), '나갈 때 키 처리 해제');
+assert(room.includes('setPointerCapture') && /Math\.max\(-6, Math\.min\(6/.test(room), '끌기는 −6~6 안에서');
+// 기본값이 질문 답과 겹치지 않음(질문 화면에 답이 미리 보이지 않게)
+const { DEFAULTS } = await import('../pythagoras/apply-plan.js');
+const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+APPLY.forEach((t) => {
+  assert(DEFAULTS[t.key], t.key + ' 기본값');
+  for (const { set } of t.questions) assert(!same(DEFAULTS[t.key], set), t.key + ' 기본값이 질문과 다름');
+});
+assert(room.includes('DEFAULTS'), '화면이 기본값 사용');
+// 처음 보이는 거리가 질문의 답(5)과 같으면 힌트가 된다
+const startD = pointDistance(...DEFAULTS.distance).d;
+for (const { set } of APPLY[2].questions) assert.notEqual(startD, pointDistance(...set).d, '처음 거리와 질문 답이 다름');
+assert.notEqual(hypotenuse(...DEFAULTS.triples).c, hypotenuse(...APPLY[1].questions[0].set).c);
 console.log('Apply checked.');

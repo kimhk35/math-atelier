@@ -1,0 +1,215 @@
+/* 응용 실험실 */
+.apply-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+.apply-art i {
+  font-style: normal;
+  font-weight: 800;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: #12343b;
+}
+.apply-art i:nth-child(1) {
+  background: #ffce8d;
+}
+.apply-art i:nth-child(2) {
+  background: #8ce9d1;
+}
+.apply-art i:nth-child(3) {
+  background: #bbd3f8;
+}
+.room-heading .class-enter {
+  white-space: nowrap;
+}
+.apply-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.4rem 0 1rem;
+}
+.apply-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  word-break: keep-all;
+}
+.apply-board {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.apply-drawing {
+  height: clamp(260px, 34vw, 440px);
+  padding: 0.6rem;
+}
+.apply-drawing svg {
+  width: 100%;
+  height: 100%;
+}
+.apply-big {
+  margin: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: inherit;
+}
+.apply-eq {
+  margin: 0;
+  padding: 0.3rem 1rem 0.9rem;
+  text-align: center;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+.apply-panel {
+  display: grid;
+  gap: 0.8rem;
+}
+.apply-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.apply-inputs label {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.apply-inputs input {
+  width: 4.6rem;
+  margin-left: 0.2rem;
+}
+.apply-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.apply-hint,
+.apply-found .muted {
+  color: var(--sub);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0;
+}
+.apply-result {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.6;
+}
+.apply-found {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+}
+/* 격자판: 가로 a, 세로 b */
+.apply-lattice {
+  display: grid;
+  grid-template-columns: 2.2rem repeat(15, minmax(0, 1fr));
+  gap: 2px;
+  max-width: 30rem;
+  font-size: 0.75rem;
+}
+.apply-lattice .axis,
+.apply-lattice .corner {
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+}
+.apply-lattice .cell {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--card);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.apply-lattice .cell.is-whole {
+  background: #439f8e;
+  color: white;
+  border-color: #439f8e;
+}
+.apply-lattice .cell[aria-pressed='true'] {
+  outline: 3px solid var(--teal);
+  outline-offset: 1px;
+}
+.apply-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: var(--card);
+}
+.apply-card .predict-label {
+  font-weight: 700;
+  color: var(--teal);
+  margin: 0;
+}
+.apply-card .predict-ask {
+  font-weight: 700;
+  margin: 0;
+}
+.apply-qnav {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sub);
+}
+.apply-handle {
+  cursor: grab;
+  touch-action: none;
+}
+/* 수업 모드 */
+html[data-class-view='apply'] #workroom {
+  position: fixed;
+  inset: 0 0 5.4rem 0;
+  z-index: 50;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.5rem 0.6rem;
+  background: var(--paper);
+  overflow: auto;
+}
+html[data-class-view='apply'] .room-heading .class-enter,
+html[data-class-view='apply'] #workroom .work-intro {
+  display: none;
+}
+/* 수업 모드: 제목·탭·그림·질문이 한 화면(1280×720)에 들어오게 */
+html[data-class-view='apply'] .room-heading h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  margin: 0;
+}
+html[data-class-view='apply'] .apply-tabs {
+  margin: 0.3rem 0 0.6rem;
+}
+html[data-class-view='apply'] .apply-panel {
+  gap: 0.5rem;
+}
+html[data-class-view='apply'] .apply-grid {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+html[data-class-view='apply'] .apply-drawing {
+  height: min(52vh, 40vw);
+}
+html.class-notes-hidden[data-class-view='apply'] .apply-result,
+html.class-notes-hidden[data-class-view='apply'] .apply-eq,
+html.class-notes-hidden[data-class-view='apply'] #predict-result {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .apply-grid {
+    grid-template-columns: 1fr;
+  }
+  .apply-drawing {
+    height: 300px;
+  }
+  html[data-class-view='apply'] #workroom {
+    bottom: 3.8rem;
+    padding: 0.8rem;
+  }
+}

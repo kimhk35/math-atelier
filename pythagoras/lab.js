@@ -1,5 +1,6 @@
 import { predictCard } from './predict-card.js';
 import { lessonRoom } from './lesson.js';
+import { applyRoom } from './apply.js';
 import {
   geometry,
   squares,
@@ -859,7 +860,7 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
-  if (['compare', 'puzzle', 'notes', 'stage', 'challenge'].includes(kind)) {
+  if (['compare', 'puzzle', 'notes', 'stage', 'challenge', 'apply'].includes(kind)) {
     $('overview').hidden = true;
     $('reader').hidden = true;
     room.hidden = false;
@@ -880,6 +881,8 @@ function route() {
         puzzleId(first?.toUpperCase()) || 'G16',
         p.get('mode') === 'turn' ? 'turn' : 'place',
       );
+    } else if (kind === 'apply') {
+      leaveRoom = applyRoom(room, { classMode, dark: boardDark }, p.get('tab'));
     } else notesRoom(room, records);
     document.title = $('work-title').textContent + ' | 피타고라스 정리 탐구실';
     window.scrollTo(0, 0);

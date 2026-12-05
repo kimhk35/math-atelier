@@ -2,6 +2,17 @@
 //   set: 확인하면 그 값이 그림에 들어간다(판별: 세 변, 수: 두 직각변, 거리: 두 점)
 import { q } from './predict-questions.js';
 
+// 처음 열었을 때의 값(질문의 값과 겹치지 않게: 질문 화면에 답이 미리 보이지 않도록)
+export const DEFAULTS = {
+  converse: [3, 4, 5],
+  triples: [3, 4],
+  // 가로 차 5, 세로 차 2 → √29(질문의 답 5와 겹치지 않게)
+  distance: [
+    [-4, -3],
+    [1, -1],
+  ],
+};
+
 export const APPLY = [
   {
     key: 'converse',
