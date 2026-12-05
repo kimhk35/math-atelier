@@ -442,6 +442,8 @@ function drawPanel(d, w, h, opts) {
         ? [...(d.labels || Object.keys(coords)), ...extra, ...(focusEdge || '').split('|').filter(Boolean), ...hl]
         : hl,
     );
+    // 장면이 끝에 보여 줄 이름은 시작 그림에서 숨긴다(본문에 나와도)
+    for (const name of d.hidden || []) allow.delete(name);
     for (const name of allow) {
       const p = coords[name];
       if (!p) continue;

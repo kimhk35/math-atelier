@@ -184,4 +184,34 @@ assert(/choiceKey\(/.test(lab), '1·2·3 키');
 const hideRule = ccss.slice(ccss.indexOf('html.class-notes-hidden'), ccss.indexOf('}', ccss.indexOf('html.class-notes-hidden')));
 assert(/predict-card/.test(hideRule) && /:not\(/.test(hideRule), '해설 가리기 규칙이 질문 카드를 빼고 가림');
 assert(ccss.includes('html.class-notes-hidden #predict-result'), '해설 가리기가 확인 결과는 가림');
+// 7. 최종 검토 반영: 질문 단계에서 답을 미리 보여 주지 않음
+// (1) 관계식 칸은 질문 중에 가린다
+const render = lab.slice(lab.indexOf('function renderStepText'), lab.indexOf('// 질문 카드가 보일 때만'));
+assert(/\$\('formula'\)\.style\.visibility = asking/.test(render), '질문 중 관계식 칸 가리기');
+// (2) 장면 시작 그림에 답이 그려져 있지 않음
+const at = (id, n, t) => sceneShapes(id, stageDrawing(byId(id)), n, t);
+const hasMark = (shapes) => shapes.some((s) => s.kind === 'polyline' && s.pts.length === 3 && !s.dashed && s.ink === 1);
+assert(!hasMark(at('G231', 1, 0)) && hasMark(at('G231', 1, 1)), 'G231 직각 표시는 끝에만');
+assert(!at('G46', 1, 0).some((s) => s.dashed) && at('G46', 1, 1).some((s) => s.dashed), 'G46 목표 점선은 끝에만');
+const textOf = (shapes) => shapes.filter((s) => s.kind === 'text').map((s) => s.text);
+assert(!textOf(at('A18', 1, 0)).includes('D') && textOf(at('A18', 1, 1)).includes('D'), 'A18 점 D 이름은 끝에만');
+assert(!textOf(at('G33', 0, 0)).includes('M') && textOf(at('G33', 0, 1)).includes('M'), 'G33 M·L 이름은 끝에만');
+const stage = src('stage-geometry.js');
+assert(/id === 'A18' && n === 1/.test(stage), 'A18 2단계 시작 그림에서 D 지우기');
+assert(/labels: Object\.keys\(d\.points\)\.filter/.test(stage), 'G33 1단계 시작 그림에서 M·L 지우기');
+assert(/hidden: \['D'\]/.test(stage) && /hidden: \['M', 'L'\]/.test(stage), '본문에 나오는 점 이름도 시작 그림에서 숨김');
+assert(/d\.hidden/.test(src('diagram.js')), '도형 그리기가 숨길 이름을 따름');
+// (3) 움직여 보기를 끄면 원래 그림으로, 마지막 단계에서 → 는 결과를 지우지 않음
+const setMovingBody = lab.slice(lab.indexOf('function setMoving'), lab.indexOf('function setPredict'));
+assert(setMovingBody.includes('showDiagram()'), '움직여 보기 끄면 원래 그림');
+assert(/action === 'step' && step < readerRecord\.steps\.length - 1/.test(lab), '마지막 단계 → 무시');
+assert(render.includes('아니에요'), '틀렸을 때 판정 말');
+// (4) 문장: 사실과 다른 해설·빗변 글자·답을 알려 주는 질문
+const all = JSON.stringify(PREDICT);
+assert(!all.includes('A에서 멀어집니다'), 'G33 회전 해설');
+assert(!all.includes('M이 빗변의 가운데가 아니면'), 'G33 정사각형 해설');
+assert(!all.includes('점선으로 도착할 자리만'), 'G16 해설');
+assert(!PREDICT.A18[0].ask.includes('수직'), 'A18 1단계 질문이 답을 알려 줌');
+assert(!PREDICT.A1[2].ask.includes('이어 붙이면'), 'A1 3단계 질문이 답을 알려 줌');
+for (const id of ['G231', 'G253', 'A36']) for (let n = 0; n < 3; n++) assert(!/h²/.test(sceneCaption(byId(id), n)), id + ' 장면 설명의 빗변은 c');
 console.log('Predict questions checked.');

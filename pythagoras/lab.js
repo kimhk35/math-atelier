@@ -123,9 +123,11 @@ function setMoving(value) {
   else {
     stopMotion();
     stopMotion = () => {};
+    const wasPlaying = !!scene;
     scene = null;
     guess = { phase: 'off' };
     renderStepText();
+    if (wasPlaying) showDiagram();
   }
 }
 function setPredict(on) {
@@ -148,6 +150,8 @@ function renderStepText() {
   label.hidden = !explained;
   text.hidden = asking;
   text.classList.toggle('source-small', explained);
+  // 관계식 칸도 답을 알려 주므로 질문 중에는 가린다(자리는 그대로)
+  $('formula').style.visibility = asking ? 'hidden' : '';
   caption.textContent = explained ? sceneCaption(readerRecord, step) : '';
   if (card.hidden) return card.replaceChildren();
   const q = guess.q;
@@ -177,7 +181,7 @@ function renderStepText() {
     const result = el('div', 'predict-result ' + v);
     result.id = 'predict-result';
     if (v === 'right') result.append(el('p', 'verdict', '맞아요!'));
-    if (v === 'wrong') result.append(el('p', 'verdict', '고른 답: ' + q.choices[guess.pick].why));
+    if (v === 'wrong') result.append(el('p', 'verdict', '아니에요. ' + q.choices[guess.pick].why));
     result.append(el('p', '', '정답: ' + q.because));
     parts.push(result);
   }
@@ -983,7 +987,7 @@ $('reader-class').addEventListener('click', () =>
     next: () => {
       const action = moving ? classNext(guess) : 'step';
       if (action === 'play') playGuess();
-      else if (action === 'step') setStep(step + 1);
+      else if (action === 'step' && step < readerRecord.steps.length - 1) setStep(step + 1);
     },
     // 대표 증명이면 수업 막대에서도 움직여 보기를 켜고 끈다(아니면 단추 없음)
     motion: () => setMoving(!moving),

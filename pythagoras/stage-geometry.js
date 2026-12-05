@@ -24,6 +24,8 @@ const centroid = (pts) => pts.reduce((a, v) => a.map((n, j) => n + v[j] / pts.le
 const legRoles = (p, R, X, Y) =>
   distance(p[R], p[X]) <= distance(p[R], p[Y]) ? { [X]: 'a', [Y]: 'b' } : { [X]: 'b', [Y]: 'a' };
 const line = (pts, ink = 0) => ({ kind: 'polyline', pts, ink });
+// 장면이 끝날 때 나타나는 점 이름(질문 화면에서 답을 미리 보여 주지 않게)
+const nameAt = (at, text) => ({ kind: 'text', pts: [at], text, light: true });
 const outline = (p, names, ink) => line(points(p, names + names[0]), ink);
 
 function turn(point, pivot, angle) {
@@ -107,17 +109,17 @@ const captions = {
   G231: [
     '밑변을 D까지 연장한 뒤 DC를 세워 사다리꼴을 닫습니다.',
     '녹색 삼각형의 복사본을 돌려 옮겨 보세요. B에 표시되는 작은 직각은 가운데 삼각형의 각입니다.',
-    '두 끝의 삼각형은 각각 ab/2입니다. 가운데 삼각형은 h²/2입니다.',
+    '두 끝의 삼각형은 각각 ab/2입니다. 가운데 삼각형은 c²/2입니다.',
   ],
   G253: [
     '삼각형의 복사본을 큰 정사각형의 중심 주위로 90°씩 돌려 네 모서리에 놓습니다.',
     '네 빗변이 같은 길이로 이어집니다. 각 모서리에서 두 예각의 합은 90°이므로 안쪽 도형도 정사각형입니다.',
-    '같은 네 삼각형을 옮겨 봅시다. 처음 빈칸은 h²입니다. 옮긴 뒤 두 빈칸의 넓이는 a²와 b²입니다.',
+    '같은 네 삼각형을 옮겨 봅시다. 처음 빈칸은 c²입니다. 옮긴 뒤 두 빈칸의 넓이는 a²와 b²입니다.',
   ],
   A36: [
     '바깥 정사각형에서 네 삼각형을 차례로 짚어 보세요. 남는 정사각형은 ABCD입니다.',
     '안쪽 정사각형 HGEF에 네 삼각형을 더해도 같은 ABCD를 얻습니다.',
-    '같은 넓이 h²를 두 번 셉니다. 두 식을 더하면 부호가 반대인 2ab가 사라집니다.',
+    '같은 넓이 c²를 두 번 셉니다. 두 식을 더하면 부호가 반대인 2ab가 사라집니다.',
   ],
 };
 export function sceneCaption(r, n) {
@@ -207,7 +209,8 @@ function altitudeFrame(p, scene, t) {
 
 function euclidFrame(p, scene, t) {
   const leg = legRoles(p, 'H', 'A', 'B');
-  if (scene === 0) return [line([p.H, between(p.H, p.L, t)])];
+  if (scene === 0)
+    return [line([p.H, between(p.H, p.L, t)]), ...(t >= 0.97 ? [nameAt(p.M, 'M'), nameAt(p.L, 'L')] : [])];
   if (scene === 1)
     return [
       face(
@@ -253,7 +256,7 @@ function garfieldFrame(p, scene, t) {
     return [
       face(points(p, 'AHB'), 0, 0.23, 'tri'),
       face(pieceAt(transform, t), 0, 0.48, 'tri'),
-      line([ba, corner, bc], 1),
+      ...(t >= 0.97 ? [line([ba, corner, bc], 1)] : []),
     ];
   }
   return [
@@ -457,7 +460,7 @@ function leonardoFrame(p, scene, t) {
   ];
   if (scene === 1)
     shapes.push(
-      { ...line(points(p, 'AGDBA'), 3), dashed: true },
+      ...(t >= 0.97 ? [{ ...line(points(p, 'AGDBA'), 3), dashed: true }] : []),
       { ...face(points(p, 'AHLC').map((v) => turn(v, p.A, (-t * Math.PI) / 2)), 3, 0.62), moving: true },
     );
   if (scene === 2 && t >= 0.97) shapes.push(note(between(p.A, p.K, 0.5)));
@@ -477,7 +480,11 @@ function foldFrame(p, scene, t) {
       s = ((p.B[0] - p.A[0]) * u[0] + (p.B[1] - p.A[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2);
     const foot = plus(p.A, u, s);
     const Bt = plus(foot, minus(p.B, foot), Math.cos(Math.PI * t));
-    return [face(points(p, 'ABC'), 0, 0.18), { ...face([p.A, Bt, p.C], 0, 0.55), moving: true }];
+    return [
+      face(points(p, 'ABC'), 0, 0.18),
+      { ...face([p.A, Bt, p.C], 0, 0.55), moving: true },
+      ...(t >= 0.97 ? [nameAt(p.D, 'D')] : []),
+    ];
   }
   return [
     face(points(p, 'ABC'), 0, 0.2 + 0.35 * t),
@@ -585,7 +592,21 @@ export function sceneIllustration(r, d, n, compactView = false, dark = true) {
   if (id === 'G253' && n !== 1)
     base = { ...d, lines: ['AB', 'BC', 'CD', 'DA'], regions: [], labels: ['A', 'B', 'C', 'D'] };
   if (id === 'A1' && n === 0) base = { ...d, lines: ['AB', 'BH', 'HA'], regions: [] };
-  if (id === 'G33' && n === 0) base = { ...d, lines: d.lines.filter((s) => s !== 'HL') };
+  if (id === 'G33' && n === 0)
+    base = {
+      ...d,
+      lines: d.lines.filter((s) => s !== 'HL'),
+      labels: Object.keys(d.points).filter((k) => k !== 'M' && k !== 'L'),
+      regions: (d.regions || []).filter((s) => !/[ML]/.test(s)),
+      hidden: ['M', 'L'],
+    };
+  if (id === 'A18' && n === 1)
+    base = {
+      ...d,
+      lines: d.lines.filter((s) => !s.includes('D')),
+      labels: Object.keys(d.points).filter((k) => k !== 'D'),
+      hidden: ['D'],
+    };
   if (id === 'G231' && n === 0) base = { ...d, lines: ['AH', 'HB', 'BA'], regions: ['AHB'] };
   if (id === 'A36' && n < 2) {
     const inner = n === 0 ? 'ABCD' : 'HGEF';
