@@ -67,7 +67,7 @@ function squareView(pts, found, aria) {
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys);
   const S = 230 / scaleOf(pts), X = x => 20 + (x - x0) * S, Y = y => 20 + (y1 - y) * S;
   const path = 'M' + pts.map(p => f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('L') + 'Z';
-  const sq = found ? '<path class="sq" d="M' + found.sq.map(p => f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('L') + 'Z"/>' + found.sq.map((p, i) => '<circle class="pt alt" r="5" cx="' + f1(X(p[0])) + '" cy="' + f1(Y(p[1])) + '" data-tip="꼭짓점 ' + (i + 1) + '"/>').join('') : '';
+  const sq = found ? '<path class="shp" d="M' + found.sq.map(p => f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('L') + 'Z"/>' + found.sq.map((p, i) => '<circle class="pt alt" r="5" cx="' + f1(X(p[0])) + '" cy="' + f1(Y(p[1])) + '" data-tip="꼭짓점 ' + (i + 1) + '"/>').join('') : '';
   return fig('0 0 ' + f1(40 + (Math.max(...xs) - x0) * S) + ' ' + f1(40 + (y1 - Math.min(...ys)) * S), aria, '<path class="curve" d="' + path + '"/>' + sq, '');
 }
 
@@ -91,7 +91,7 @@ function brickView({a, b, c}) {
 function rightTriangle(sides) {
   const [a, b] = sides.map(([p, q]) => p / q), s = Math.min(300 / a, 170 / b);
   const P = [70, 20 + b * s], Q = [70 + a * s, 20 + b * s], R = [70, 20];
-  const body = '<path class="sq" d="M' + P.map(f1).join(' ') + 'L' + Q.map(f1).join(' ') + 'L' + R.map(f1).join(' ') + 'Z"/><path class="bx" d="M70 ' + f1(P[1] - 12) + 'h12v12"/>'
+  const body = '<path class="shp" d="M' + P.map(f1).join(' ') + 'L' + Q.map(f1).join(' ') + 'L' + R.map(f1).join(' ') + 'Z"/><path class="bx" d="M70 ' + f1(P[1] - 12) + 'h12v12"/>'
     + '<text class="tk" x="' + f1((P[0] + Q[0]) / 2) + '" y="' + f1(P[1] + 20) + '" text-anchor="middle">' + frac(sides[0]) + '</text>'
     + '<text class="tk" x="64" y="' + f1((P[1] + R[1]) / 2) + '" text-anchor="end">' + frac(sides[1]) + '</text>'
     + '<text class="hl" x="' + f1((Q[0] + R[0]) / 2 + 8) + '" y="' + f1((Q[1] + R[1]) / 2 - 6) + '">' + frac(sides[2]) + '</text>';

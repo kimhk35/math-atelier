@@ -324,3 +324,160 @@ export function inscribedSquare(pts, tol) {
   }
   return best;
 }
+
+// ---- 난제 4묶음 ----
+const turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+// 점들 가운데 꼭짓점이 가장 많은 볼록 다각형(점 번호, 반시계 순서). 가장 아래 점을 기준으로 각도순 동적 계획법.
+export function largestConvex(pts) {
+  let best = pts.slice(0, 2).map((_, i) => i);
+  for (let a = 0; a < pts.length; a++) {
+    const A = pts[a];
+    const q = pts.map((_, i) => i).filter(i => i !== a && (pts[i][1] > A[1] || (pts[i][1] === A[1] && pts[i][0] > A[0])));
+    q.sort((i, j) => Math.atan2(pts[i][1] - A[1], pts[i][0] - A[0]) - Math.atan2(pts[j][1] - A[1], pts[j][0] - A[0]));
+    const m = q.length, P = q.map(i => pts[i]);
+    const dp = Array.from({length: m}, () => new Int16Array(m)), prev = Array.from({length: m}, () => new Int16Array(m).fill(-1));
+    for (let i = 0; i < m; i++) for (let j = 0; j < i; j++) {
+      if (turn(A, P[j], P[i]) <= 0) continue;
+      dp[i][j] = 3;
+      for (let k = 0; k < j; k++) if (dp[j][k] && dp[j][k] + 1 > dp[i][j] && turn(P[k], P[j], P[i]) > 0) { dp[i][j] = dp[j][k] + 1; prev[i][j] = k; }
+      if (dp[i][j] > best.length && turn(P[j], P[i], A) > 0) {
+        const chain = [q[i], q[j]]; let x = i, y = j;
+        while (prev[x][y] >= 0) { const k = prev[x][y]; chain.push(q[k]); x = y; y = k; }
+        best = [a, ...chain.reverse()];
+      }
+    }
+  }
+  return best;
+}
+// 세 점이 한 직선 위에 있는지(정수 좌표)
+export function hasCollinear(pts) { for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) for (let k = j + 1; k < pts.length; k++) if (turn(pts[i], pts[j], pts[k]) === 0) return true; return false; }
+// 두 점 사이 거리(제곱)별 쌍의 수
+export function distanceCounts(pts) {
+  const m = new Map();
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const d2 = Math.round(((pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2) * 1e6) / 1e6; m.set(d2, (m.get(d2) || 0) + 1); }
+  return m;
+}
+// k×k 격자점의 서로 다른 거리 개수
+export function gridDistinct(k) { const s = new Set(); for (let a = 0; a < k; a++) for (let b = 0; b <= a; b++) if (a || b) s.add(a * a + b * b); return s.size; }
+// 골롬 자: 눈금 사이 거리 목록과 겹친 거리
+export function golombDiffs(marks) {
+  const diffs = [], seen = new Map();
+  for (let i = 0; i < marks.length; i++) for (let j = i + 1; j < marks.length; j++) { const d = marks[j] - marks[i]; diffs.push([d, i, j]); seen.set(d, (seen.get(d) || 0) + 1); }
+  return {diffs: diffs.sort((a, b) => a[0] - b[0]), dup: [...seen].filter(([, c]) => c > 1).map(([d]) => d).sort((a, b) => a - b)};
+}
+// 눈금 n개짜리 가장 짧은 골롬 자(되돌아가기 탐색, n ≤ 9)
+export function golombOptimal(n) {
+  if (n <= 1) return [0];
+  for (let L = n * (n - 1) / 2; ; L++) {
+    const marks = [0], used = new Uint8Array(L + 1);
+    const go = () => {
+      const k = marks.length;
+      if (k === n - 1) { const ds = marks.map(m => L - m); if (ds.some(d => used[d]) || new Set(ds).size < ds.length) return false; if (n > 2 && marks[1] > L - marks[k - 1]) return false; marks.push(L); return true; }
+      const left = n - 1 - k;
+      for (let p = marks[k - 1] + 1; p + left * (left + 1) / 2 <= L; p++) {
+        const ds = marks.map(m => p - m); if (ds.some(d => used[d])) continue;
+        ds.forEach(d => used[d] = 1); marks.push(p);
+        if (go()) return true;
+        marks.pop(); ds.forEach(d => used[d] = 0);
+      }
+      return false;
+    };
+    if (go()) return marks;
+  }
+}
+// 가장 짧은 덧셈 사슬(1에서 시작해 앞의 두 수(같아도 됨)를 더해 n까지). 깊이를 늘려 가며 찾기.
+export function additionChain(n) {
+  if (n === 1) return [1];
+  const chain = [1];
+  const dfs = max => {
+    const top = chain[chain.length - 1], used = chain.length - 1;
+    if (top === n) return true;
+    if (used === max || top * 2 ** (max - used) < n) return false;
+    const tried = new Set();
+    for (let i = chain.length - 1; i >= 0; i--) for (let j = i; j >= 0; j--) {
+      const s = chain[i] + chain[j]; if (s <= top) break; if (s > n || tried.has(s)) continue; tried.add(s);
+      chain.push(s); if (dfs(max)) return true; chain.pop();
+    }
+    return false;
+  };
+  for (let L = chainLength(n) ?? Math.ceil(Math.log2(n)); ; L++) if (dfs(L)) return chain.slice();
+}
+// 1~2048의 가장 짧은 덧셈 사슬 길이(미리 계산한 표, 36진법 한 글자씩. OEIS A003313과 같음)
+const CHAIN_LEN = '012233434454555455656665666676756676777677777786777787878887888677878897888888978888889898989997888898989998999899999998999999a78898999899a9aaa8999999a999a9aaa8999999a9a9a9aaa9aaa9aaa9aaaaaab89999a9a9aaa9aaa9aaaaaaa9aaaaaab9aaaaaaaaaababab9aaaaaabaaababba899a9aab9aababab9aababbbaabbbbbb9aaaaaabaaababbbabababbbabbbbbbb9aaaaaababababbbabbbabbbabbbbbbbabbbbbbbabbbbbbbabbbbbbbbbbcbbbc9aaaabababbbabbbabbbbbbcabbbbbbbabbbbbbbbbbcbbbcabbbbbbcbbbcbccbabbbbbbbbbbbbcbcbcbcbcccbcccbcccabbbbbbcbbbcbccbbcbcbcccbcccccbc9aababbcabbcbcccabbcbcccbcccbcccabbcbcccbbccccccbbbcccccccccccccabbbbbbcbbbcbcccbcbcbcccbccccccdbcccbcccbcccccccbccccccccccdccccabbbbbbcbcbcbcccbcccbcccbccccccdbcccccccbcccccccbccccccdcccccdcdbccccccccccccccdbccccccdcccccdccbccccccdcccccccdcdcdcddccdcdccddabbbbcbcbcccbcccbccccdcdbccccdcdbccccccdcccdccdcbccccdcdcccdcdcdbccccccccccccccdcccdcdddcdcdcdddbccccccdcccdcddccdcdcdddcddcddcdbccccccccccdcdcdcdcdcdcdcdddcdddcdddcdddcdddddddcdddddddcdddddddbccccccdcccdcddccdcdcdddcdddddcdcdddcdddcdddddddcdddddddddddcdddabbcbccdbccdcdddbccdcdddcdddddddbccdcdddcdddddddccddddddcddddddebccdcdddccddddddcccddddeddddddddcdcdcddddddddddddddddddddddddedebccccccdcccdcdddcdcdcdddcddddddecdddcdddcddedddecddddddddddeddedcdddddddcdddddddcddddddddddedddecddddddddddedddddddeddeedddddedebccccccdcdcdcdddcdddcdddcdddddddcddddddecddddddecddddddddddeddeecdddddddddddddddcddddddedddddedecddddddedddddeeedddededddededdeecddddddddddddddedededededededeeecddddddedddedeeddededededdeddedecddddddedddedddededededddededeeedeeedeeedeeeeededeeedeeededeeeeebccccdcdcdddcdddcddddedecddddedecddddededeeedeeecddddededdeedeeecddddddedddeddeddddedeeedddeeedecddddededdeedeeedddedeeedeeddeeecddddddddddedddedddddededededeeedededeeedeeeeeeedeeedeeedeeeeeeecddddddedddedeeddededeeedeedeededeeedeeedeeeeeeedeeeeedeeeeedeeecddddddddddedededededeeedeeedeeedeeedeeedeeedeeedeeeeeeedeeeeeeedeeeeeeedeeeeeeedeeeeeeeeeeeeeeedeeeeeeeeeeeeeefdeeeeeeeeeeeeeeecddddddedddedeeddededeeedeeeeededeeedeeedeeeeeeedeeeeeeeeeefdeeedeeeeeeedeeeeeeedeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeedeeeeeefb';
+export const chainLength = n => n >= 1 && n <= CHAIN_LEN.length ? parseInt(CHAIN_LEN[n - 1], 36) : null;
+// 거듭제곱(2배 하기 + 1 더하기) 방법의 단계 수
+export const binaryChainLength = n => Math.floor(Math.log2(n)) + n.toString(2).split('').filter(c => c === '1').length - 1;
+// 밀러–라빈 판정(작은 소수 밑 여러 개). 아주 큰 수에서도 틀릴 확률이 매우 작다.
+const SMALL = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
+export function isProbablePrime(n, rounds = 12) {
+  if (n < 2n) return false;
+  for (const p of SMALL) if (n % p === 0n) return n === p;
+  let d = n - 1n, s = 0; while (!(d & 1n)) { d >>= 1n; s++; }
+  for (const a of SMALL.slice(0, rounds)) {
+    let x = modPow(a, d, n); if (x === 1n || x === n - 1n) continue;
+    let ok = false; for (let r = 1; r < s; r++) { x = x * x % n; if (x === n - 1n) { ok = true; break; } }
+    if (!ok) return false;
+  }
+  return true;
+}
+export const repunit = (n, b = 10) => (BigInt(b) ** BigInt(n) - 1n) / BigInt(b - 1);
+// 렙유닛 R_n의 작은 소인수(없으면 null). R_p의 소인수 q는 q ≡ 1 (mod 2p) 꼴이라 그 꼴만 나눠 본다(p는 3보다 큰 소수).
+export function repunitSmallFactor(n, b = 10, limit = 20000) {
+  const R = repunit(n, b);
+  for (let q = 2; q <= limit; q++) if (isPrime(q) && R % BigInt(q) === 0n && BigInt(q) !== R) return q;
+  return null;
+}
+// 해머슬리 소파(반지름 r의 반원을 파낸 모양) 넓이와 테두리 점
+export const sofaArea = r => Math.PI / 2 + 2 * r - Math.PI * r * r / 2;
+export function sofaOutline(r, steps = 24) {
+  const out = [[-r - 1, 0]], arc = (cx, cy, R, a0, a1) => { for (let i = 0; i <= steps; i++) { const t = a0 + (a1 - a0) * i / steps; out.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]); } };
+  if (r > 0) arc(0, 0, r, Math.PI, 0); else out.push([0, 0]);
+  arc(r, 0, 1, 0, Math.PI / 2); arc(-r, 0, 1, Math.PI / 2, Math.PI);
+  return out;
+}
+// xⁿ + yⁿ에 가장 가까운 zⁿ (x ≤ y ≤ N). 차이 d = xⁿ + yⁿ − zⁿ
+export function fermatNear(n, N) {
+  const E = BigInt(n), out = [], pw = [];
+  const P = z => pw[z] ?? (pw[z] = BigInt(z) ** E);
+  for (let x = 1; x <= N; x++) for (let y = x; y <= N; y++) {
+    const s = P(x) + P(y), z0 = Math.round(Number(s) ** (1 / n));
+    let best = null;
+    for (let z = Math.max(y + 1, z0 - 1); z <= z0 + 1; z++) { const d = s - P(z); if (!best || (d < 0n ? -d : d) < (best.d < 0n ? -best.d : best.d)) best = {x, y, z, d}; }
+    if (best) out.push(best);
+  }
+  return out;
+}
+// 무작위 지도: W×H 칸을 가장 가까운 씨앗 점으로 나눈다(보로노이 지도). 바퀴 지도는 가운데 원 + 둘레 k칸.
+export function makeMap(kind, count, W, H, random) {
+  const cell = new Int16Array(W * H);
+  let n = count;
+  if (kind === 'random') {
+    const seeds = Array.from({length: count}, () => [random() * W, random() * H]);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let b = 0, bd = Infinity; seeds.forEach(([sx, sy], i) => { const d = (sx - x - 0.5) ** 2 + (sy - y - 0.5) ** 2; if (d < bd) { bd = d; b = i; } }); cell[y * W + x] = b; }
+  } else {
+    const k = kind === 'wheel5' ? 5 : 6; n = k + 1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const dx = x + 0.5 - W / 2, dy = y + 0.5 - H / 2; cell[y * W + x] = dx * dx + dy * dy < (H * 0.28) ** 2 ? 0 : 1 + Math.floor(((Math.atan2(dy, dx) + Math.PI) / (2 * Math.PI)) * k) % k; }
+  }
+  const set = new Set();
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = cell[y * W + x]; for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) if (nx < W && ny < H) { const b = cell[ny * W + nx]; if (a !== b) set.add(Math.min(a, b) * 1000 + Math.max(a, b)); } }
+  const used = [...new Set(cell)].sort((a, b) => a - b), ren = new Map(used.map((v, i) => [v, i]));
+  return {W, H, n: used.length, cell: cell.map(v => ren.get(v)), edges: [...set].map(k => [ren.get(Math.floor(k / 1000)), ren.get(k % 1000)])};
+}
+// 이웃이 많은 칸부터 칠하는 색칠(되돌아가기). 안 되면 null
+export function colorMap(n, edges, k) {
+  const adj = Array.from({length: n}, () => []); for (const [a, b] of edges) { adj[a].push(b); adj[b].push(a); }
+  const order = [], seen = new Uint8Array(n);
+  while (order.length < n) { let v = -1, best = -1; for (let i = 0; i < n; i++) if (!seen[i]) { const s = adj[i].filter(u => seen[u]).length * 100 + adj[i].length; if (s > best) { best = s; v = i; } } seen[v] = 1; order.push(v); }
+  const col = new Array(n).fill(-1);
+  const go = t => { if (t === n) return true; const v = order[t]; for (let c = 0; c < k; c++) { if (adj[v].some(u => col[u] === c)) continue; col[v] = c; if (go(t + 1)) return true; } col[v] = -1; return false; };
+  return go(0) ? col : null;
+}
+// 지름 1인 원을 W×H 상자에 넣는 방법: 바둑판(정사각형) 쌓기, 벌집(육각형) 쌓기
+export function squarePack(W, H) { const out = []; for (let y = 0.5; y <= H - 0.5 + 1e-9; y++) for (let x = 0.5; x <= W - 0.5 + 1e-9; x++) out.push([x, y]); return out; }
+export function hexPack(W, H) { const out = [], h = Math.sqrt(3) / 2; for (let i = 0, y = 0.5; y <= H - 0.5 + 1e-9; i++, y += h) for (let x = 0.5 + (i % 2) * 0.5; x <= W - 0.5 + 1e-9; x++) out.push([x, y]); return out; }
+// 무작위로 던져 겹치지 않으면 놓기
+export function randomPack(W, H, tries, random) { const out = []; for (let t = 0; t < tries; t++) { const p = [0.5 + random() * (W - 1), 0.5 + random() * (H - 1)]; if (out.every(q => (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 >= 1)) out.push(p); } return out; }
+// N 이하의 거듭제곱 수(aᵇ, a ≥ 2, b ≥ 2) 작은 것부터
+export function perfectPowers(N) { const s = new Set(); for (let a = 2; a * a <= N; a++) for (let v = a * a; v <= N; v *= a) s.add(v); return [...s].sort((x, y) => x - y); }
+// 거듭제곱 꼴로 나타내기(가장 큰 지수)
+export function powerForm(v) { for (let b = Math.floor(Math.log2(v)); b >= 2; b--) { const a = Math.round(v ** (1 / b)); for (const c of [a - 1, a, a + 1]) if (c >= 2 && c ** b === v) return [c, b]; } return [v, 1]; }

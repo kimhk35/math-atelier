@@ -146,3 +146,36 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.ok(Math.abs(m.inscribedSquare(circle, 0.01).diag - 2) < 1e-9);
   console.log('inquiry lab: batch 3 math passed');
 }
+// --- 난제 4묶음 수학 값 ---
+{
+  const m = model;
+  // 볼록 위치 확인(무작위 9점은 늘 오각형, 알려진 8점은 사각형까지)과 전수 조사 비교
+  const inConvex = (pts, idx) => idx.every((i, a) => { const o = pts[i], p = pts[idx[(a + 1) % idx.length]], q = pts[idx[(a + 2) % idx.length]]; return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]) > 0; });
+  const brute = pts => { let best = 0; const n = pts.length; for (let mask = 1; mask < 1 << n; mask++) { const idx = []; for (let i = 0; i < n; i++) if (mask >> i & 1) idx.push(i); if (idx.length <= best) continue; const c = idx.reduce((s, i) => [s[0] + pts[i][0], s[1] + pts[i][1]], [0, 0]).map(v => v / idx.length); idx.sort((a, b) => Math.atan2(pts[a][1] - c[1], pts[a][0] - c[0]) - Math.atan2(pts[b][1] - c[1], pts[b][0] - c[0])); if (idx.length < 3 || inConvex(pts, idx)) best = idx.length; } return best; };
+  const r = seededRandom(11);
+  for (let t = 0; t < 30; t++) { const pts = Array.from({length: 9}, () => [Math.floor(r() * 1000), Math.floor(r() * 1000)]); if (m.hasCollinear(pts)) continue; const b = m.largestConvex(pts); assert.equal(b.length, brute(pts)); assert.ok(inConvex(pts, b)); assert.ok(b.length >= 5); }
+  const no5 = [[50, 10], [37, 25], [29, 28], [24, 34], [23, 20], [33, 20], [59, 39], [10, 13]]; assert.equal(m.hasCollinear(no5), false); assert.equal(m.largestConvex(no5).length, 4);
+  assert.deepEqual([2, 3, 4, 10].map(m.gridDistinct), [2, 5, 9, 50]);
+  assert.equal(m.distanceCounts(Array.from({length: 9}, (_, i) => [Math.cos(2 * Math.PI * i / 9), Math.sin(2 * Math.PI * i / 9)])).size, 4);
+  assert.deepEqual([2, 3, 4, 5, 6, 7, 8].map(n => m.golombOptimal(n).at(-1)), [1, 3, 6, 11, 17, 25, 34]);
+  assert.deepEqual(m.golombDiffs([0, 1, 2, 4]).dup, [1, 2]);
+  assert.deepEqual([1, 2, 3, 15, 127, 191].map(m.chainLength), [0, 1, 2, 5, 10, 11]);
+  assert.equal(m.additionChain(15).length - 1, 5); assert.equal(m.binaryChainLength(15), 6);
+  for (let k = 1; k <= 11; k++) assert.ok(m.chainLength(2 ** k - 1) <= k - 1 + m.chainLength(k));
+  assert.deepEqual(m.primesUpTo(400).filter(p => m.isProbablePrime(m.repunit(p))), [2, 19, 23, 317]);
+  assert.deepEqual(m.primesUpTo(130).filter(p => m.isProbablePrime(m.repunit(p, 2))), [2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127]);
+  assert.equal(m.repunitSmallFactor(3), 3); assert.equal(m.repunitSmallFactor(11, 2), 23);
+  assert.equal(m.isProbablePrime(561n), false); assert.equal(m.isProbablePrime(2n ** 89n - 1n), true);
+  assert.ok(Math.abs(m.sofaArea(2 / Math.PI) - (Math.PI / 2 + 2 / Math.PI)) < 1e-12);
+  const near3 = m.fermatNear(3, 20); assert.ok(near3.some(s => s.x === 9 && s.y === 10 && s.z === 12 && s.d === 1n)); assert.ok(near3.every(s => s.d !== 0n));
+  assert.equal(m.fermatNear(2, 20).filter(s => s.d === 0n).length, 7);
+  assert.ok(m.fermatNear(4, 60).every(s => s.d !== 0n));
+  const w5 = m.makeMap('wheel5', 0, 36, 22), w6 = m.makeMap('wheel6', 0, 36, 22);
+  assert.equal(w5.n, 6); assert.equal(m.colorMap(w5.n, w5.edges, 3), null); assert.ok(m.colorMap(w5.n, w5.edges, 4)); assert.ok(m.colorMap(w6.n, w6.edges, 3));
+  for (let s = 0; s < 20; s++) { const mp = m.makeMap('random', 30, 36, 22, seededRandom(s)); const c = m.colorMap(mp.n, mp.edges, 4); assert.ok(c && mp.edges.every(([a, b]) => c[a] !== c[b])); }
+  assert.deepEqual([2, 8, 10].map(n => [m.squarePack(n, n).length, m.hexPack(n, n).length]), [[4, 3], [64, 68], [100, 105]]);
+  const rp = m.randomPack(8, 8, 2000, seededRandom(2)); for (let i = 0; i < rp.length; i++) for (let j = i + 1; j < rp.length; j++) assert.ok(Math.hypot(rp[i][0] - rp[j][0], rp[i][1] - rp[j][1]) >= 1 - 1e-9);
+  const pp = m.perfectPowers(1e10); const ones = []; for (let i = 1; i < pp.length; i++) if (pp[i] - pp[i - 1] === 1) ones.push(pp[i - 1]); assert.deepEqual(ones, [8]);
+  assert.deepEqual(m.perfectPowers(50), [4, 8, 9, 16, 25, 27, 32, 36, 49]); assert.deepEqual(m.powerForm(64), [2, 6]); assert.deepEqual(m.powerForm(12), [12, 1]);
+  console.log('inquiry lab: batch 4 math passed');
+}
