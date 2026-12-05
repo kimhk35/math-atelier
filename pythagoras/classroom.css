@@ -230,3 +230,7 @@ html[data-class-view='reader'] .step-content .predict-result p,
 html[data-class-view='reader'] .step-content #step-text.source-small {
   font-size: 0.8em;
 }
+/* 첫 화면 수업 모드의 해설 가리기: 관계식 숫자를 가려 학생이 먼저 계산해 보게 */
+html.class-notes-hidden[data-class-view='hero'] #hero-equation {
+  visibility: hidden;
+}

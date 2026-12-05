@@ -985,6 +985,9 @@ $('reader-class').addEventListener('click', () =>
       if (action === 'play') playGuess();
       else if (action === 'step') setStep(step + 1);
     },
+    // 대표 증명이면 수업 막대에서도 움직여 보기를 켜고 끈다(아니면 단추 없음)
+    motion: () => setMoving(!moving),
+    motionState: () => (STAGE_IDS.includes(idOf(readerRecord)) ? moving : null),
     prev: () => setStep(step - 1),
     theme: showDiagram,
     exit: () => {
@@ -1018,6 +1021,7 @@ $('hero-class').addEventListener('click', () => {
       $('hero-class').focus({ preventScroll: true });
     },
   });
+  heroShow(0); // 수업 모드(밝은 배경 포함)에 들어간 뒤 3·4부터 그린다. 첫 '다음'이 6·8
 });
 $('side-a').addEventListener('input', hero);
 for (const b of document.querySelectorAll('#hero-views button'))

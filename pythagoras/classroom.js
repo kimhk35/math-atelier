@@ -38,7 +38,8 @@ export function createClassMode() {
   const root = document.documentElement;
   let bar = null,
     handlers = null,
-    hidden = false;
+    hidden = false,
+    selfExit = false; // F 키·단추로 전체 화면을 끈 것인지(Esc 와 구별)
   const mk = (text, fn, cls = 'outline') => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -68,9 +69,25 @@ export function createClassMode() {
   }
   async function fullscreen() {
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
+      if (document.fullscreenElement) {
+        selfExit = true;
+        await document.exitFullscreen();
+      }
       else if (root.requestFullscreen) await root.requestFullscreen();
     } catch {}
+  }
+  // 전체 화면에서 Esc 를 누르면 브라우저가 전체 화면만 푼다 → 우리가 끈 것이 아니면 수업 모드도 나간다
+  function onFullscreen() {
+    if (document.fullscreenElement || !bar) return;
+    if (selfExit) selfExit = false;
+    else api.exit();
+  }
+  function motionButton() {
+    const b = bar?.querySelector('.class-motion');
+    const on = handlers?.motionState?.();
+    if (!b || on === null || on === undefined) return;
+    b.textContent = on ? '원래 그림 보기' : '움직여 보기';
+    b.setAttribute('aria-pressed', String(!!on));
   }
   function onKey(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
@@ -86,6 +103,10 @@ export function createClassMode() {
   const api = {
     get active() {
       return !!bar;
+    },
+    // 바깥에서 움직여 보기 상태가 바뀌면 막대 단추 글자를 맞춘다
+    refresh() {
+      motionButton();
     },
     enter(view, given) {
       if (bar) api.exit();
@@ -105,6 +126,11 @@ export function createClassMode() {
         mk('이전', () => handlers.prev(), 'outline class-prev'),
         mk('다음', () => handlers.next(), 'solid class-next'),
         mk('해설 가리기', toggleNotes, 'outline class-notes'),
+      );
+      const motionOn = handlers?.motionState?.();
+      if (motionOn !== null && motionOn !== undefined)
+        bar.append(mk('움직여 보기', () => (handlers.motion?.(), motionButton()), 'outline class-motion'));
+      bar.append(
         theme,
         mk('전체 화면', fullscreen, 'outline class-full'),
         mk('수업 모드 나가기', () => api.exit(), 'outline class-exit'),
@@ -115,20 +141,27 @@ export function createClassMode() {
       bar.append(hint);
       document.body.append(bar);
       applyTheme();
+      motionButton();
+      selfExit = false;
       document.addEventListener('keydown', onKey);
+      document.addEventListener('fullscreenchange', onFullscreen);
       fullscreen();
       bar.querySelector('.class-next').focus({ preventScroll: true });
     },
     exit() {
       if (!bar) return;
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('fullscreenchange', onFullscreen);
       bar.remove();
       bar = null;
       root.classList.remove('class-mode', 'class-notes-hidden');
       delete root.dataset.classView;
       delete root.dataset.classTheme;
       if (hidden) handlers?.notes?.(false);
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (document.fullscreenElement) {
+        selfExit = true;
+        document.exitFullscreen().catch(() => {});
+      }
       handlers?.exit?.();
       handlers = null;
     },
