@@ -216,3 +216,24 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   let k = 0, s = 0; const r = seededRandom(8); for (let i = 0; i < 50000; i++) { const g = m.envelopeGame(r, 10); k += g.mine; s += g.other; } assert.ok(Math.abs(k - s) / 50000 < 0.15, '두 봉투 평균 같음');
   console.log('inquiry lab: paradox 5a math passed');
 }
+
+// --- 역설 5b 수학 값 ---
+{
+  const m = model;
+  const cs = m.coinStreaks(200000, 5, seededRandom(1)); const r5 = cs.rows[4]; assert.ok(Math.abs(r5.next / r5.seen - .5) < .03, '도박사: 연속 뒤도 반반');
+  assert.equal(m.penneyProb('HHH', 'THH'), 7 / 8, '페니 HHH 대 THH');
+  assert.equal(m.penneyProb('HTH', 'HHT'), 2 / 3); assert.equal(m.penneyReply('HHT'), 'THH'); assert.equal(m.penneyProb('HHT', 'THH'), 3 / 4);
+  for (const p of ['HHH', 'HHT', 'HTH', 'HTT', 'THH', 'THT', 'TTH', 'TTT']) assert.ok(m.penneyProb(p, m.penneyReply(p)) >= 2 / 3, '페니 대응 ' + p);
+  const E = m.EFRON; for (const [a, b] of [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']]) assert.equal(m.diceDuel(E[a], E[b]).win, 2 / 3, '에프론 ' + a + b);
+  const avg = (k, eps) => { const r = seededRandom(2); let s = 0; for (let i = 0; i < 2000; i++) s += m.parrondoRun(k, 400, eps, r)[400]; return s / 2000; };
+  assert.ok(avg('A', .005) < 0 && avg('B', .005) < 0 && avg('rand', .005) > 0, '파론도: 섞으면 이김');
+  const fs = m.friendStats(m.makeNetwork(200, 6, 'popular', seededRandom(3))); assert.ok(fs.ff > fs.mean, '친구 역설');
+  assert.equal(m.busTheory('regular', 10), 5); assert.equal(m.busTheory('random', 10), 10);
+  const bs = m.busSim('random', 10, 50000, seededRandom(4)); assert.ok(Math.abs(bs.wait - 10) < .6 && Math.abs(bs.gap - 20) < 1.2, '버스: 무작위면 기다림 m, 겪는 간격 2m');
+  const pr = m.planeRaid(5000, 3, .6, seededRandom(5)); assert.ok(pr.back[0] / pr.back.reduce((s, x) => s + x) < .15, '생존 편향: 엔진 구멍 적음');
+  const bk = m.berksonData(3000, .15, seededRandom(6)); assert.ok(Math.abs(bk.rAll) < .06 && bk.rSel < -.4, '버크슨');
+  const rg = m.regressionData(3000, .5, .1, seededRandom(7)); assert.ok(rg.hi2 < rg.hi1 - 5 && rg.lo2 > rg.lo1 + 5, '평균으로의 회귀');
+  assert.ok(Math.abs(10 * m.harmonic(10) - 29.29) < .01, '쿠폰 10종 29.3');
+  { const r = seededRandom(8); let s = 0; for (let i = 0; i < 5000; i++) s += m.couponRun(6, r).draws; assert.ok(Math.abs(s / 5000 - 14.7) < .4, '쿠폰 6종 14.7'); }
+  console.log('inquiry lab: paradox 5b math passed');
+}

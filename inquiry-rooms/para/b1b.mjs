@@ -25,7 +25,7 @@ function casesGrid(kind) {
     body += '<rect class="cs' + (bb ? ' bb' : keep ? ' k' : '') + '" x="' + (L + j * c) + '" y="' + (Tp + i * c) + '" width="' + (c - 2) + '" height="' + (c - 2) + '" data-tip="첫째 ' + a.name + ' · 둘째 ' + b.name + (keep ? (bb ? ' → 조건 맞음, 둘 다 아들' : ' → 조건 맞음') : ' → 조건에 안 맞아 빼기') + '"/>';
   }));
   const ex = twoChildExact(kind), k2 = kind === 'tuesday' ? ex : {kept: ex.kept / 49, both: ex.both / 49, total: 4};
-  const W = L + n * c + 10, H = Tp + n * c + 10;
+  const W = 520, H = Tp + n * c + 10;
   return fig(W, H, '같은 확률의 경우 ' + k2.total + '가지 중 조건에 맞는 ' + k2.kept + '가지, 둘 다 아들 ' + k2.both + '가지', body,
     '칸 하나가 같은 확률의 경우입니다. 연한 칸이 조건에 맞는 경우(' + k2.kept + '칸), 진한 칸이 그중 둘 다 아들(' + k2.both + '칸)입니다. 회색 칸은 조건에 안 맞아 뺍니다.');
 }

@@ -643,3 +643,96 @@ export function baseRate(pop, prev, sens, spec) {
   return {sick, tp, fn: sick - tp, fp, tn: pop - sick - fp, ppv: tp + fp ? tp / (tp + fp) : 0, exact: prev * sens / (prev * sens + (1 - prev) * (1 - spec) || 1)};
 }
 export const ppvAfter = (prev, sens, spec, times = 1) => { let o = prev / (1 - prev); for (let i = 0; i < times; i++) o *= sens / (1 - spec); return o / (1 + o); };
+
+// ---- 역설 5b ----
+// 도박사의 오류: 동전 n번(1=앞면). rows[L-1] = 직전 L번이 모두 앞면이었던 자리 수와 그다음도 앞면인 수
+export function coinStreaks(n, k, random) {
+  const f = new Uint8Array(n); for (let i = 0; i < n; i++) f[i] = random() < .5 ? 1 : 0;
+  const rows = [];
+  for (let L = 1; L <= k; L++) { let seen = 0, next = 0, run = 0; for (let i = 0; i < n - 1; i++) { run = f[i] ? run + 1 : 0; if (run >= L) { seen++; if (f[i + 1]) next++; } } rows.push({L, seen, next}); }
+  let longest = 0, run = 0; for (let i = 0; i < n; i++) { run = f[i] ? run + 1 : 0; if (run > longest) longest = run; }
+  return {flips: f, rows, longest};
+}
+export function afterStreak(k, random) { let run = 0; for (;;) { const h = random() < .5; if (run >= k) return h; run = h ? run + 1 : 0; } }
+// 페니 게임: 세 번 무늬 A, B('H'/'T'). B가 이길 확률(콘웨이 공식), 가장 좋은 대응
+const overlap = (X, Y) => { let s = 0; for (let k = 1; k <= X.length; k++) if (X.slice(X.length - k) === Y.slice(0, k)) s += 2 ** (k - 1); return s; };
+export function penneyProb(A, B) { if (A === B) return null; const a = overlap(A, A) - overlap(A, B), b = overlap(B, B) - overlap(B, A); return a / (a + b); }
+export const penneyReply = A => (A[1] === 'H' ? 'T' : 'H') + A.slice(0, 2);
+export function penneyGame(A, B, random) { let s = ''; while (s.length < 2000) { s += random() < .5 ? 'H' : 'T'; if (s.endsWith(A)) return {winner: 'A', seq: s}; if (s.endsWith(B)) return {winner: 'B', seq: s}; } return {winner: '-', seq: s}; }
+// 에프론 주사위: A→B→C→D→A 각각 2/3로 이긴다
+export const EFRON = {A: [4, 4, 4, 4, 0, 0], B: [3, 3, 3, 3, 3, 3], C: [6, 6, 2, 2, 2, 2], D: [5, 5, 5, 1, 1, 1]};
+export function diceDuel(x, y) { let w = 0, t = 0; for (const a of x) for (const b of y) { if (a > b) w++; else if (a === b) t++; } return {win: w / 36, tie: t / 36, lose: (36 - w - t) / 36}; }
+// 파론도: A는 1/2 − ε, B는 돈이 3의 배수면 1/10 − ε, 아니면 3/4 − ε로 1원 따기
+export function parrondoRun(kind, rounds, eps, random) {
+  let c = 0; const path = [0];
+  for (let t = 0; t < rounds; t++) {
+    const g = kind === 'A' ? 'A' : kind === 'B' ? 'B' : kind === 'rand' ? (random() < .5 ? 'A' : 'B') : ((t >> 1) % 2 ? 'B' : 'A');
+    const p = g === 'A' ? .5 - eps : (((c % 3) + 3) % 3 === 0 ? .1 - eps : .75 - eps);
+    c += random() < p ? 1 : -1; path.push(c);
+  }
+  return path;
+}
+// 친구 역설: n명 연결망(random 고르게, popular 인기 쏠림)
+export function makeNetwork(n, avg, kind, random) {
+  const keys = new Set(), adj = Array.from({length: n}, () => []);
+  const add = (a, b) => { if (a === b) return false; const key = a < b ? a + ',' + b : b + ',' + a; if (keys.has(key)) return false; keys.add(key); adj[a].push(b); adj[b].push(a); return true; };
+  if (kind === 'random') { const m = Math.round(n * avg / 2); let guard = 0; while (keys.size < m && guard++ < m * 50) add(Math.floor(random() * n), Math.floor(random() * n)); }
+  else {
+    const k = Math.max(1, Math.round(avg / 2)), pool = [];
+    for (let i = 0; i <= k; i++) for (let j = 0; j < i; j++) if (add(i, j)) pool.push(i, j);
+    for (let v = k + 1; v < n; v++) { let c = 0, g = 0; while (c < k && g++ < 200) { const u = pool[Math.floor(random() * pool.length)]; if (add(v, u)) { pool.push(v, u); c++; } } }
+  }
+  return adj;
+}
+export function friendStats(adj) {
+  const d = adj.map(a => a.length); let sum = 0, sum2 = 0, less = 0, has = 0;
+  for (const x of d) { sum += x; sum2 += x * x; }
+  d.forEach((x, i) => { if (!x) return; has++; if (adj[i].reduce((s, j) => s + d[j], 0) / x > x) less++; });
+  return {d, mean: sum / adj.length, ff: sum ? sum2 / sum : 0, less, has};
+}
+// 버스 기다림: 간격 종류 regular(정확히) · random(무작위) · bunch(몰려옴), 평균 간격 m분
+export function busGap(kind, m, random) { return kind === 'regular' ? m : kind === 'random' ? -m * Math.log(1 - random()) : (random() < .5 ? 2 : 2 * m - 2); }
+export function busTheory(kind, m) { return kind === 'regular' ? m / 2 : kind === 'random' ? m : (4 + (2 * m - 2) ** 2) / (4 * m); }
+export function busSim(kind, m, n, random) {
+  const H = 3000 * m, buses = [0]; while (buses.at(-1) < H + 50 * m) buses.push(buses.at(-1) + busGap(kind, m, random));
+  let wait = 0, gap = 0;
+  for (let i = 0; i < n; i++) { const t = random() * H; let lo = 0, hi = buses.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (buses[mid] <= t) lo = mid; else hi = mid; } wait += buses[hi] - t; gap += buses[hi] - buses[lo]; }
+  return {buses: buses.filter(b => b <= 120), wait: wait / n, gap: gap / n};
+}
+export function busWait(kind, m, random) { const t = 10 * m + random() * 20 * m; let b = 0; while (b <= t) b += busGap(kind, m, random); return b - t; }
+// 생존 편향: 비행기마다 구멍 0~2·hits개, 구역별로 맞으면 떨어질 확률
+export const ZONES = ['엔진', '조종석', '동체', '날개'];
+export function planeRaid(n, hits, engineKill, random) {
+  const kill = [engineKill, .4, .05, .05], all = [0, 0, 0, 0], back = [0, 0, 0, 0], sample = []; let returned = 0;
+  for (let i = 0; i < n; i++) {
+    const k = Math.floor(random() * (2 * hits + 1)), holes = []; let down = false;
+    for (let j = 0; j < k; j++) { const z = Math.floor(random() * 4); holes.push({z, u: random(), v: random()}); all[z]++; if (random() < kill[z]) down = true; }
+    if (!down) { returned++; holes.forEach(h => back[h.z]++); if (sample.length < 60) sample.push(...holes); }
+  }
+  return {all, back, returned, sample};
+}
+// 정규분포 난수와 상관계수
+export const gauss = random => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+export function correlation(xs, ys) {
+  const n = xs.length; if (n < 2) return 0; let mx = 0, my = 0; for (let i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+  let sxy = 0, sx = 0, sy = 0; for (let i = 0; i < n; i++) { const a = xs[i] - mx, b = ys[i] - my; sxy += a * b; sx += a * a; sy += b * b; }
+  return sx && sy ? sxy / Math.sqrt(sx * sy) : 0;
+}
+// 버크슨: 서로 상관없는 두 점수, 합이 위쪽 keep 비율인 사람만 뽑기
+export function berksonData(n, keep, random) {
+  const pts = Array.from({length: n}, () => [50 + 10 * gauss(random), 50 + 10 * gauss(random)]);
+  const sums = pts.map(p => p[0] + p[1]).sort((a, b) => b - a), cut = sums[Math.max(0, Math.ceil(n * keep) - 1)];
+  const sel = pts.map(p => p[0] + p[1] >= cut), S = pts.filter((_, i) => sel[i]);
+  return {pts, sel, cut, rAll: correlation(pts.map(p => p[0]), pts.map(p => p[1])), rSel: correlation(S.map(p => p[0]), S.map(p => p[1]))};
+}
+// 평균으로의 회귀: 점수 = 실력(비중 rel) + 운. 1차 위쪽·아래쪽 top 비율 무리의 2차 평균
+export function regressionData(n, rel, top, random) {
+  const pts = Array.from({length: n}, () => { const a = gauss(random); return [70 + 10 * (Math.sqrt(rel) * a + Math.sqrt(1 - rel) * gauss(random)), 70 + 10 * (Math.sqrt(rel) * a + Math.sqrt(1 - rel) * gauss(random))]; });
+  const order = pts.map((_, i) => i).sort((i, j) => pts[j][0] - pts[i][0]), k = Math.max(1, Math.round(n * top));
+  const hi = new Set(order.slice(0, k)), lo = new Set(order.slice(-k));
+  const mean = (set, c) => [...set].reduce((s, i) => s + pts[i][c], 0) / set.size;
+  return {pts, hi, lo, hi1: mean(hi, 0), hi2: mean(hi, 1), lo1: mean(lo, 0), lo2: mean(lo, 1)};
+}
+// 쿠폰 모으기: n종을 다 모을 때까지 뽑은 횟수, steps[i] = i+1종째가 처음 나온 뽑기 번호
+export function couponRun(n, random) { const got = new Uint8Array(n); let have = 0, draws = 0; const steps = []; while (have < n) { draws++; const c = Math.floor(random() * n); if (!got[c]) { got[c] = 1; have++; steps.push(draws); } } return {draws, steps}; }
+export const harmonic = n => { let s = 0; for (let k = 1; k <= n; k++) s += 1 / k; return s; };

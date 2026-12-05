@@ -91,3 +91,10 @@ input[type=text]{color:var(--ink);background:var(--paper);padding:.46rem .55rem;
 .viz-chart .wk{fill:var(--accent)}.viz-chart .wk.t{fill:var(--alt)}
 .viz-chart .cl.c-tp{fill:var(--accent)}.viz-chart .cl.c-fn{fill:color-mix(in srgb,var(--accent) 40%,var(--paper))}.viz-chart .cl.c-fp{fill:var(--alt)}.viz-chart .cl.c-tn{fill:var(--tint)}
 .viz-chart .tk.on{font-size:11px;pointer-events:none}
+.viz-chart .nx{fill:none;stroke:#d1343a;stroke-width:1.6}.tri tr.on td{font-weight:700;background:var(--tint)}
+.viz-chart .arw{fill:none;stroke:var(--sub);stroke-width:2}.viz-chart .arw.hi{stroke:var(--accent);stroke-width:3}.viz-chart .die{fill:var(--paper);stroke:var(--line);stroke-width:1.5}.viz-chart .die.hi{fill:var(--tint);stroke:var(--accent);stroke-width:2.5}
+.viz-chart .ln.third{stroke:#5b6fd6}.viz-chart .pt.third{fill:#5b6fd6}.viz-chart .lg.third{fill:#5b6fd6}
+.viz-chart .edge{stroke:var(--line);stroke-width:.7}.viz-chart .edge.hi{stroke:var(--alt);stroke-width:1.4}.viz-chart .node{fill:var(--accent)}.viz-chart .node.pop{fill:var(--alt)}
+.viz-chart .gap{fill:var(--tint);stroke:var(--paper)}.viz-chart .gap.long{fill:color-mix(in srgb,var(--alt) 40%,var(--paper))}.viz-chart .bus{stroke:var(--ink);stroke-width:2.5}
+.viz-chart .plane{fill:var(--tint);stroke:var(--ink);stroke-width:1.2}.viz-chart .eng{fill:color-mix(in srgb,var(--sub) 30%,var(--paper));stroke:var(--ink);stroke-width:1.2}.viz-chart .hole{fill:#d1343a}
+.viz-chart .sp{fill:var(--sub);opacity:.4}.viz-chart .sp.hi{fill:var(--accent);opacity:.85}.viz-chart .sp.lo{fill:var(--alt);opacity:.85}
