@@ -131,4 +131,11 @@ assert(room.includes('DEFAULTS'), '화면이 기본값 사용');
 const startD = pointDistance(...DEFAULTS.distance).d;
 for (const { set } of APPLY[2].questions) assert.notEqual(startD, pointDistance(...set).d, '처음 거리와 질문 답이 다름');
 assert.notEqual(hypotenuse(...DEFAULTS.triples).c, hypotenuse(...APPLY[1].questions[0].set).c);
+// 처음 판별 결과가 어느 질문의 답(둔각·직각)과도 같지 않음
+for (const { set } of APPLY[0].questions) assert.notEqual(classify(...DEFAULTS.converse).kind, classify(...set).kind, '처음 판별과 질문 답이 다름');
+// 질문을 열 때마다 처음 값으로(←·탭 재진입 때 앞 문제의 답이 남지 않게), 격자에서 지금 문제의 짝은 가림
+assert(/function ask\([^)]*\) \{[\s\S]{0,200}setValues\(DEFAULTS\[key\(\)\]\)/.test(room), '질문마다 처음 값');
+assert(room.includes('hiddenPair()'), '질문 중 격자 가림');
+// 숫자 뒤에 받침 따라 바뀌는 조사를 바로 붙이지 않음('3를'·'2은' 같은 오류 방지)
+assert(!/\+ '(은|는|이|가|을|를|로|으로|와|과) /.test(room), '숫자 뒤 조사');
 console.log('Apply checked.');

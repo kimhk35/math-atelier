@@ -163,6 +163,10 @@
   cursor: grab;
   touch-action: none;
 }
+/* 좌표평면 위에서 손가락으로 끌 때 화면이 스크롤되지 않게(svg 자체에 걸어야 휴대폰 브라우저가 지킨다) */
+.apply-plane {
+  touch-action: none;
+}
 /* 수업 모드 */
 html[data-class-view='apply'] #workroom {
   position: fixed;
@@ -189,6 +193,13 @@ html[data-class-view='apply'] .apply-tabs {
 }
 html[data-class-view='apply'] .apply-panel {
   gap: 0.5rem;
+}
+/* 수업 모드: 질문 카드를 오른쪽 맨 위에 두어 격자판·입력칸이 길어도 질문과 확인 단추가 늘 보이게 */
+html[data-class-view='apply'] .apply-card {
+  order: -1;
+}
+html[data-class-view='apply'] .apply-lattice {
+  max-width: 22rem;
 }
 html[data-class-view='apply'] .apply-grid {
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);

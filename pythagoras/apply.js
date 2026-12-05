@@ -70,10 +70,14 @@ export function applyRoom(root, ctx, tabKey) {
       Object.assign(input, { type: 'number', min: 0.5, max: 20, step: 0.5, value: v });
       input.addEventListener('input', () => {
         const n = Number(input.value);
-        if (Number.isFinite(n) && n > 0) {
+        if (input.value !== '' && Number.isFinite(n) && n > 0) {
           values.converse[i] = Math.min(20, n);
           drawConverse();
         }
+      });
+      // 입력을 마치면 실제로 쓰인 값(20 넘음은 20, 0·음수·빈칸은 이전 값)을 칸에 다시 적는다
+      input.addEventListener('change', () => {
+        input.value = values.converse[i];
       });
       label.append(input);
       row.append(label);
@@ -94,8 +98,8 @@ export function applyRoom(root, ctx, tabKey) {
       drawing.replaceChildren(el('p', 'apply-big', '삼각형이 되지 않아요'));
       eq.textContent = fmt(r.a) + ' + ' + fmt(r.b) + ' = ' + fmt(r.a + r.b) + (r.a + r.b === r.c ? ' = ' : ' < ') + fmt(r.c);
       result.textContent =
-        '짧은 두 변의 합이 가장 긴 변보다 길어야 삼각형이 됩니다. ' +
-        fmt(r.a) + ' + ' + fmt(r.b) + '은 ' + fmt(r.c) + '보다 길지 않습니다.';
+        '짧은 두 변의 합이 가장 긴 변보다 길어야 삼각형이 됩니다. 지금은 두 변의 합(' +
+        fmt(r.a) + ' + ' + fmt(r.b) + ')이 가장 긴 변(' + fmt(r.c) + ')보다 길지 않습니다.';
       return;
     }
     drawing.replaceChildren(squares(r.a, r.b, r.degrees, { dark: dark() }));
@@ -103,7 +107,7 @@ export function applyRoom(root, ctx, tabKey) {
     eq.textContent =
       fmt(r.a) + '² + ' + fmt(r.b) + '² = ' + fmt(r.sum) + '  ' + sign + '  ' + fmt(r.cSq) + ' = ' + fmt(r.c) + '²';
     result.textContent =
-      (r.kind === 'right' ? '같아요. ' : r.kind === 'acute' ? 'a² + b²가 더 커요. ' : 'c²이 더 커요. ') +
+      (r.kind === 'right' ? '두 값이 같아요. ' : r.kind === 'acute' ? 'a² + b² 쪽이 더 커요. ' : 'c² 쪽이 더 커요. ') +
       KIND[r.kind] +
       '입니다. 가장 긴 변 ' + fmt(r.c) + '의 맞은편 각은 ' +
       (r.kind === 'right' ? '90°' : '약 ' + r.degrees.toFixed(1) + '°') + '입니다.';
@@ -139,13 +143,17 @@ export function applyRoom(root, ctx, tabKey) {
       if (!found.has(id)) found.set(id, new Set());
       found.get(id).add(h.times);
     }
+    const hide = hiddenPair();
+    const isHidden = (x, y) => hide && ((x === hide[0] && y === hide[1]) || (x === hide[1] && y === hide[0]));
     for (const c of cells) {
       const ca = Number(c.dataset.a),
         cb = Number(c.dataset.b);
-      const seen = [...found.entries()].some(([id, times]) => {
-        const [p, q] = id.split('·').map(Number);
-        return [...times].some((k) => (ca === p * k && cb === q * k) || (ca === q * k && cb === p * k));
-      });
+      const seen =
+        !isHidden(ca, cb) &&
+        [...found.entries()].some(([id, times]) => {
+          const [p, q] = id.split('·').map(Number);
+          return [...times].some((k) => (ca === p * k && cb === q * k) || (ca === q * k && cb === p * k));
+        });
       c.classList.toggle('is-whole', seen);
       c.setAttribute('aria-pressed', String(ca === a && cb === b));
       c.textContent = seen ? String(hypotenuse(ca, cb).c) : '';
@@ -154,12 +162,12 @@ export function applyRoom(root, ctx, tabKey) {
     eq.textContent = a + '² + ' + b + '² = ' + (a * a) + ' + ' + (b * b) + ' = ' + h.sq + (h.whole ? ' = ' + h.c + '²' : '');
     result.textContent = h.whole
       ? '빗변은 정수 ' + h.c + '입니다. ' + (h.times > 1 ? h.base.join('·') + '의 ' + h.times + '배입니다.' : '새로운 기본형입니다.')
-      : '빗변은 ' + rootText(h.sq) + '로 정수가 아닙니다.';
+      : '빗변은 ' + rootText(h.sq) + '입니다. 정수가 아닙니다.';
     const list = el('ul', 'apply-found');
     for (const [id, times] of found) {
       const [p, q, r] = id.split('·').map(Number);
       const more = [...times]
-        .filter((k) => k > 1)
+        .filter((k) => k > 1 && !isHidden(p * k, q * k))
         .sort((x, y) => x - y)
         .map((k) => [p * k, q * k, r * k].join('·') + '(' + k + '배)');
       list.append(el('li', '', id + (more.length ? ' → ' + more.join(', ') : '')));
@@ -191,6 +199,10 @@ export function applyRoom(root, ctx, tabKey) {
             drawDistance(false);
           }
         });
+        // 입력을 마치면 실제로 쓰인 값(−6~6 정수)을 칸에 다시 적는다
+        input.addEventListener('change', () => {
+          input.value = values.distance[k][j];
+        });
         label.append(input);
         row.append(label);
       });
@@ -201,7 +213,7 @@ export function applyRoom(root, ctx, tabKey) {
   function buildPlane() {
     const C = boardColors(dark());
     const size = O * 2;
-    plane = svgElement('svg', { viewBox: '0 0 ' + size + ' ' + size, role: 'img', 'aria-label': '좌표평면 위의 두 점' });
+    plane = svgElement('svg', { viewBox: '0 0 ' + size + ' ' + size, role: 'img', 'aria-label': '좌표평면 위의 두 점', class: 'apply-plane' });
     for (let i = -6; i <= 6; i++) {
       const [x0] = toSvg([i, 0]),
         [, y0] = toSvg([0, i]);
@@ -218,8 +230,12 @@ export function applyRoom(root, ctx, tabKey) {
     }
     layer = svgElement('g');
     plane.append(layer);
-    handles = [0, 1].map((k) => {
-      const h = svgElement('circle', { r: 11, fill: C.ink.label, stroke: C.ink.halo, 'stroke-width': 3, class: 'apply-handle' });
+    handles = [0, 1].flatMap((k) => {
+      // 보이는 점(반지름 11)과 손가락으로 잡기 쉬운 투명한 큰 원(반지름 26)
+      const dot = svgElement('circle', { r: 11, fill: C.ink.label, stroke: C.ink.halo, 'stroke-width': 3, 'pointer-events': 'none' });
+      const h = svgElement('circle', { r: 26, fill: 'transparent', class: 'apply-handle' });
+      dot.dataset.k = k;
+      h.dataset.k = k;
       h.addEventListener('pointerdown', (e) => {
         if (!e.isPrimary) return;
         e.preventDefault();
@@ -240,13 +256,15 @@ export function applyRoom(root, ctx, tabKey) {
           h.removeEventListener('pointermove', move);
           h.removeEventListener('pointerup', up);
           h.removeEventListener('pointercancel', up);
+          h.removeEventListener('lostpointercapture', up);
         };
         h.addEventListener('pointermove', move);
         h.addEventListener('pointerup', up);
         h.addEventListener('pointercancel', up);
+        h.addEventListener('lostpointercapture', up);
       });
-      plane.append(h);
-      return h;
+      plane.append(dot, h);
+      return [dot, h];
     });
     drawing.replaceChildren(plane);
   }
@@ -278,14 +296,14 @@ export function applyRoom(root, ctx, tabKey) {
       ),
     );
     layer.replaceChildren(...parts);
-    handles.forEach((h, k) => {
-      const [x, y] = toSvg(values.distance[k]);
+    handles.forEach((h) => {
+      const [x, y] = toSvg(values.distance[h.dataset.k]);
       h.setAttribute('cx', x);
       h.setAttribute('cy', y);
     });
     eq.textContent = '거리 = ' + d.text;
     result.textContent = d.sq
-      ? '가로 차 ' + d.dx + ', 세로 차 ' + d.dy + '를 두 직각변으로 하는 직각삼각형의 빗변이 두 점 사이의 거리입니다.'
+      ? '가로 차(' + d.dx + ')와 세로 차(' + d.dy + ')를 두 직각변으로 하는 직각삼각형의 빗변이 두 점 사이의 거리입니다.'
       : '두 점이 같아요. 거리는 0입니다.';
     if (syncInputs)
       controls.querySelectorAll('input').forEach((input) => {
@@ -311,11 +329,15 @@ export function applyRoom(root, ctx, tabKey) {
   }
   const nextLabel = () =>
     qi < APPLY[tab].questions.length - 1 ? '다음 문제 →' : tab < APPLY.length - 1 ? '다음 실험: ' + APPLY[tab + 1].title + ' →' : '처음 문제로';
+  // 질문을 열 때마다 그림을 처음 값으로 되돌린다(앞 문제·다른 탭에서 남은 값이 답을 미리 보여 주지 않게)
   function ask(n) {
     qi = n;
     guess = { phase: 'ask', pick: null, q: APPLY[tab].questions[qi].q };
+    setValues(DEFAULTS[key()]);
     renderCard();
   }
+  // 질문 중인 피타고라스 수 문제의 짝(격자·찾은 목록에서 가린다)
+  const hiddenPair = () => (key() === 'triples' && guess?.phase === 'ask' ? APPLY[tab].questions[qi].set : null);
   function pick(i) {
     if (guess.phase !== 'ask') return;
     guess = { ...guess, pick: i };
@@ -350,10 +372,7 @@ export function applyRoom(root, ctx, tabKey) {
     tabButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === tab)));
     root.dataset.applyTab = t.key;
     extra.replaceChildren();
-    if (t.key === 'converse') converseControls();
-    else if (t.key === 'triples') triplesControls();
-    else distanceControls();
-    draw();
+    if (t.key === 'triples') triplesControls();
     ask(0);
     replaceViewHash('#apply?tab=' + t.key);
   }

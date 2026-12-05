@@ -4,7 +4,7 @@ import { q } from './predict-questions.js';
 
 // 처음 열었을 때의 값(질문의 값과 겹치지 않게: 질문 화면에 답이 미리 보이지 않도록)
 export const DEFAULTS = {
-  converse: [3, 4, 5],
+  converse: [4, 5, 6], // 예각(질문 답인 둔각·직각과 겹치지 않게)
   triples: [3, 4],
   // 가로 차 5, 세로 차 2 → √29(질문의 답 5와 겹치지 않게)
   distance: [
@@ -17,7 +17,7 @@ export const APPLY = [
   {
     key: 'converse',
     title: '직각인지 판별',
-    intro: '세 변의 길이만 알면 직각삼각형인지 알 수 있을까요? 가장 긴 변을 c로 두고 a² + b²와 c²를 비교해 보세요.',
+    intro: '세 변의 길이만 알면 직각삼각형인지 알 수 있을까요? 가장 긴 변을 c로 두고 a² + b²의 값과 c²의 값을 비교해 보세요.',
     questions: [
       {
         q: q(
