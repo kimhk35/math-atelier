@@ -111,6 +111,7 @@ export function challengeRoom(root, ctx, record, params) {
   let tipAt = -1, // 실마리를 보여 준 자리(같은 자리에서 한 번 더 누르면 문장을 놓아 준다)
     classOn = false, // 수업 모드: 선생님 공개는 저장하지 않는다
     reasonOpen = false,
+    studentState = null, // 수업 모드에 들어가기 전 학생 화면
     alive = true;
   // 자리마다 실마리(틀렸을 때와 힌트에서 같이 쓴다)
   const tips = [
@@ -225,7 +226,11 @@ export function challengeRoom(root, ctx, record, params) {
   function giveHint() {
     if (state.outcome !== 'open') return;
     const pos = firstMismatch(state.picks);
-    if (pos < 0) return;
+    if (pos < 0) {
+      transient = '세 문장을 모두 놓았어요. 순서 확인을 눌러 보세요.';
+      renderOrder();
+      return;
+    }
     state.hints = (state.hints || 0) + 1;
     wrong = null;
     if (tipAt !== pos) {
@@ -272,7 +277,7 @@ export function challengeRoom(root, ctx, record, params) {
       reason.scrollIntoView({ block: 'start' });
       return;
     }
-    if (state.choice === null) {
+    if (state.choice !== question.answer) {
       state.choice = question.answer;
       renderReason();
       reasonFeedback.scrollIntoView({ block: 'nearest' });
@@ -302,7 +307,8 @@ export function challengeRoom(root, ctx, record, params) {
         classOn = false;
         if (!alive) return;
         // 학생 기록으로 되돌린다
-        state = progress.read(id) || newRound();
+        state = progress.read(id) || studentState || newRound();
+        studentState = null;
         wrong = null;
         transient = '';
         tipAt = -1;
@@ -312,6 +318,7 @@ export function challengeRoom(root, ctx, record, params) {
         classButton.focus({ preventScroll: true });
       },
     });
+    studentState = { ...state, picks: [...state.picks] };
     classOn = true;
     reasonOpen = false;
     // 같은 문장 묶음으로 처음부터(학생 기록은 그대로 둔다)
@@ -406,7 +413,7 @@ export function challengeRoom(root, ctx, record, params) {
     });
     feedback.textContent =
       state.outcome === 'ordered'
-        ? '세 문장이 도감의 순서와 일치합니다.' + (state.hints ? ' 힌트 ' + state.hints + '번 쓰고 완성했어요.' : '')
+        ? '세 문장이 도감의 순서와 일치합니다.' + (state.hints ? ' 힌트를 ' + state.hints + '번 쓰고 완성했습니다.' : '')
         : state.outcome === 'shown'
           ? classOn
             ? '함께 맞춘 해설 순서입니다.'
