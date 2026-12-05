@@ -139,7 +139,7 @@ edit('updates/index.html', (s) => {
   return insert(
     s,
     '<section class="day" id="pythagoras-lab">',
-    '<section class="day" id="euclid"><h2><time datetime="' + RELEASE.iso + '">' + RELEASE.ko + '</time> <small>유클리드 원론 증명 탐구실</small></h2><p>유클리드 원론 13권 465개 명제를 도형과 함께 한 단계씩 읽을 수 있습니다. 그리스어 원문과 히스의 영어 번역, 새 한국어 번역을 나란히 대조하고, 명제 연결 지도로 인용을 따라가 보세요. 증명 교실에서는 다음 문장을 가린 칠판 수업, 문장 잇기 1,383문제, 활동지 인쇄를 할 수 있습니다. 제1권 작도 문제 10개는 컴퍼스와 자로 직접 그려 보고, 뿌리 나무로 증명이 기대는 앞 명제를 공준까지 펼쳐 볼 수 있습니다. 읽은 명제와 별표는 이 기기에 남아 이어 읽기가 되고, 42개 명제에는 교과서 성취기준과 Atelier 실험 바로가기가 붙어 있습니다. 반대로 Atelier 실험 화면에서도 「원론에서 원문 읽기」로 건너갈 수 있습니다. 어두운 화면과 글자 크기는 Atelier와 같은 설정을 따릅니다. Atelier 검색창에서 「피타고라스」나 「I.47」을 치면 원론 명제도 함께 찾아 줍니다.</p><p><a class="an-more" href="/euclid/">유클리드 원론 증명 탐구실 열기</a></p></section><section class="day" id="pythagoras-lab">',
+    '<section class="day" id="euclid"><h2><time datetime="' + RELEASE.iso + '">' + RELEASE.ko + '</time> <small>유클리드 원론 증명 탐구실</small></h2><p>유클리드 원론 13권 465개 명제를 도형과 함께 한 단계씩 읽을 수 있습니다. 그리스어 원문과 히스의 영어 번역, 새 한국어 번역을 나란히 대조하고, 명제 연결 지도로 인용을 따라가 보세요. 증명 교실에서는 다음 문장을 가린 칠판 수업, 문장 잇기 1,383문제, 권마다 세 명제씩 39개 명제의 추론 문제 117개, 활동지 인쇄를 할 수 있습니다. 제1권 작도 문제 10개는 컴퍼스와 자로 직접 그려 보고, 뿌리 나무로 증명이 기대는 앞 명제를 공준까지 펼쳐 볼 수 있습니다. 읽은 명제와 별표는 이 기기에 남아 이어 읽기가 되고, 42개 명제에는 교과서 성취기준과 Atelier 실험 바로가기가 붙어 있습니다. 반대로 Atelier 실험 화면에서도 「원론에서 원문 읽기」로 건너갈 수 있습니다. 어두운 화면과 글자 크기는 Atelier와 같은 설정을 따릅니다. Atelier 검색창에서 「피타고라스」나 「I.47」을 치면 원론 명제도 함께 찾아 줍니다.</p><p><a class="an-more" href="/euclid/">유클리드 원론 증명 탐구실 열기</a></p></section><section class="day" id="pythagoras-lab">',
   );
 });
 
