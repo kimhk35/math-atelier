@@ -869,7 +869,7 @@ function route() {
     if (kind === 'stage' || kind === 'challenge') {
       const record = byId.get(first?.toUpperCase()) || byId.get('G33');
       const show = kind === 'stage' ? stageRoom : challengeRoom;
-      leaveRoom = show(room, { records, byId, statuses: STATUS }, record, p);
+      leaveRoom = show(room, { records, byId, statuses: STATUS, classMode }, record, p);
     } else if (kind === 'compare') {
       const other = byId.has(second?.toUpperCase()) ? second.toUpperCase() : 'G33';
       const right = other === left ? (left === 'G33' ? 'A1' : 'G33') : other;

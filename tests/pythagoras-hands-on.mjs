@@ -85,4 +85,12 @@ delete old.hints;
 assert(validateRound(old), '옛 기록');
 assert(!validateRound({ ...round, hints: -1 }));
 assert(!validateRound({ ...round, hints: 1.5 }));
+// 논증 도전 화면 연결(소스 검사)
+const ch = src('challenge.js');
+assert(ch.includes("classMode.enter('challenge'"), '논증 수업 모드');
+assert(ch.includes('힌트: 실마리 보기') && ch.includes('힌트: 문장 놓아 주기'), '힌트 두 단계');
+assert(/state\.picks = hintStep\(state\.picks\)/.test(ch), '힌트가 hintStep 사용');
+assert(/state\.hints\s*=\s*\(state\.hints \|\| 0\) \+ 1/.test(ch), '힌트 횟수 기록');
+assert(/function save\(\) \{\s*if \(classOn\) return;/.test(ch), '수업 모드 공개는 학생 기록에 저장하지 않음');
+assert(/challengeRoom[\s\S]{0,300}classMode/.test(lab) || /show\(room, \{[^}]*classMode/.test(lab), 'route 가 수업 모드를 넘김');
 console.log('Hands-on checked.');
