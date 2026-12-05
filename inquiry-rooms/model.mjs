@@ -867,3 +867,112 @@ export function achillesStages(d, v, ratio, k) {
   for (let i = 0; i < k; i++) { const dt = (pt - pa) / v; t += dt; pa = pt; pt += vt * dt; st.push({t, pa, pt, gap: pt - pa}); }
   return {stages: st, catchT: d / (v - vt), catchX: d * v / (v - vt)};
 }
+
+// ---- 역설 5d ----
+// 날아가는 화살: 위치 x(t) 와 시각 t0 에서 시간 간격 10^-j 의 평균 속도
+export const ARROW_MOTION = {uniform: {name: '고르게 날기 x = 10t', x: t => 10 * t, v: () => 10}, accel: {name: '점점 빨라지기 x = 5t²', x: t => 5 * t * t, v: t => 10 * t}};
+export function arrowRows(motion, t0, k) {
+  const M = ARROW_MOTION[motion], rows = [];
+  for (let j = 0; j <= k; j++) { const dt = 10 ** -j, dx = M.x(t0 + dt) - M.x(t0); rows.push({j, dt, dx, avg: dx / dt}); }
+  return {rows, v: M.v(t0), x0: M.x(t0)};
+}
+
+// 힐베르트 호텔: 손님 옮기기. event: one(1명) · k(k명) · bus(무한 버스 1대) · buses(무한 버스 무한 대)
+// 반환: 방 번호 → {kind:'old'|'new', bus, seat} (방 1..rooms 범위만)
+export const cantorPair = (b, s) => (b + s) * (b + s + 1) / 2 + s + 1; // (0,0)→1, 1부터 빈틈 없이
+export function hilbertRooms(event, k, rooms) {
+  const R = Array(rooms + 1).fill(null), put = (room, g) => { if (room >= 1 && room <= rooms) { if (R[room]) throw new Error('방 겹침 ' + room); R[room] = g; } };
+  for (let n = 1; n <= rooms; n++) {
+    if (event === 'one') put(n + 1, {kind: 'old', from: n});
+    else if (event === 'k') put(n + k, {kind: 'old', from: n});
+    else if (event === 'bus') put(2 * n, {kind: 'old', from: n});
+    else put(cantorPair(0, n - 1), {kind: 'old', from: n});
+  }
+  if (event === 'one') put(1, {kind: 'new', bus: 1, seat: 1});
+  else if (event === 'k') for (let s = 1; s <= k; s++) put(s, {kind: 'new', bus: 1, seat: s});
+  else if (event === 'bus') for (let s = 1; s <= rooms; s++) put(2 * s - 1, {kind: 'new', bus: 1, seat: s});
+  else for (let b = 1; b <= rooms; b++) for (let s = 1; s <= rooms; s++) { const r = cantorPair(b, s - 1); if (r > rooms) break; put(r, {kind: 'new', bus: b, seat: s}); }
+  return R;
+}
+
+// 갈릴레오: 1..N 안의 제곱수·짝수·세제곱수·소수 개수
+export function galileoCount(kind, N) {
+  if (kind === 'squares') return Math.floor(Math.sqrt(N + .5));
+  if (kind === 'cubes') { let c = Math.floor(Math.cbrt(N)); while ((c + 1) ** 3 <= N) c++; while (c ** 3 > N) c--; return c; }
+  if (kind === 'evens') return Math.floor(N / 2);
+  const s = new Uint8Array(N + 1); let c = 0;
+  for (let i = 2; i <= N; i++) if (!s[i]) { c++; for (let j = i * i; j <= N; j += i) s[j] = 1; }
+  return c;
+}
+export const GALILEO_F = {squares: n => n * n, cubes: n => n ** 3, evens: n => 2 * n};
+
+// 0.999…: 0.99…9(k개) 가 적어 낸 소수보다 커지는 가장 작은 k (적은 수가 1보다 작을 때). 문자열로 계산해 반올림 오차가 없다.
+export function pointNineBeat(text) {
+  const t = String(text).trim().replace(/^\+/, '');
+  if (!/^\d*\.?\d*$/.test(t) || !/\d/.test(t)) return {ok: false};
+  const [ip, fp = ''] = t.split('.');
+  if (/[1-9]/.test(ip)) return {ok: true, ge1: true};
+  const lead = fp.match(/^9*/)[0].length, frac = fp.replace(/0+$/, '');
+  return {ok: true, ge1: false, k: lead + 1, frac};
+}
+
+// 그란디 급수 1 − 1 + 1 − …: 부분합과 그 평균(체사로 합), 아벨 합 1/(1+x)
+export function grandi(n) {
+  const S = [], C = []; let s = 0, acc = 0;
+  for (let i = 0; i < n; i++) { s += i % 2 ? -1 : 1; S.push(s); acc += s; C.push(acc / (i + 1)); }
+  return {S, C};
+}
+
+// 리만 재배열: 1 − 1/2 + 1/3 − … 의 항을 목표값 쪽으로 욕심껏 다시 늘어놓기
+export function riemannGreedy(target, n) {
+  let p = 1, q = 2, s = 0; const S = [], used = {pos: 0, neg: 0}, terms = [];
+  for (let i = 0; i < n; i++) {
+    if (s <= target) { if (i < 16) terms.push(p); s += 1 / p; p += 2; used.pos++; } else { if (i < 16) terms.push(-q); s -= 1 / q; q += 2; used.neg++; }
+    S.push(s);
+  }
+  return {S, used, terms};
+}
+export function riemannPattern(a, b, blocks) { // 양수 a개, 음수 b개씩 번갈아
+  let p = 1, q = 2, s = 0; const S = [];
+  for (let k = 0; k < blocks; k++) { for (let i = 0; i < a; i++) { s += 1 / p; p += 2; S.push(s); } for (let i = 0; i < b; i++) { s -= 1 / q; q += 2; S.push(s); } }
+  return S;
+}
+export function altHarmonic(n) { const S = []; let s = 0; for (let k = 1; k <= n; k++) { s += (k % 2 ? 1 : -1) / k; S.push(s); } return S; }
+
+// 책 쌓기: 위에서 k번째 책은 아래 책보다 1/(2k) 더 내밀 수 있다. 맨 아래 책 기준 각 책의 오른쪽 끝 위치(책 길이 1).
+export function bookStack(n) {
+  const off = []; let x = 0; // 아래에서 위로: 맨 아래(n번째)는 탁자 끝에서 1/(2n)
+  for (let k = n; k >= 1; k--) { x += 1 / (2 * k); off.push(x); }
+  return {off, over: x};
+}
+export function booksFor(L) { let s = 0, n = 0; while (s <= L) { n++; s += 1 / (2 * n); } return n; }
+
+// 고무줄 위의 개미: 길이 L0, 1초에 s만큼 고르게 늘어남, 개미 속도 v. 간 비율 f(t) = (v/s) ln(1 + s t / L0)
+export function antRope(L0, s, v) {
+  if (s <= 0) return {T: L0 / v, frac: t => Math.min(1, v * t / L0)};
+  const T = (L0 / s) * Math.expm1(s / v);
+  return {T, frac: t => (v / s) * Math.log1p(s * t / L0)};
+}
+
+// 가브리엘의 나팔: y = 1/x (1 ≤ x ≤ a)를 돌린 모양. 부피 π(1 − 1/a), 겉넓이 2π∫ (1/x)√(1 + 1/x⁴) dx
+export function gabriel(a) {
+  const V = Math.PI * (1 - 1 / a), m = 2000, h = Math.log(a) / m; let A = 0; // x = e^u 로 바꿔 심프슨 적분
+  for (let i = 0; i <= m; i++) { const x = Math.exp(i * h), f = Math.sqrt(1 + x ** -4); A += (i === 0 || i === m ? 1 : i % 2 ? 4 : 2) * f; }
+  return {V, A: 2 * Math.PI * A * h / 3, lowA: 2 * Math.PI * Math.log(a)};
+}
+
+// 코흐 눈송이: n단계 꼭짓점(변 길이 1인 정삼각형에서 시작), 둘레와 넓이 비
+export function kochPoints(n) {
+  let P = [[0, 0], [.5, -Math.sqrt(3) / 2], [1, 0], [0, 0]];
+  for (let k = 0; k < n; k++) {
+    const Q = [];
+    for (let i = 0; i < P.length - 1; i++) {
+      const [x1, y1] = P[i], [x2, y2] = P[i + 1], dx = (x2 - x1) / 3, dy = (y2 - y1) / 3;
+      const a = [x1 + dx, y1 + dy], b = [x1 + 2 * dx, y1 + 2 * dy], c = [a[0] + dx * .5 + dy * Math.sqrt(3) / 2, a[1] + dy * .5 - dx * Math.sqrt(3) / 2];
+      Q.push(P[i], a, c, b);
+    }
+    Q.push(P.at(-1)); P = Q;
+  }
+  return P;
+}
+export const kochStats = n => ({sides: 3 * 4 ** n, perim: 3 * (4 / 3) ** n, area: 1 + (3 / 5) * (1 - (4 / 9) ** n)}); // 넓이는 처음 삼각형의 몇 배

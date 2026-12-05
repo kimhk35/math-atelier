@@ -105,3 +105,12 @@ input[type=text]{color:var(--ink);background:var(--paper);padding:.46rem .55rem;
 .viz-chart .mv.C{fill:var(--accent)}.viz-chart .mv.D{fill:var(--alt)}
 .viz-chart .trk{stroke:var(--line);stroke-width:3}.viz-chart .stg{fill:var(--sub);cursor:pointer}.viz-chart .ach{fill:var(--accent)}.viz-chart .tor{fill:var(--alt)}
 .tri td.drop{color:#d1343a;font-weight:800}html[data-theme=dark] .tri td.drop{color:#ff8a8a}
+/* 역설 5d */
+.viz-chart .film{fill:var(--tint);stroke:var(--line)}.viz-chart .shaft{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.viz-chart .room{fill:var(--paper);stroke:var(--line);cursor:pointer}.viz-chart .room.old{fill:var(--tint);stroke:var(--sub)}.viz-chart .room.new{fill:var(--accent);stroke:var(--accent)}.viz-chart .rn{fill:var(--sub);font-size:9px;pointer-events:none}
+.viz-chart .pair{stroke:var(--sub);stroke-width:1;opacity:.7}
+.viz-chart .tbl{fill:var(--sub);opacity:.5}.viz-chart .book{fill:var(--accent);opacity:.85;cursor:pointer}.viz-chart .book.b2{fill:var(--alt)}
+.viz-chart .rope{stroke:var(--sub);stroke-width:4;stroke-linecap:round}
+.viz-chart .horn{fill:color-mix(in srgb,var(--accent) 25%,var(--paper));stroke:var(--accent);stroke-width:1.5}.viz-chart .horn-end{fill:color-mix(in srgb,var(--accent) 45%,var(--paper));stroke:var(--accent);stroke-width:1.5}
+.viz-chart .koch{fill:color-mix(in srgb,var(--accent) 22%,var(--paper));stroke:var(--accent);stroke-width:1.2;stroke-linejoin:round}
+.viz-chart .rn.on{fill:#fff;opacity:.75}

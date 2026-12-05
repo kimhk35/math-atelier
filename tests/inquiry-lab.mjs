@@ -265,3 +265,21 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   const a = m.achillesStages(100, 10, 10, 30); assert.ok(Math.abs(a.catchT - 100 / 9) < 1e-12 && Math.abs(a.stages.at(-1).t - a.catchT) < 1e-9, '아킬레스 등비급수');
   console.log('inquiry lab: paradox 5c math passed');
 }
+
+// --- 역설 5d 수학 값 ---
+{
+  const m = model;
+  const ar = m.arrowRows('accel', 2, 6).rows; assert.ok(Math.abs(ar.at(-1).avg - 20) < 1e-4 && ar[0].avg === 25, '화살: 평균 속도 → 순간 속도 20');
+  for (const e of ['one', 'k', 'bus', 'buses']) { const R = m.hilbertRooms(e, 7, 300); assert.ok(R.slice(1).every(Boolean), '힐베르트 ' + e + ': 빈 방 없음'); }
+  { const R = m.hilbertRooms('buses', 1, 300), seen = new Set(); for (const g of R.slice(1)) seen.add(g.kind + g.bus + '.' + (g.seat ?? g.from)); assert.equal(seen.size, 300, '힐베르트: 한 방에 한 명'); }
+  assert.equal(m.galileoCount('squares', 1000000), 1000); assert.equal(m.galileoCount('cubes', 1000), 10); assert.equal(m.galileoCount('primes', 1000), 168);
+  assert.equal(m.pointNineBeat('0.9999995').k, 7); assert.equal(m.pointNineBeat('0.5').k, 1); assert.equal(m.pointNineBeat('0.999').k, 4); assert.ok(m.pointNineBeat('1.0').ge1); assert.ok(!m.pointNineBeat('abc').ok);
+  const gr = m.grandi(1000); assert.deepEqual(gr.S.slice(0, 4), [1, 0, 1, 0]); assert.ok(Math.abs(gr.C.at(-1) - .5) < 1e-9, '그란디 체사로 1/2');
+  assert.ok(Math.abs(m.riemannGreedy(1.5, 20000).S.at(-1) - 1.5) < 1e-3 && Math.abs(m.riemannGreedy(-1, 20000).S.at(-1) + 1) < 1e-3, '리만 재배열');
+  assert.ok(Math.abs(m.riemannPattern(1, 2, 5000).at(-1) - Math.log(2) / 2) < 1e-4 && Math.abs(m.altHarmonic(10000).at(-1) - Math.log(2)) < 1e-4);
+  assert.deepEqual([m.booksFor(1), m.booksFor(2), m.booksFor(3)], [4, 31, 227], '책 쌓기 4·31·227권'); assert.ok(Math.abs(m.bookStack(4).over - 25 / 24) < 1e-12);
+  const an = m.antRope(4, 4, 1); assert.ok(Math.abs(an.T - Math.expm1(4)) < 1e-9 && Math.abs(an.frac(an.T) - 1) < 1e-12, '고무줄 개미 e⁴−1초');
+  const gb = m.gabriel(1e6); assert.ok(Math.abs(gb.V - Math.PI * (1 - 1e-6)) < 1e-12 && gb.A > gb.lowA && gb.A < gb.lowA + 1, '가브리엘 나팔');
+  assert.equal(m.kochPoints(2).length, 49); assert.equal(m.kochStats(1).perim, 4); assert.ok(Math.abs(m.kochStats(40).area - 1.6) < 1e-9, '코흐 넓이 8/5');
+  console.log('inquiry lab: paradox 5d math passed');
+}
