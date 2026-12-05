@@ -150,10 +150,11 @@ export function inside(point, polygon) {
 }
 
 // 대신 놓아 줄 다음 조각: 안 놓은 조각 중 앞 번호부터, 제자리가 비었으면 제자리, 아니면 모양이 맞는 빈 자리
-export function nextPlacement(model, placed) {
+//   only: 이 조각의 자리만 찾는다(학생이 이미 고른 조각)
+export function nextPlacement(model, placed, only = '') {
   const used = new Set(placed.values());
   for (const p of model.parts) {
-    if (placed.has(p.label)) continue;
+    if (placed.has(p.label) || (only && p.label !== only)) continue;
     const fits = model.solutions.get(p.label);
     if (!used.has(p.label) && fits.get(p.label)?.length) return { piece: p.label, slot: p.label };
     const other = model.slots.find((s) => !used.has(s.key) && fits.get(s.key)?.length);

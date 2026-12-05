@@ -49,6 +49,21 @@ assert(swapped, '합동 조각이 있는 퍼즐');
   assert.equal(placed.size, swapped.m.parts.length);
 }
 
+// 고른 조각이 있으면 그 조각의 자리를 알려 줌
+{
+  const second = g16.parts[1].label;
+  assert.deepEqual(nextPlacement(g16, new Map(), second), { piece: second, slot: second });
+  assert.equal(nextPlacement(g16, new Map([[second, second]]), second), null, '이미 놓은 조각');
+}
+// 퍼즐 화면 연결(소스 검사)
+const src = (f) => fs.readFileSync(path.join(root, 'pythagoras', f), 'utf8');
+const room = src('puzzle-room.js'),
+  lab = src('lab.js');
+assert(room.includes("classMode.enter('puzzle'"), '퍼즐 수업 모드');
+assert(room.includes('nextPlacement(') && room.includes('squareNumbers('), '힌트와 완성 장면');
+assert(['단서: 어느 조각부터?', '단서: 들어갈 자리', '단서: 대신 놓기'].every((t) => room.includes(t)), '단서 3단계');
+assert(/puzzleRoom\([\s\S]{0,200}classMode/.test(lab), 'route 가 수업 모드를 넘김');
+
 // 2. 완성 장면의 세 변(가장 간단한 정수비)
 const sides = (id) => squareNumbers(byId.get(id).drawing.points);
 assert.deepEqual(sides('G16'), { a: 3, b: 4, c: 5, whole: true });

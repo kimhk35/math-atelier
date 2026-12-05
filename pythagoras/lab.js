@@ -880,6 +880,7 @@ function route() {
         byId,
         puzzleId(first?.toUpperCase()) || 'G16',
         p.get('mode') === 'turn' ? 'turn' : 'place',
+        { classMode },
       );
     } else if (kind === 'apply') {
       leaveRoom = applyRoom(room, { classMode, dark: boardDark }, p.get('tab'));
