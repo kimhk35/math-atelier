@@ -195,6 +195,10 @@ assert(!hasMark(at('G231', 1, 0)) && hasMark(at('G231', 1, 1)), 'G231 직각 표
 assert(!at('G46', 1, 0).some((s) => s.dashed) && at('G46', 1, 1).some((s) => s.dashed), 'G46 목표 점선은 끝에만');
 const textOf = (shapes) => shapes.filter((s) => s.kind === 'text').map((s) => s.text);
 assert(!textOf(at('A18', 1, 0)).includes('D') && textOf(at('A18', 1, 1)).includes('D'), 'A18 점 D 이름은 끝에만');
+// 끝에 나타나는 점 이름은 원래 점 이름과 같은 모양(작은 명조체, 점에서 살짝 떨어뜨림)
+const late = at('A18', 1, 1).find((s) => s.kind === 'text' && s.text === 'D');
+assert(late.point && Array.isArray(late.offset), '점 이름 표시');
+assert(/if \(shape\.point\)/.test(src('stage-geometry.js')) && /'font-size': 13\.2/.test(src('stage-geometry.js')), '점 이름 글자 모양');
 assert(!textOf(at('G33', 0, 0)).includes('M') && textOf(at('G33', 0, 1)).includes('M'), 'G33 M·L 이름은 끝에만');
 const stage = src('stage-geometry.js');
 assert(/id === 'A18' && n === 1/.test(stage), 'A18 2단계 시작 그림에서 D 지우기');

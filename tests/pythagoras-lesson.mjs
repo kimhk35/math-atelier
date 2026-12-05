@@ -112,4 +112,23 @@ assert.equal(r.state, s, '끝에서 → 는 그대로');
 assert.deepEqual(lessonPrev({ scene: 6, beat: 2, phase: 'done', pick: 1 }), lessonStart(6));
 assert.deepEqual(lessonPrev(lessonStart(6)), lessonStart(5));
 assert.deepEqual(lessonPrev(lessonStart(0)), lessonStart(0));
+// 4. 수업 화면 연결(소스 검사: 화면 파일은 실제 문서 없이 불러올 수 없음)
+const src = (f) => readFileSync(new URL('../pythagoras/' + f, import.meta.url), 'utf8');
+const lab = src('lab.js'),
+  html = src('index.html'),
+  room = src('lesson.js');
+assert(/kind === 'lesson'/.test(lab), 'route 에 수업 갈래');
+assert(lab.indexOf('leaveRoom();') < lab.indexOf('classMode.exit();', lab.indexOf('function route')), '화면을 떠날 때 수업 화면을 먼저 정리');
+assert((html.match(/class="[^"]*lesson-start/g) || []).length >= 2, '오늘 수업 단추 두 곳');
+assert(html.includes('id="lesson"') && html.includes('href="/pythagoras/lesson.css"'), '수업 화면 자리와 스타일');
+assert(room.includes("classMode.enter('lesson'"), '수업 모드로 시작');
+assert(room.includes('replaceViewHash('), '장면을 넘기면 주소만 바꿈');
+assert(/stop\(\)/.test(room), '돌던 장면 멈춤');
+assert(room.includes('predictCard('), '공용 질문 카드');
+assert(room.includes('dialog[open]') && room.includes('choiceKey('), '1·2·3 키');
+assert(/removeEventListener\('keydown'/.test(room), '나갈 때 키 처리 해제');
+assert(room.includes('location.hash.startsWith') , '스스로 나갈 때만 첫 화면으로');
+// 5. 오프라인 저장 목록이 폴더의 화면 파일을 모두 담는다(손으로 적은 목록은 새 파일을 빠뜨림)
+const integrate = readFileSync(new URL('../integrate-pythagoras.cjs', import.meta.url), 'utf8');
+assert(/readdirSync\(folder\)/.test(integrate) && /\\\.\(js\|css\|svg\)\$/.test(integrate), '오프라인 목록 자동');
 console.log('Lesson checked.');

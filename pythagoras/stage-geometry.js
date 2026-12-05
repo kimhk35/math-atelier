@@ -25,7 +25,8 @@ const legRoles = (p, R, X, Y) =>
   distance(p[R], p[X]) <= distance(p[R], p[Y]) ? { [X]: 'a', [Y]: 'b' } : { [X]: 'b', [Y]: 'a' };
 const line = (pts, ink = 0) => ({ kind: 'polyline', pts, ink });
 // 장면이 끝날 때 나타나는 점 이름(질문 화면에서 답을 미리 보여 주지 않게)
-const nameAt = (at, text) => ({ kind: 'text', pts: [at], text, light: true });
+// offset: 화면 단위로 점에서 떨어뜨릴 거리 [가로, 세로]
+const nameAt = (at, text, offset = [0, -14]) => ({ kind: 'text', pts: [at], text, point: true, offset });
 const outline = (p, names, ink) => line(points(p, names + names[0]), ink);
 
 function turn(point, pivot, angle) {
@@ -210,7 +211,7 @@ function altitudeFrame(p, scene, t) {
 function euclidFrame(p, scene, t) {
   const leg = legRoles(p, 'H', 'A', 'B');
   if (scene === 0)
-    return [line([p.H, between(p.H, p.L, t)]), ...(t >= 0.97 ? [nameAt(p.M, 'M'), nameAt(p.L, 'L')] : [])];
+    return [line([p.H, between(p.H, p.L, t)]), ...(t >= 0.97 ? [nameAt(p.M, 'M', [-11, 13]), nameAt(p.L, 'L', [0, 14])] : [])];
   if (scene === 1)
     return [
       face(
@@ -549,6 +550,25 @@ function paint(panel, map, shapes, dark = true) {
           'font-weight': '700',
           'font-size': 16,
           class: 'scene-note',
+        },
+        shape.text,
+      );
+    // 장면 끝에 나타나는 점 이름: 원래 그림의 점 이름과 같은 모양
+    if (shape.point)
+      return svgElement(
+        'text',
+        {
+          x: mapped[0][0] + shape.offset[0],
+          y: mapped[0][1] + shape.offset[1],
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          'font-size': 13.2,
+          'font-family': 'Georgia, serif',
+          'font-weight': 650,
+          fill: ink.label,
+          stroke: ink.halo,
+          'stroke-width': 3,
+          'paint-order': 'stroke',
         },
         shape.text,
       );

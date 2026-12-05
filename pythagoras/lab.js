@@ -1,4 +1,5 @@
 import { predictCard } from './predict-card.js';
+import { lessonRoom } from './lesson.js';
 import {
   geometry,
   squares,
@@ -830,17 +831,34 @@ function showReader(r, initialStep) {
 }
 function route() {
   if (!loaded) return;
-  classMode.exit();
-  setMoving(false);
-  const [hash, params = ''] = location.hash.slice(1).split('?'),
-    p = new URLSearchParams(params);
+  // 수업 화면 등 열린 방을 먼저 정리한 뒤 수업 모드를 끈다(수업 화면이 첫 화면으로 되돌리지 않게)
   if (leaveRoom) {
     leaveRoom();
     leaveRoom = null;
   }
+  classMode.exit();
+  setMoving(false);
+  const [hash, params = ''] = location.hash.slice(1).split('?'),
+    p = new URLSearchParams(params);
   const room = $('workroom');
   room.hidden = true;
+  const lesson = $('lesson');
+  lesson.hidden = true;
+  lesson.replaceChildren();
   const [kind, first, second] = hash.split('/');
+  if (kind === 'lesson') {
+    $('overview').hidden = true;
+    $('reader').hidden = true;
+    readerRecord = null;
+    lesson.hidden = false;
+    leaveRoom = lessonRoom(
+      lesson,
+      { byId, classMode, dark: boardDark, reduce: reduceMotion },
+      (Number(p.get('s')) || 1) - 1,
+    );
+    window.scrollTo(0, 0);
+    return;
+  }
   if (['compare', 'puzzle', 'notes', 'stage', 'challenge'].includes(kind)) {
     $('overview').hidden = true;
     $('reader').hidden = true;
