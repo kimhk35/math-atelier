@@ -2,7 +2,7 @@
 // 장면을 틀기 전에 묻고, 장면이 끝나면 정답과 해설을 보여 준다.
 // 문장을 고칠 때는 이 파일만 바꾸면 된다.
 //   q(질문, [정답, 정답 해설], [[오답, 왜 아닌지], [오답, 왜 아닌지]], 정답 자리 0·1·2)
-function q(ask, [right, because], wrongs, slot) {
+export function q(ask, [right, because], wrongs, slot) {
   const choices = wrongs.map(([text, why]) => ({ text, why }));
   choices.splice(slot, 0, { text: right, why: '' });
   return { ask, choices, answer: slot, because };
