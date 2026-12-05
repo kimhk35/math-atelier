@@ -179,3 +179,23 @@ console.log('inquiry lab: ' + ready.length + ' topics passed');
   assert.deepEqual(m.perfectPowers(50), [4, 8, 9, 16, 25, 27, 32, 36, 49]); assert.deepEqual(m.powerForm(64), [2, 6]); assert.deepEqual(m.powerForm(12), [12, 1]);
   console.log('inquiry lab: batch 4 math passed');
 }
+// --- 난제 5묶음 수학 값 ---
+{
+  const m = model;
+  const kb = m.eulerPath(4, [[0, 2], [0, 2], [1, 2], [1, 2], [0, 3], [1, 3], [2, 3]]); assert.equal(kb.path, null); assert.equal(kb.odd.length, 4);
+  const house = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [2, 4], [3, 4]], hp = m.eulerPath(5, house);
+  assert.equal(hp.order.length, 8); assert.equal(new Set(hp.order).size, 8); for (let s = 0; s < 8; s++) { const [a, b] = house[hp.order[s]]; assert.ok((a === hp.path[s] && b === hp.path[s + 1]) || (b === hp.path[s] && a === hp.path[s + 1])); }
+  assert.equal(m.eulerPath(4, [[0, 1], [2, 3]]).path, null);
+  assert.deepEqual(Array.from({length: 30}, (_, i) => i + 3).filter(m.constructibleNgon), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32]);
+  assert.equal(m.pythTriples(100).length, 52);
+  const pc = m.pythColoring(1000, seededRandom(1)); assert.equal(pc.bad.length, 0); assert.ok(pc.triples.every(([a, b, c]) => !(pc.colors[a] === pc.colors[b] && pc.colors[b] === pc.colors[c])));
+  assert.deepEqual(m.powerSums(5, 4, 150), [[27, 84, 110, 133, 144]]); assert.deepEqual(m.powerSums(3, 3, 6), [[3, 4, 5, 6]]); assert.equal(m.powerSums(4, 3, 150).length, 0);
+  const {lam, mu} = m.liouvilleMobius(100000); let L = 0, M = 0, maxL = -Infinity; for (let n = 1; n <= 100000; n++) { L += lam[n]; M += mu[n]; if (n >= 2) maxL = Math.max(maxL, L); if (n === 10) assert.equal(L, 0); if (n === 10) assert.equal(M, -1); if (n === 100) assert.equal(M, 1); }
+  assert.equal(maxL, 0);
+  const r = seededRandom(5); for (let t = 0; t < 5; t++) { const pts = Array.from({length: 8}, () => [r() * 100, r() * 60]); const opt = m.tourLength(pts, m.heldKarp(pts)); assert.ok(opt <= m.tourLength(pts, m.twoOpt(pts, m.nearestTour(pts))) + 1e-9); assert.equal(new Set(m.heldKarp(pts)).size, 8); }
+  const lows = new Set(); for (let n = 1; n <= 3000; n++) { const o = m.cousinOrbit(3, -1, n); lows.add(o.end === 'cycle' ? o.low : o.end); } assert.deepEqual([...lows].sort((a, b) => a - b), [1, 5, 17]);
+  assert.equal(m.cousinOrbit(5, 1, 13).low, 13); assert.equal(m.cousinOrbit(5, 1, 7).end, 'big'); assert.equal(m.cousinOrbit(3, 1, 27).end, 'one');
+  assert.deepEqual(Array.from({length: 7}, (_, i) => m.smallestFactor(m.primorial(i + 1) + 1n)), [3n, 7n, 31n, 211n, 2311n, 59n, 19n]);
+  assert.deepEqual(m.euclidMullin(10), [2n, 3n, 7n, 43n, 13n, 53n, 5n, 6221671n, 38709183810571n, 139n]);
+  console.log('inquiry lab: batch 5 math passed');
+}

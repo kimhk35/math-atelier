@@ -481,3 +481,109 @@ export function randomPack(W, H, tries, random) { const out = []; for (let t = 0
 export function perfectPowers(N) { const s = new Set(); for (let a = 2; a * a <= N; a++) for (let v = a * a; v <= N; v *= a) s.add(v); return [...s].sort((x, y) => x - y); }
 // 거듭제곱 꼴로 나타내기(가장 큰 지수)
 export function powerForm(v) { for (let b = Math.floor(Math.log2(v)); b >= 2; b--) { const a = Math.round(v ** (1 / b)); for (const c of [a - 1, a, a + 1]) if (c >= 2 && c ** b === v) return [c, b]; } return [v, 1]; }
+
+// ---- 난제 5묶음 ----
+// 오일러 길: 모든 다리를 한 번씩 건너는 길(여러 겹 다리 허용). 없으면 path = null
+export function eulerPath(nv, edges) {
+  const deg = new Array(nv).fill(0); for (const [a, b] of edges) { deg[a]++; deg[b]++; }
+  const odd = deg.map((d, i) => d % 2 ? i : -1).filter(i => i >= 0);
+  const used = deg.map(d => d > 0);
+  const seen = new Set(), start0 = used.indexOf(true);
+  if (start0 >= 0) { const stack = [start0]; seen.add(start0); while (stack.length) { const v = stack.pop(); for (const [a, b] of edges) { const u = a === v ? b : b === v ? a : -1; if (u >= 0 && !seen.has(u)) { seen.add(u); stack.push(u); } } } }
+  const connected = used.every((u, i) => !u || seen.has(i));
+  if (!edges.length || !connected || (odd.length !== 0 && odd.length !== 2)) return {deg, odd, connected, path: null, order: null};
+  const left = edges.map(() => true), start = odd.length ? odd[0] : start0;
+  const stack = [[start, -1]], path = [], order = [];
+  while (stack.length) {
+    const [v] = stack.at(-1);
+    const i = edges.findIndex(([a, b], k) => left[k] && (a === v || b === v));
+    if (i < 0) { const [w, e] = stack.pop(); path.push(w); if (e >= 0) order.push(e); }
+    else { left[i] = false; const [a, b] = edges[i]; stack.push([a === v ? b : a, i]); }
+  }
+  return {deg, odd, connected, path: path.reverse(), order: order.reverse()};
+}
+// 자와 컴퍼스로 그릴 수 있는 정n각형(가우스–방첼): n = 2^k × 서로 다른 페르마 소수들의 곱
+export function constructibleNgon(n) { while (n % 2 === 0) n /= 2; for (const p of [3, 5, 17, 257, 65537]) if (n % p === 0) { n /= p; if (n % p === 0) return false; } return n === 1; }
+// c ≤ N인 피타고라스 세 수 (a < b < c)
+export function pythTriples(N) { const out = []; for (let a = 1; a < N; a++) for (let b = a + 1; b < N; b++) { const c2 = a * a + b * b, c = Math.round(Math.sqrt(c2)); if (c > N) break; if (c * c === c2) out.push([a, b, c]); } return out; }
+// 1~N을 두 색으로 칠해 한 색 세 수를 없애기(무작위 지역 탐색). colors[v]는 0/1
+export function pythColoring(N, random, maxFlips = 200000) {
+  const T = pythTriples(N), col = new Int8Array(N + 1), by = Array.from({length: N + 1}, () => []);
+  T.forEach((t, i) => t.forEach(v => by[v].push(i)));
+  for (let v = 1; v <= N; v++) col[v] = random() < 0.5 ? 1 : 0;
+  const mono = i => { const [a, b, c] = T[i]; return col[a] === col[b] && col[b] === col[c]; };
+  const bad = new Set(); T.forEach((_, i) => { if (mono(i)) bad.add(i); });
+  let flips = 0;
+  while (bad.size && flips < maxFlips) {
+    const list = [...bad], t = T[list[Math.floor(random() * list.length)]];
+    let pick = t[0], best = Infinity;
+    for (const v of t) { col[v] ^= 1; const s = by[v].filter(mono).length; col[v] ^= 1; if (s < best || (s === best && random() < 0.5)) { best = s; pick = v; } }
+    if (random() < 0.15) pick = t[Math.floor(random() * 3)];
+    col[pick] ^= 1; flips++;
+    for (const i of by[pick]) { if (mono(i)) bad.add(i); else bad.delete(i); }
+  }
+  return {triples: T, colors: col, bad: [...bad].map(i => T[i]), flips};
+}
+// a₁ᵖ + … + a_(k)ᵖ = eᵖ 찾기(k = 3 또는 4, 항은 작은 것부터)
+export function powerSums(p, k, N) {
+  const P = Array.from({length: N + 1}, (_, i) => i ** p), pairs = new Map(), out = [];
+  for (let a = 1; a <= N; a++) for (let b = a; b <= N; b++) { const s = P[a] + P[b]; if (s > P[N]) break; if (!pairs.has(s)) pairs.set(s, []); pairs.get(s).push([a, b]); }
+  for (let e = 2; e <= N; e++) {
+    if (k === 3) { for (let c = 1; c < e; c++) for (const [a, b] of pairs.get(P[e] - P[c]) || []) if (b <= c) out.push([a, b, c, e]); }
+    else for (let c = 1; c < e; c++) for (let d = c; d < e; d++) { const r = P[e] - P[c] - P[d]; if (r < 2) break; for (const [a, b] of pairs.get(r) || []) if (b <= c) out.push([a, b, c, d, e]); }
+  }
+  return out;
+}
+// 리우빌 λ(n)과 뫼비우스 μ(n) (1..N), 선형 체
+export function liouvilleMobius(N) {
+  const lam = new Int8Array(N + 1), mu = new Int8Array(N + 1), comp = new Uint8Array(N + 1), primes = [];
+  lam[1] = 1; mu[1] = 1;
+  for (let i = 2; i <= N; i++) {
+    if (!comp[i]) { primes.push(i); lam[i] = -1; mu[i] = -1; }
+    for (const p of primes) { const m = i * p; if (m > N) break; comp[m] = 1; lam[m] = -lam[i]; if (i % p === 0) { mu[m] = 0; break; } mu[m] = -mu[i]; }
+  }
+  return {lam, mu};
+}
+// 외판원: 경로 길이, 모든 경우를 따지는 정확한 방법(헬드–카프, 12곳 이하), 가까운 곳부터, 2-opt 고치기
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+export const tourLength = (pts, order) => order.reduce((s, v, i) => s + dist(pts[v], pts[order[(i + 1) % order.length]]), 0);
+export function heldKarp(pts) {
+  const n = pts.length; if (n <= 3) return pts.map((_, i) => i);
+  const FULL = 1 << (n - 1), dp = new Float64Array(FULL * n).fill(Infinity), par = new Int8Array(FULL * n).fill(-1);
+  for (let j = 1; j < n; j++) dp[(1 << (j - 1)) * n + j] = dist(pts[0], pts[j]);
+  for (let S = 1; S < FULL; S++) for (let j = 1; j < n; j++) {
+    const bj = 1 << (j - 1); if (!(S & bj)) continue; const cur = dp[S * n + j]; if (cur === Infinity) continue;
+    for (let k = 1; k < n; k++) { const bk = 1 << (k - 1); if (S & bk) continue; const T = S | bk, v = cur + dist(pts[j], pts[k]); if (v < dp[T * n + k]) { dp[T * n + k] = v; par[T * n + k] = j; } }
+  }
+  let best = Infinity, last = 1; for (let j = 1; j < n; j++) { const v = dp[(FULL - 1) * n + j] + dist(pts[j], pts[0]); if (v < best) { best = v; last = j; } }
+  const order = []; let S = FULL - 1, j = last; while (j > 0) { order.push(j); const pj = par[S * n + j]; S &= ~(1 << (j - 1)); j = pj; }
+  return [0, ...order.reverse()];
+}
+export function nearestTour(pts) { const left = new Set(pts.map((_, i) => i)), order = [0]; left.delete(0); while (left.size) { const v = order.at(-1); let best = -1, bd = Infinity; for (const u of left) { const d = dist(pts[v], pts[u]); if (d < bd) { bd = d; best = u; } } order.push(best); left.delete(best); } return order; }
+export function twoOpt(pts, order) {
+  const o = order.slice(), n = o.length; let better = true, rounds = 0;
+  while (better && rounds++ < 50) { better = false; for (let i = 0; i < n - 1; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const a = pts[o[i]], b = pts[o[i + 1]], c = pts[o[j]], d = pts[o[(j + 1) % n]]; if (dist(a, c) + dist(b, d) < dist(a, b) + dist(c, d) - 1e-9) { o.splice(i + 1, j - i, ...o.slice(i + 1, j + 1).reverse()); better = true; } } }
+  return o;
+}
+// 콜라츠의 사촌 규칙: 짝수는 2로 나누고, 홀수는 a·n + b
+export const COUSIN_CAP = 1e14;
+export function cousinOrbit(a, b, n, limit = 1000) {
+  const values = [n], seen = new Map([[n, 0]]); let x = n;
+  for (let k = 0; k < limit; k++) {
+    if (x === 1 && a === 3 && b === 1) return {values, end: 'one'};
+    x = x % 2 === 0 ? x / 2 : a * x + b;
+    if (x > COUSIN_CAP) { values.push(x); return {values, end: 'big'}; }
+    if (seen.has(x)) { values.push(x); const cyc = values.slice(seen.get(x), -1); return {values, end: 'cycle', cycle: cyc, low: Math.min(...cyc)}; }
+    seen.set(x, values.length); values.push(x);
+  }
+  return {values, end: 'limit'};
+}
+// 가장 작은 소인수(작은 수로 나눠 보고, 못 찾으면 밀러–라빈으로 소수인지 확인). 모르면 null
+export function smallestFactor(N, trial = 200000) {
+  if (N < 4n) return N;
+  for (let q = 2; q <= trial; q += q === 2 ? 1 : 2) { const Q = BigInt(q); if (Q * Q > N) return N; if (N % Q === 0n) return Q; }
+  return isProbablePrime(N) ? N : null;
+}
+export function primorial(k) { let p = 1n; for (const q of primesUpTo(Math.max(2, Math.ceil(k * (Math.log(k + 2) + Math.log(Math.log(k + 2)) + 3)))).slice(0, k)) p *= BigInt(q); return p; }
+// 유클리드–멀린 수열: 지금까지 곱 + 1의 가장 작은 소인수
+export function euclidMullin(count, trial = 200000) { const out = []; let prod = 1n; while (out.length < count) { const f = smallestFactor(prod + 1n, trial); if (f == null) break; out.push(f); prod *= f; } return out; }
