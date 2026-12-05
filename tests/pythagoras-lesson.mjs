@@ -128,6 +128,11 @@ assert(room.includes('predictCard('), '공용 질문 카드');
 assert(room.includes('dialog[open]') && room.includes('choiceKey('), '1·2·3 키');
 assert(/removeEventListener\('keydown'/.test(room), '나갈 때 키 처리 해제');
 assert(room.includes('location.hash.startsWith') , '스스로 나갈 때만 첫 화면으로');
+// 최종 검토 반영: 두 증명 비교 질문 중에는 '넓이 그대로' 표시를 지운다(확인 뒤에만)
+const compareBody = room.slice(room.indexOf("s.kind === 'compare'"), room.indexOf("s.kind === 'quiz'"));
+assert(/state\.phase !== 'done'/.test(compareBody) && compareBody.includes('.scene-note'), '비교 질문 중 답 표시 지우기');
+// 진행 점을 누른 뒤에는 제목으로 초점을 옮긴다(점에 남으면 Space 가 그 점을 다시 눌러 장면이 처음으로)
+assert(/go\(lessonStart\(i\), true\)/.test(room), '점 누르면 제목에 초점');
 // 5. 오프라인 저장 목록이 폴더의 화면 파일을 모두 담는다(손으로 적은 목록은 새 파일을 빠뜨림)
 // (배포용 스크립트는 저장소에만 있다. 전체 코드 zip 에는 없으므로 있을 때만 본다)
 const integrateFile = new URL('../integrate-pythagoras.cjs', import.meta.url);

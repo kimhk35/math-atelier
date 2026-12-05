@@ -23,7 +23,7 @@ export function lessonRoom(root, ctx, n) {
   const dots = el('ol', 'lesson-dots');
   dots.setAttribute('aria-label', '수업 장면');
   const dotButtons = LESSON.map((s, i) => {
-    const b = button(String(i + 1), () => go(lessonStart(i)), 'lesson-dot');
+    const b = button(String(i + 1), () => go(lessonStart(i), true), 'lesson-dot');
     b.setAttribute('aria-label', i + 1 + '. ' + s.title);
     const li = el('li');
     li.append(b);
@@ -86,6 +86,8 @@ export function lessonRoom(root, ctx, n) {
         const c = sceneController(half, record, 2, { reduce: true, dark: ctx.dark() });
         c.play();
         scenes.push(c);
+        // 질문 중에는 '넓이 그대로' 표시가 답을 알려 주므로 지우고, 확인 뒤에만 보인다
+        if (state.phase !== 'done') half.querySelectorAll('.scene-note').forEach((n) => n.remove());
         const wrap = el('figure', 'lesson-pair-item');
         wrap.append(half, el('figcaption', '', id === 'G253' ? '구고도' : '유클리드'));
         return wrap;
@@ -139,13 +141,14 @@ export function lessonRoom(root, ctx, n) {
     document.title = '오늘 수업: ' + s.title + ' | 피타고라스 정리 탐구실';
     replaceViewHash('#lesson?s=' + (state.scene + 1));
   }
-  function go(next) {
+  // focus: 진행 점을 눌렀을 때처럼 초점을 제목으로 옮겨야 할 때(점에 남으면 Space 가 그 점을 다시 누름)
+  function go(next, focus = false) {
     const moved = next.scene !== state.scene;
     state = next;
     renderTop();
     drawBoard();
     renderCard();
-    if (moved) title.focus({ preventScroll: true });
+    if (moved || focus) title.focus({ preventScroll: true });
   }
   function next() {
     const r = lessonNext(state);
