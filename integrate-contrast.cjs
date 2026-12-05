@@ -30,7 +30,8 @@ fs.copyFileSync(path.join('contrast', 'atelier-contrast.css'), pub('atelier-ui/c
 fs.copyFileSync(path.join('contrast', 'subsite-contrast.css'), pub('atelier-ui/subsite-contrast.css'));
 
 // 2) Atelier 본 화면: 맨 마지막 스타일 뒤에 붙인다
-edit('index.html', (t) => insert(t, '</head>', link('/atelier-ui/contrast.css') + '</head>', 'index.html'));
+fs.copyFileSync(path.join('contrast', 'svg-text-contrast.js'), pub('atelier-ui/svg-text-contrast.js'));
+edit('index.html', (t) => insert(t, '</head>', link('/atelier-ui/contrast.css') + `<script defer src="/atelier-ui/svg-text-contrast.js?v=${version}"></script></head>`, 'index.html'));
 
 // 3) 탐구 꾸러미(3곳)·고등 수학
 for (const f of ['exploration-pack/index.html', 'exploration-pack/classroom/index.html', 'exploration-pack/denominator/index.html', 'advanced-math/index.html']) {
@@ -77,9 +78,23 @@ edit('cube-lab/index.html', (t) =>
   insert(
     t,
     '</body>',
-    `<style>html:not(.dark){--muted:#5c6a63}.tab,footer,.empty,.stage-tag,#face-count small,.intro-note>span,.segmented button{color:var(--muted)!important}.net-face h3{color:#4c5c50}footer .brand-footer{color:#3f5f49!important}html.dark .drag-mode,html.dark .segmented,html.dark .history{background:#1a302b;border-color:var(--line)}html.dark .drag-mode button,html.dark .segmented button{color:var(--muted)!important}html.dark .drag-mode button.active,html.dark .segmented button.active{background:#24433b;color:#eef6f1!important}html.dark .stage-steps li.done{color:#9fe0c4}html.dark .net-face{background:#1a302b;border-color:var(--line)}html.dark .net-face h3{color:var(--muted)}html.dark footer .brand-footer{color:#9fd3b5!important}</style><script>(()=>{const apply=()=>{let t=null;try{t=localStorage.getItem('mckay-theme')}catch{}const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(window.CubeLabAPI&&CubeLabAPI.theme)CubeLabAPI.theme(d);else document.documentElement.classList.toggle('dark',d)};apply();addEventListener('storage',e=>{if(e.key==='mckay-theme')apply()})})();</script></body>`,
+    `<style>html:not(.dark){--muted:#5c6a63}.tab,footer,.empty,.stage-tag,#face-count small,.intro-note>span,.segmented button{color:var(--muted)!important}.net-face h3{color:#4c5c50}footer .brand-footer{color:#3f5f49!important}html.dark .drag-mode,html.dark .segmented,html.dark .history{background:#1a302b;border-color:var(--line)}html.dark .drag-mode button,html.dark .segmented button{color:var(--muted)!important}html.dark .drag-mode button.active,html.dark .segmented button.active{background:#24433b;color:#eef6f1!important}html.dark .stage-steps li.done{color:#9fe0c4}html.dark .net-face{background:#1a302b;border-color:var(--line)}html.dark .net-face h3{color:var(--muted)}html.dark footer .brand-footer{color:#9fd3b5!important}html.dark #viewport{background:radial-gradient(circle at 50% 50%,#2b4842 0%,#1d3531 56%,#162a26 100%)}</style><script>(()=>{const apply=()=>{let t=null;try{t=localStorage.getItem('mckay-theme')}catch{}const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(window.CubeLabAPI&&CubeLabAPI.theme)CubeLabAPI.theme(d);else document.documentElement.classList.toggle('dark',d)};apply();addEventListener('storage',e=>{if(e.key==='mckay-theme')apply()})})();</script></body>`,
     'cube-lab/index.html',
   ),
 );
 
-console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab.');
+// 7) 밝은/어두운 단추 이름 통일: 「라이트/다크」「밝게/다크」 → 「밝은 화면/어두운 화면」(누르면 바뀔 화면)
+edit('atelier.js', (t) => {
+  const from = '<span>${v ? "라이트" : "다크"}</span>';
+  const n = t.split(from).length - 1;
+  if (n !== 2) throw Error('Theme label expected twice in atelier.js, found ' + n);
+  return t.replaceAll(from, '<span>${v ? "밝은 화면" : "어두운 화면"}</span>');
+});
+edit('lab-chunks/en-ui.js', (t) => insert(t, '"다크": "Dark",', '"다크": "Dark", "밝은 화면": "Light", "어두운 화면": "Dark",', 'lab-chunks/en-ui.js'));
+edit(GUIDE, (t) => {
+  t = insert(t, '<button type="button" id="theme">다크</button>', '<button type="button" id="theme">어두운 화면</button>', GUIDE);
+  t = insert(t, '머리글 오른쪽의 ‘다크’ 단추로', '머리글 오른쪽의 ‘어두운 화면’ 단추로', GUIDE);
+  return insert(t, 'b.textContent=dark()?"밝게":"다크"', 'b.textContent=dark()?"밝은 화면":"어두운 화면"', GUIDE);
+});
+
+console.log('Contrast polish: Atelier, 4 subsites, pythagoras dark link, guide, cube-lab, theme button names.');
