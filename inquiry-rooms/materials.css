@@ -1,0 +1,32 @@
+html[data-room=materials]{--accent:#2c5d8f;--tint:#e5eef8;--hero:#1d3550;--hero2:#2c4d73;--alt:#9c521c}
+html[data-theme=dark][data-room=materials]{--accent:#9cc6f2;--tint:#24384c}
+.mat-bar{display:grid;gap:.6rem;margin-bottom:1rem}.mat-print{display:flex;flex-wrap:wrap;gap:.5rem}
+#toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1rem;margin-bottom:1.4rem}
+#toc h3{margin:.2rem 0 .4rem;font-size:1.05rem}#toc ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}#toc li{line-height:1.7}#toc li b{color:var(--sub);font-size:.88rem;margin-right:.35rem}
+#toc a{display:inline-block;margin-right:.6rem;font-size:.95rem}#toc a.soon{color:var(--sub);text-decoration-style:dotted}
+.mat{border-top:2px solid var(--accent);padding:1.2rem 0 1.6rem;scroll-margin-top:1rem}.mat.flash{animation:matflash 1.6s}@keyframes matflash{from{background:var(--tint)}to{background:transparent}}
+.mat-head{display:flex;justify-content:space-between;gap:1rem;align-items:start;flex-wrap:wrap}.mat-head small{color:var(--sub)}.mat-head h3{margin:.1rem 0;font-size:1.4rem}.mat-q{margin:.1rem 0;color:var(--sub)}
+.mat-tools{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.mat-tools a{margin-right:.4rem;font-weight:700}
+.mat-card{border:1px solid var(--line);border-radius:.8rem;padding:.9rem 1.1rem;margin-top:.8rem;background:var(--paper)}.mat-card h4{margin:0 0 .5rem;font-size:1.08rem;color:var(--accent)}.mat-card h5{margin:.8rem 0 .3rem;font-size:.98rem}
+.mat-card ol{margin:.2rem 0;padding-left:1.4rem}.mat-card li{margin:.25rem 0;line-height:1.6}
+.concept dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;margin:.6rem 0}.concept dt{font-weight:700}.concept dd{margin:0}.concept .meta{margin:.3rem 0;font-size:.95rem}
+.sheet-title{font-weight:800;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}.sheet-title span{font-weight:400;color:var(--sub);font-size:.9rem}
+.ans-lines{display:none}.hint{font-size:.85rem;color:var(--sub);margin:.3rem 0 0}
+.teacher summary{cursor:pointer;list-style:none}.teacher summary::-webkit-details-marker{display:none}.teacher summary h4{display:inline}.teacher summary::before{content:'▶ ';color:var(--accent)}.teacher[open] summary::before{content:'▼ '}
+table.mis{border-collapse:collapse;width:100%;max-height:none}table.mis th,table.mis td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top;font-size:.94rem}table.mis th{background:var(--tint)}
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:730px){.flows{grid-template-columns:1fr}.concept dl{grid-template-columns:1fr;gap:0}.concept dd{margin-bottom:.4rem}}
+@media print{
+  @page{size:A4;margin:15mm}
+  body.print-student .top,body.print-student .intro,body.print-student .mat-bar,body.print-student #toc,body.print-student footer,body.print-student .skip,body.print-student #mat-title,
+  body.print-teacher .top,body.print-teacher .intro,body.print-teacher .mat-bar,body.print-teacher #toc,body.print-teacher footer,body.print-teacher .skip,body.print-teacher #mat-title{display:none!important}
+  body.print-student .mat:not(.print-on),body.print-teacher .mat:not(.print-on){display:none!important}
+  .mat.print-on{display:block!important;border:0;padding:0;break-after:page}.mat.print-on.print-last{break-after:auto}
+  #desk{border:0;padding:0}.mat-tools{display:none!important}.mat-card{border:0;padding:0;margin-top:3mm}
+  body.print-student .mat.print-on .concept,body.print-student .mat.print-on .teacher,body.print-student .mat.print-on .flow,body.print-student .mat-head{display:none!important}
+  body.print-teacher .mat.print-on .student{display:none!important}
+  body.print-student .ans-lines{display:block}.ans-lines i{display:block;border-bottom:1px solid #999;height:8.5mm}
+  body.print-student .mat-card li{margin:1mm 0}body{font-size:10.5pt}.teacher summary::before,.teacher[open] summary::before{content:none}
+  body.print-teacher{font-size:9.5pt}body.print-teacher .mat-card li{margin:.5mm 0;line-height:1.45}body.print-teacher .concept dl{margin:2mm 0}
+  body.print-teacher .concept .meta,body.print-teacher table.mis{font-size:inherit}body.print-teacher table.mis td,body.print-teacher table.mis th{padding:1mm 2mm;font-size:9.5pt;line-height:1.4}body.print-teacher .mat-head h3{font-size:15pt}body.print-teacher .mat-card h4{font-size:11.5pt;margin:0 0 1mm}body.print-teacher .mat-card h5{font-size:10pt;margin:2.5mm 0 1mm}body.print-teacher .mat-card p{margin:1mm 0}
+  .mat-card h4,.mat-card h5{break-after:avoid}.flows,.mis tr,.mat-card li{break-inside:avoid}
+}

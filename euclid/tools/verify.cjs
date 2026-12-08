@@ -128,7 +128,10 @@ load("classroom/questions.js");
 let sequences = 0;
 let reasoningQuestions = 0;
 const bank = ctx.EUCLID_CLASS_QUESTIONS;
-assert.deepEqual(Object.keys(bank).sort(), [...labIds].sort());
+// 추론 문제: 탐구 명제 13개를 모두 포함하고, 권마다 세 명제(모두 39개)
+for (const id of labIds) assert.ok(bank[id], "추론 문제 없는 탐구 명제 " + id);
+assert.equal(Object.keys(bank).length, 39);
+for (let b = 1; b <= 13; b++) assert.equal(Object.keys(bank).filter((id) => +id.split(".")[0] === b).length, 3, "제" + b + "권 추론 문제 명제 수");
 for (const id of ids) {
   const [book, n] = id.split(".").map(Number);
   const record = ctx.EUCLID_TEXTS[book][n - 1],
@@ -164,7 +167,7 @@ for (const id of ids) {
   }
 }
 assert.equal(sequences, 1383);
-assert.equal(reasoningQuestions, 39);
+assert.equal(reasoningQuestions, 117);
 assert.equal(aux.size, 12);
 assert.equal(ctx.EUCLID_FOUNDATIONS.length, 146);
 assert.ok(

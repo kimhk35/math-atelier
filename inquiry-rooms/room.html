@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko" data-room="@SLUG@">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ | Math Atelier</title><meta name="description" content="@INTRO@">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/inquiry-rooms/room.css">
+<script src="/atelier-ui/theme.js"></script><script type="module" src="/inquiry-rooms/@SCRIPT@.mjs"></script></head>
+<body data-materials="@MATS@"><a class="skip" href="#desk">실험으로 이동</a>
+<header class="top"><a class="brand" href="/"><img src="/favicon.svg" alt="">Math Atelier</a><nav aria-label="실험실 이동">@ROOMLINKS@</nav><button class="atelier-theme" type="button">화면 밝기</button></header>
+<main><div class="intro"><div><a class="back" href="/#/special">Math Atelier 특별관</a><h1>@TITLE@</h1><p>@INTRO@</p></div><img class="cover" src="/inquiry-rooms/@SCRIPT@.svg" alt=""></div>
+<section id="desk" tabindex="-1" aria-labelledby="question"><h2 id="question">@FIRST@</h2><div id="experiment"><ol class="cat-grid">@TOPICS@</ol></div></section>
+<section id="notebook" aria-label="탐구 기록장"></section>
+<footer><a href="/#/special?hall=@HALL@">특별관 활동 더 보기</a><a href="/">Math Atelier 홈</a></footer></main></body></html>
