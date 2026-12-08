@@ -92,3 +92,79 @@ for (const id of PUZZLE_NEW)
     assert(!/[0-9](은|는|이|가|을|를|와|과|로|으로)(?![가-힣])/.test(text), id + ' 숫자 뒤 조사: ' + text.match(/[0-9](은|는|이|가|을|를|와|과|로|으로)/)?.[0]);
   }
 console.log('Predict more checked.');
+
+// ── 2단계: 새 움직이는 장면 4개(G56·A82·G82·A66) ──
+{
+  const { sceneShapes, stageDrawing, sceneCaption, sceneFormula } = await import('../pythagoras/stage-geometry.js');
+  const NEW = ['G56', 'A82', 'G82', 'A66'];
+  for (const id of NEW) {
+    assert(STAGE_IDS.includes(id), id + ' 장면 목록');
+    assert.equal(PREDICT[id]?.length, 3, id + ' 질문 3개');
+    for (let n = 0; n < 3; n++) {
+      assert(sceneCaption(byId(id), n).trim(), id + ' 장면 설명 ' + n);
+      assert(sceneFormula(byId(id), n, stageDrawing(byId(id))).trim(), id + ' 식 ' + n);
+    }
+  }
+  const same = (P, Q) => P.length === Q.length && P.every((p) => Q.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6));
+  const at = (d, names) => Array.from(names, (k) => d.points[k]);
+  const moving = (id, n, t) => sceneShapes(id, stageDrawing(byId(id)), n, t).filter((s) => s.moving);
+  // G56: 세 삼각형이 넓이 그대로 ABP·HFO·HEO 자리로 간다
+  {
+    const d = stageDrawing(byId('G56'));
+    const ends = moving('G56', 1, 1);
+    assert.equal(ends.length, 3);
+    for (const names of [['A', 'B', 'P'], ['H', 'F', 'O'], ['H', 'E', 'O']])
+      assert(ends.some((s) => same(s.pts, at(d, names))), 'G56 도착 ' + names.join(''));
+    for (const s of moving('G56', 1, 0.5)) assert(Math.abs(area(s.pts) - 150) < 1e-6, 'G56 옮기는 중 넓이');
+    assert.equal(answer('G56', 2), 'c² = a² + b²');
+  }
+  // A82: 삼각형 BHC를 뒤집고 늘이면 BDH, BC = c − b, BD = c + b
+  {
+    const d = stageDrawing(byId('A82'));
+    const P = d.points;
+    assert(same(moving('A82', 1, 1)[0].pts, at(d, 'BDH')), 'A82 닮음 끝 모습');
+    assert(near(Math.hypot(P.B[0] - P.C[0], P.B[1] - P.C[1]), 5 - 4) && near(Math.hypot(P.B[0] - P.D[0], P.B[1] - P.D[1]), 5 + 4));
+    assert.equal(answer('A82', 1), '삼각형 BDH');
+    assert.equal(answer('A82', 2), 'a² = c² − b²');
+  }
+  // G82: 두 정사각형을 밀면 AHLC·HBKL(넓이 그대로), 삼각형 CLK를 내리면 ABH 자리
+  {
+    const d = stageDrawing(byId('G82'));
+    const ends = moving('G82', 2, 1);
+    assert(ends.some((s) => same(s.pts, at(d, 'AHLC'))) && ends.some((s) => same(s.pts, at(d, 'HBKL'))), 'G82 평행사변형');
+    const sq = (u, v) => (d.points[u][0] - d.points[v][0]) ** 2 + (d.points[u][1] - d.points[v][1]) ** 2;
+    for (const t of [0.25, 0.75]) {
+      const areas = moving('G82', 2, t).map((s) => area(s.pts));
+      assert(areas.some((x) => Math.abs(x / sq('A', 'H') - 1) < 1e-3) && areas.some((x) => Math.abs(x / sq('B', 'H') - 1) < 1e-3), 'G82 미는 중 넓이 ' + t);
+    }
+    assert(same(moving('G82', 1, 1)[0].pts, at(d, 'AHB')), 'G82 삼각형 CLK → ABH');
+    assert(Math.abs(Math.sqrt(sq('H', 'L')) - Math.sqrt(sq('A', 'B'))) < 0.1, 'HL = AB');
+    assert(answer('G82', 0).includes('AB'));
+    assert(answer('G82', 1).includes('ABKC'));
+    assert(answer('G82', 2).includes('같습니다'));
+  }
+  // A66: 처음엔 직사각형이 아니고, 끝에 꼭짓점이 직사각형 ABCD에 닿는다
+  {
+    const d = stageDrawing(byId('A66'));
+    const quad = (n, t) => sceneShapes('A66', d, n, t).find((s) => s.quad).pts;
+    assert(!same(quad(0, 1), at(d, 'ABCD')) && !same(quad(1, 1), at(d, 'ABCD')) && !same(quad(2, 0), at(d, 'ABCD')), 'A66 결론 장면 전에는 직사각형 아님');
+    assert(same(quad(2, 1), at(d, 'ABCD')), 'A66 끝은 직사각형');
+    const O = d.points.O;
+    for (const v of [...quad(0, 1), ...quad(2, 0.3)]) assert(near(Math.hypot(v[0] - O[0], v[1] - O[1]), 2.5), 'A66 꼭짓점은 원 위');
+    assert.equal(answer('A66', 1), '마주 보는 변');
+    assert(PREDICT.A66[2].because.includes('지름'));
+    assert.equal(answer('A66', 2), 'AC² = BC² + AB²');
+  }
+  {
+    const { moreBase } = await import('../pythagoras/stage-more.js');
+    assert.equal(moreBase('A82', stageDrawing(byId('A82')), 1).sentence, '', 'A82 질문 화면 문장 강조 끔');
+    for (let n = 0; n < 3; n++) assert.equal(moreBase('A66', stageDrawing(byId('A66')), n).sentence, '', 'A66 문장 강조 끔');
+    assert(!sceneShapes('A82', stageDrawing(byId('A82')), 1, 0).some((s) => s.dashed), 'A82 질문 화면에 BDH 점선 없음');
+  }
+  for (const id of NEW)
+    for (const q of PREDICT[id]) {
+      const text = [q.ask, q.because, ...q.choices.map((c) => c.text + ' ' + c.why)].join(' ');
+      assert(!/[0-9](은|는|이|가|을|를|와|과|로|으로)(?![가-힣])/.test(text), id + ' 숫자 뒤 조사');
+    }
+  console.log('New scenes checked.');
+}

@@ -2,9 +2,10 @@ import { altitude, bhaskara, euclid, garfield, geometry, gugu, pieceAt, svgEleme
 import { idOf } from './elements.js';
 import { perigal, shear, leonardo, similar } from './stage-models.js';
 import { ROLE_COLORS, BOARD_INK } from './palette.js';
+import { moreFrames, moreBase, moreCaptions, moreFormulas, ptolemy } from './stage-more.js';
 
 // 상영관 대표 증명(도감에서 '움직여 보기'가 되는 증명)
-export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16', 'G9', 'G37', 'G46', 'A18', 'G7', 'G12', 'G25', 'G19', 'G24', 'G27'];
+export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16', 'G9', 'G37', 'G46', 'A18', 'G7', 'G12', 'G25', 'G19', 'G24', 'G27', 'G56', 'A82', 'G82', 'A66'];
 
 const palette = ['#76e1c8', '#ffc781', '#a8c8ff', '#eba5ba', '#c1d38b', '#c9b7ee', '#80cfe5', '#f1d77e'];
 // 밝은 배경용: 같은 색 계열을 어둡게(선 대비 3:1 이상)
@@ -48,6 +49,7 @@ const models = {
   G37: shear,
   G46: leonardo,
   A18: similar,
+  A66: ptolemy,
 };
 const RATIO = { G33: 0.64, A1: 0.64, G9: 0.64, G37: 0.64, G46: 0.64, A18: 0.64 };
 
@@ -126,6 +128,7 @@ const captions = {
 export function sceneCaption(r, n) {
   const id = idOf(r);
   if (captions[id]) return captions[id][n];
+  if (moreCaptions[id]) return moreCaptions[id][n];
   if (r.drawing.pieces)
     return [
       '숫자가 같은 조각의 출발 위치와 도착 자리를 찾아보세요.',
@@ -137,6 +140,7 @@ export function sceneCaption(r, n) {
 
 export function sceneFormula(r, n, d) {
   const p = d.points;
+  if (moreFormulas[idOf(r)]) return moreFormulas[idOf(r)][n];
   switch (idOf(r)) {
     case 'A1':
       return ['HC ⟂ AB', 'BH² = AB × BC\nAH² = AB × AC', 'BH² + AH² = AB × (BC + AC) = AB²'][n];
@@ -504,6 +508,7 @@ const frames = {
   G231: garfieldFrame,
   G253: guguFrame,
   A36: bhaskaraFrame,
+  ...moreFrames,
 };
 export function sceneShapes(id, d, scene, fraction) {
   const t = eased(clamp(fraction));
@@ -608,7 +613,7 @@ export function sceneIllustration(r, d, n, compactView = false, dark = true) {
   const id = idOf(r);
   let updateMotion;
   const dynamic = !!(frames[id] || d.pieces);
-  let base = d;
+  let base = moreFrames[id] ? moreBase(id, d, n) : d;
   if (id === 'G253' && n !== 1)
     base = { ...d, lines: ['AB', 'BC', 'CD', 'DA'], regions: [], labels: ['A', 'B', 'C', 'D'] };
   if (id === 'A1' && n === 0) base = { ...d, lines: ['AB', 'BH', 'HA'], regions: [] };
@@ -634,7 +639,7 @@ export function sceneIllustration(r, d, n, compactView = false, dark = true) {
     base = { ...d, lines: [], regions: [], labels: Array.from(outer + inner) };
   }
   const svg = geometry(base, r.title + ' / ' + r.steps[n], {
-    sentence: r.steps[n],
+    sentence: base.sentence ?? r.steps[n],
     dark,
     trace: !dynamic,
     extraExtent: stageExtent(id, d, n),

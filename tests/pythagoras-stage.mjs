@@ -154,7 +154,7 @@ console.log(
 {
   const { STAGE_IDS, playScene } = await import('../pythagoras/stage-geometry.js');
   const { recordRoles } = await import('../pythagoras/roles.js');
-  assert.equal(STAGE_IDS.length, 16);
+  assert.equal(STAGE_IDS.length, 20);
   const byId = new Map(rows.map((r) => [idOf(r), r]));
   for (const id of STAGE_IDS) {
     const r = byId.get(id);
@@ -165,7 +165,7 @@ console.log(
           for (const p of s.pts) assert(p.every(Number.isFinite), id + ' ' + n + ' ' + f);
     const last = sceneShapes(id, d, 2, 1);
     // 끝 장면에만 결론 표시: 넓이를 옮기는 증명은 '넓이 그대로', 르장드르(A1)는 두 조각의 합
-    const want = id === 'A1' ? 'AC + CB = AB' : '넓이 그대로';
+    const want = { A1: 'AC + CB = AB', A82: 'a² = c² − b²', A66: 'AC² = BC² + AB²' }[id] || '넓이 그대로';
     assert(last.some((s) => s.note && s.text === want), id + ' ' + want);
     assert(!sceneShapes(id, d, 2, 0.5).some((s) => s.note), id + ' 중간에는 없음');
   }
