@@ -22,3 +22,5 @@ require('./integrate-inquiry-rooms.cjs');
 require('./integrate-euclid.cjs');
 
 require('./integrate-contrast.cjs');
+
+require('./integrate-inquiry-news.cjs');
