@@ -52,8 +52,9 @@ function render() {
 function printSome(kind, sections) {
   document.querySelectorAll('.mat.print-on').forEach(el => el.classList.remove('print-on'));
   sections.forEach(el => { el.classList.add('print-on'); if (kind === 'teacher') el.querySelector('details')?.setAttribute('open', ''); });
+  sections.at(-1)?.classList.add('print-last');
   document.body.classList.add('print-' + kind);
-  const done = () => { document.body.classList.remove('print-student', 'print-teacher'); sections.forEach(el => el.classList.remove('print-on')); window.removeEventListener('afterprint', done); };
+  const done = () => { document.body.classList.remove('print-student', 'print-teacher'); sections.forEach(el => el.classList.remove('print-on', 'print-last')); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
   window.print();
 }
@@ -78,6 +79,7 @@ function mount() {
   if (kind === 'student' || kind === 'teacher') {
     const els = q.get('id') ? [document.getElementById('m-' + q.get('id'))].filter(Boolean) : [...document.querySelectorAll('.mat')].filter(el => el.querySelector('.student'));
     els.forEach(el => { el.classList.add('print-on'); if (kind === 'teacher') el.querySelector('details')?.setAttribute('open', ''); });
+    els.at(-1)?.classList.add('print-last');
     document.body.classList.add('print-' + kind);
   }
 }

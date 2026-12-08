@@ -20,7 +20,7 @@ table.mis{border-collapse:collapse;width:100%;max-height:none}table.mis th,table
   body.print-student .top,body.print-student .intro,body.print-student .mat-bar,body.print-student #toc,body.print-student footer,body.print-student .skip,body.print-student #mat-title,
   body.print-teacher .top,body.print-teacher .intro,body.print-teacher .mat-bar,body.print-teacher #toc,body.print-teacher footer,body.print-teacher .skip,body.print-teacher #mat-title{display:none!important}
   body.print-student .mat:not(.print-on),body.print-teacher .mat:not(.print-on){display:none!important}
-  .mat.print-on{display:block!important;border:0;padding:0;break-after:page}.mat.print-on:last-of-type{break-after:auto}
+  .mat.print-on{display:block!important;border:0;padding:0;break-after:page}.mat.print-on.print-last{break-after:auto}
   #desk{border:0;padding:0}.mat-tools{display:none!important}.mat-card{border:0;padding:0;margin-top:3mm}
   body.print-student .mat.print-on .concept,body.print-student .mat.print-on .teacher,body.print-student .mat.print-on .flow,body.print-student .mat-head{display:none!important}
   body.print-teacher .mat.print-on .student{display:none!important}
