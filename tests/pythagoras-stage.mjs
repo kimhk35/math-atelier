@@ -154,7 +154,7 @@ console.log(
 {
   const { STAGE_IDS, playScene } = await import('../pythagoras/stage-geometry.js');
   const { recordRoles } = await import('../pythagoras/roles.js');
-  assert.equal(STAGE_IDS.length, 10);
+  assert.equal(STAGE_IDS.length, 16);
   const byId = new Map(rows.map((r) => [idOf(r), r]));
   for (const id of STAGE_IDS) {
     const r = byId.get(id);

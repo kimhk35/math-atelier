@@ -4,7 +4,7 @@ import { perigal, shear, leonardo, similar } from './stage-models.js';
 import { ROLE_COLORS, BOARD_INK } from './palette.js';
 
 // 상영관 대표 증명(도감에서 '움직여 보기'가 되는 증명)
-export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16', 'G9', 'G37', 'G46', 'A18'];
+export const STAGE_IDS = ['G33', 'G253', 'G231', 'A1', 'A36', 'G16', 'G9', 'G37', 'G46', 'A18', 'G7', 'G12', 'G25', 'G19', 'G24', 'G27'];
 
 const palette = ['#76e1c8', '#ffc781', '#a8c8ff', '#eba5ba', '#c1d38b', '#c9b7ee', '#80cfe5', '#f1d77e'];
 // 밝은 배경용: 같은 색 계열을 어둡게(선 대비 3:1 이상)
