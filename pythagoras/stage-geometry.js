@@ -49,9 +49,19 @@ const models = {
   G37: shear,
   G46: leonardo,
   A18: similar,
-  A66: ptolemy,
 };
 const RATIO = { G33: 0.64, A1: 0.64, G9: 0.64, G37: 0.64, G46: 0.64, A18: 0.64 };
+
+// 상영관 장면 전용 그림(논증 도전 등 다른 방은 원래 그림을 쓴다)
+const sceneOnly = { A66: ptolemy };
+export function sceneDrawing(r) {
+  const id = idOf(r);
+  return sceneOnly[id] ? sceneOnly[id]() : stageDrawing(r);
+}
+// 그림 말풍선·화면 읽기 이름: 원전 문장은 질문의 답이 될 수 있어 장면 번호만 쓴다
+export function sceneTitle(r, n) {
+  return r.title + ' / ' + (n + 1) + '장면';
+}
 
 export function stageDrawing(r) {
   const id = idOf(r);
@@ -638,7 +648,7 @@ export function sceneIllustration(r, d, n, compactView = false, dark = true) {
     const outer = n === 0 ? 'PQRS' : 'ABCD';
     base = { ...d, lines: [], regions: [], labels: Array.from(outer + inner) };
   }
-  const svg = geometry(base, r.title + ' / ' + r.steps[n], {
+  const svg = geometry(base, sceneTitle(r, n), {
     sentence: base.sentence ?? r.steps[n],
     dark,
     trace: !dynamic,
@@ -671,7 +681,7 @@ export function playScene(container, record, n, { reduce = false, dark = true } 
 // 장면을 시작 모습(t=0)에 멈춰 그려 두고, play() 하면 2.4초 재생 뒤 onDone() 을 한 번 부른다.
 // 움직임 줄이기거나 프레임 함수가 없으면 바로 끝 장면. stop() 뒤에는 아무것도 하지 않는다.
 export function sceneController(container, record, n, { reduce = false, dark = true, onDone = () => {} } = {}) {
-  const illustration = sceneIllustration(record, stageDrawing(record), n, false, dark);
+  const illustration = sceneIllustration(record, sceneDrawing(record), n, false, dark);
   container.replaceChildren(illustration.svg);
   illustration.update(0);
   let handle = 0,

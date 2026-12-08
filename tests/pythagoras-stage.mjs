@@ -5,7 +5,7 @@ import { idOf } from '../pythagoras/elements.js';
 import { newRound, firstMismatch, challengeStore, validateRound } from '../pythagoras/challenge.js';
 import { reasonQuestions } from '../pythagoras/reason-questions.js';
 import { startPosition, stageAddress, scenePosition } from '../pythagoras/stage.js';
-import { sceneShapes, sceneIllustration, stageDrawing, sceneFormula } from '../pythagoras/stage-geometry.js';
+import { sceneShapes, sceneIllustration, sceneDrawing as stageDrawing, sceneFormula } from '../pythagoras/stage-geometry.js';
 
 class SvgNode {
   constructor() {

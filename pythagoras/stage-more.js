@@ -67,7 +67,7 @@ function g56Frame(p, scene, t) {
     return [
       face(pick(p, 'ABKC'), 2, 0.22, 'c'),
       face(pick(p, 'ABH'), 0, 0.48, 'tri'),
-      ...G56_MOVES.map(([, to], i) => ({ ...line([...pick(p, to), p[to[0]]], i + 1), dashed: true })),
+      ...(t >= 0.97 ? G56_MOVES.map(([, to], i) => ({ ...line([...pick(p, to), p[to[0]]], i + 1), dashed: true })) : []),
       ...G56_MOVES.map(([from, to], i) => ({
         ...face(glide(pick(p, from), pick(p, to), during(t, i * 0.2, 0.4 + i * 0.2)), i + 1, 0.62),
         moving: true,
@@ -121,9 +121,10 @@ function g82Frame(p, scene, t) {
     const drop = [p.H[0] - p.L[0], p.H[1] - p.L[1]];
     const slide = (v) => [v[0] + drop[0] * t, v[1] + drop[1] * t];
     return [
-      face(pick(p, 'AHLC'), 0, 0.3, leg.A),
-      face(pick(p, 'HBKL'), 1, 0.3, leg.B),
-      { ...face(pick(p, 'CLK').map(slide), 2, 0.62, 'c'), moving: true },
+      face(pick(p, 'AHLC'), 0, 0.3 * (1 - t), leg.A),
+      face(pick(p, 'HBKL'), 1, 0.3 * (1 - t), leg.B),
+      face(pick(p, 'ABKC'), 2, 0.42 * t, 'c'),
+      { ...face(pick(p, 'CLK').map(slide), 2, 0.62 * (1 - t), 'c'), moving: true },
       ...(t >= 0.97 ? [line([...pick(p, 'ABKC'), p.A], 2)] : []),
     ];
   }
@@ -196,9 +197,12 @@ export const moreFrames = { G56: g56Frame, A82: a82Frame, G82: g82Frame, A66: a6
 
 // 질문 화면(장면 시작)에서 답이 될 선·점 이름을 숨긴 바탕 그림
 export function moreBase(id, d, n) {
-  const keep = (names) => d.lines.filter((s) => [...(Array.isArray(s) ? s : s)].every((k) => names.includes(k)));
+  const keep = (names) => d.lines.filter((s) => [...s].every((k) => names.includes(k)));
   if (id === 'G56' && n === 0)
     return { ...d, lines: keep('ABHCKLMN'), labels: ['A', 'B', 'H', 'C', 'K', 'L', 'M', 'N'], hidden: ['G', 'F', 'D', 'E', 'O', 'P'] };
+  // 2장면 질문(남는 빈칸)의 답인 직각변 정사각형 선은 숨기고 둘째 큰 정사각형 GODP의 테두리만 둔다
+  if (id === 'G56' && n === 1)
+    return { ...d, lines: [...keep('ABHCKLMN'), ['G', 'O'], ['O', 'D'], ['D', 'P'], ['P', 'G']], labels: [...d.labels, 'G', 'D'], hidden: ['F', 'E'] };
   if (id === 'G56') return { ...d, labels: [...d.labels, 'G', 'F', 'D', 'E'] };
   if (id === 'A82' && n === 0) return { ...d, lines: [['A', 'H'], ['H', 'B'], ['A', 'B']], polygons: [], labels: ['A', 'B', 'H'], hidden: ['C', 'D'] };
   // 원전 문장에 나온 삼각형 BDH를 자동으로 칠하면 답이 보이므로 문장 강조를 끈다

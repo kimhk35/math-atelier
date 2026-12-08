@@ -1,6 +1,6 @@
 import { button, copyUrl, replaceViewHash, el, groupText, idOf } from './elements.js';
 import { activityHeader, activityLinks, sceneLabels } from './activity.js';
-import { sceneCaption, sceneFormula, sceneIllustration, stageDrawing } from './stage-geometry.js';
+import { sceneCaption, sceneFormula, sceneIllustration, sceneDrawing } from './stage-geometry.js';
 import { formulaNode } from './formula.js';
 import { recordRoles } from './roles.js';
 
@@ -46,7 +46,7 @@ export function startPosition(params) {
 export function stageRoom(root, ctx, record, params) {
   const id = idOf(record);
   const labels = sceneLabels(record);
-  const drawing = stageDrawing(record);
+  const drawing = sceneDrawing(record);
   const narrow = matchMedia('(max-width: 680px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let position = startPosition(params);

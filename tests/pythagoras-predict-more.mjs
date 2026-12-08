@@ -95,7 +95,7 @@ console.log('Predict more checked.');
 
 // ── 2단계: 새 움직이는 장면 4개(G56·A82·G82·A66) ──
 {
-  const { sceneShapes, stageDrawing, sceneCaption, sceneFormula } = await import('../pythagoras/stage-geometry.js');
+  const { sceneShapes, sceneDrawing: stageDrawing, sceneCaption, sceneFormula } = await import('../pythagoras/stage-geometry.js');
   const NEW = ['G56', 'A82', 'G82', 'A66'];
   for (const id of NEW) {
     assert(STAGE_IDS.includes(id), id + ' 장면 목록');
@@ -167,4 +167,41 @@ console.log('Predict more checked.');
       assert(!/[0-9](은|는|이|가|을|를|와|과|로|으로)(?![가-힣])/.test(text), id + ' 숫자 뒤 조사');
     }
   console.log('New scenes checked.');
+}
+
+// ── 최종 검토에서 고친 것 ──
+{
+  const G = await import('../pythagoras/stage-geometry.js');
+  const { moreBase } = await import('../pythagoras/stage-more.js');
+  const same = (P, Q) => P.length === Q.length && P.every((p) => Q.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6));
+  // 1) G56 2단계 질문 화면: 직각변 정사각형 선과 도착 점선이 없다
+  const g56 = G.stageDrawing(byId('G56'));
+  const names = (s) => (Array.isArray(s) ? s.join('') : s);
+  const lines1 = moreBase('G56', g56, 1).lines.map(names);
+  for (const bad of ['AG', 'GF', 'FH', 'HE', 'ED', 'DB']) assert(!lines1.includes(bad), 'G56 질문 화면에 ' + bad);
+  assert(!G.sceneShapes('G56', g56, 1, 0).some((s) => s.dashed), 'G56 질문 화면 점선');
+  // 2) A66 논증 도전 그림은 원래 두 칸 그림, 상영관만 직사각형 모델
+  assert.equal(G.stageDrawing(byId('A66')), byId('A66').drawing, 'A66 논증 도전 그림');
+  assert(G.sceneDrawing(byId('A66')).points.O, 'A66 상영관 모델');
+  // 3) 그림 말풍선·화면 읽기 이름에 원전 문장(답)을 넣지 않는다
+  for (const id of STAGE_IDS)
+    for (let n = 0; n < 3; n++) assert(!G.sceneTitle(byId(id), n).includes(byId(id).steps[n]), id + ' 그림 이름에 원전 문장');
+  // 4) 문장 고침
+  const why = (id, n, text) => PREDICT[id][n].choices.find((c) => c.text === text).why;
+  assert(!why('G7', 0, '8').includes('곱'), 'G7 오답 8 해설');
+  assert.equal(answer('G19', 0), '400');
+  {
+    const s = byId('G19').drawing.pieces.filter((p) => ['1', '2', '3', '4'].includes(p.label)).reduce((t, p) => t + area(p.from), 0);
+    assert(near(s, 400), 'G19 긴 변 쪽 네 조각');
+  }
+  assert(!PREDICT.G24[1].ask.includes('돌리기만'), 'G24 질문이 답을 알려 줌');
+  assert(!why('A82', 0, '원과 두 점에서 만납니다').includes('반지름과 수직일 수 없습니다'), 'A82 오답 해설');
+  // 5) G82 2장면 끝: 평행사변형 칠이 사라지고 빗변 정사각형이 칠해진다
+  {
+    const d = G.stageDrawing(byId('G82'));
+    const end = G.sceneShapes('G82', d, 1, 1).filter((s) => s.kind === 'polygon' && !s.moving);
+    assert(end.some((s) => s.opacity > 0 && same(s.pts, ['A', 'B', 'K', 'C'].map((k) => d.points[k]))), 'G82 끝에 빗변 정사각형');
+    assert(end.filter((s) => s.pts.length === 4 && !same(s.pts, ['A', 'B', 'K', 'C'].map((k) => d.points[k]))).every((s) => s.opacity === 0), 'G82 평행사변형 칠 사라짐');
+  }
+  console.log('Review fixes checked.');
 }
