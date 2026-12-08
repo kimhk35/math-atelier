@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const folder = 'pythagoras';
-const version = '20261206-pythagoras-hands-on';
+const version = '20261208-pythagoras-predict-more';
 const expected = { A: 109, G: 256, Q: 4, D: 2 };
 const files = fs.readdirSync(path.join(folder, 'data')).filter((name) => name.endsWith('.json'));
 const records = files.flatMap((name) => JSON.parse(fs.readFileSync(path.join(folder, 'data', name), 'utf8')));

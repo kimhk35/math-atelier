@@ -221,7 +221,7 @@ console.log(
   }
   const presetBlock = stageSource.slice(stageSource.indexOf('const presets = ['), stageSource.indexOf('];'));
   const presetCount = presetBlock.split("\n  ['").length - 1;
-  assert.equal(presetCount, 10);
+  assert.equal(presetCount, 20);
   const area2 = (v) => area(v);
   const rel = (x, y) => assert(Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y)), x + ' vs ' + y);
   const ids = { G9: perigal, G37: shear, G46: leonardo, A18: similar };
