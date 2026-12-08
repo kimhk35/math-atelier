@@ -143,4 +143,8 @@ const EN = {
 };
 edit('lab-chunks/en-ui.js', (t) => insert(t, '"다크": "Dark",', '"다크": "Dark", ' + Object.entries(EN).filter(([k]) => !t.includes(JSON.stringify(k) + ':')).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(', ') + ',', 'lab-chunks/en-ui.js'));
 
+// 4) 판 번호: 이미 다녀간 기기도 새 화면을 받도록 저장판(sw)·atelier.js 번호를 올린다(공지 팝업 열쇠는 그대로)
+edit('sw.js', (s) => s.replace(/const VERSION = "[^"]+";/, 'const VERSION = "' + version + '";'));
+edit('index.html', (s) => s.replace(/src="atelier\.js\?v=[^"]+"/, 'src="atelier.js?v=' + version + '"'));
+
 console.log('Rooms hall: ' + total + ' rooms in ' + groups.length + ' groups at #/rooms (NEW for ' + NEW_DAYS + ' days after opening).');

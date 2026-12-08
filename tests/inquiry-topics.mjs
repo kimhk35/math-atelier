@@ -32,8 +32,8 @@ assert.equal(search(conj, '없는주제이름').length, 0);
 if (existsSync('public/index.html')) {
   const index = readFileSync('public/index.html', 'utf8');
   // 원론(integrate-euclid)이 뒤에서 판 이름을 다시 붙이므로 둘 중 하나면 된다
-  assert.ok(/atelier\.js\?v=\d{8}-(inquiry-v2|euclid)"/.test(index), '새 판 문자열');
-  assert.ok(/const VERSION = "\d{8}-(inquiry-v2|euclid)";/.test(readFileSync('public/sw.js', 'utf8')), 'sw 판');
+  assert.ok(/atelier\.js\?v=\d{8}-(inquiry-v2|euclid|rooms)"/.test(index), '새 판 문자열');
+  assert.ok(/const VERSION = "\d{8}-(inquiry-v2|euclid|rooms)";/.test(readFileSync('public/sw.js', 'utf8')), 'sw 판');
   assert.ok(existsSync('public/pythagoras/stage.js'), '피타고라스 극장 유지');
   for (const slug of ['conjecture-lab', 'paradox-lab']) assert.ok(existsSync('public/' + slug + '/index.html'), slug);
   assert.ok(existsSync('public/inquiry-rooms/conjecture-topics.mjs'), '주제 파일 복사');
