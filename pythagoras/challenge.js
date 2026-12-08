@@ -30,6 +30,7 @@ export function newRound(previous = null, random = Math.random) {
     outcome: 'open',
     checks: 0,
     choice: null,
+    hints: 0,
     everOrdered: Boolean(previous?.everOrdered),
     everReasoned: Boolean(previous?.everReasoned),
   };
@@ -50,6 +51,7 @@ export function validateRound(s) {
     Number.isInteger(s.checks) &&
     s.checks >= 0 &&
     (s.choice === null || (Number.isInteger(s.choice) && s.choice >= 0 && s.choice < 3)) &&
+    (s.hints === undefined || (Number.isInteger(s.hints) && s.hints >= 0)) &&
     typeof s.everOrdered === 'boolean' &&
     typeof s.everReasoned === 'boolean'
   );
@@ -57,6 +59,12 @@ export function validateRound(s) {
 export function firstMismatch(picks) {
   for (let i = 0; i < 3; i++) if (picks[i] !== i) return i;
   return -1;
+}
+// 힌트로 대신 놓기: 맞게 놓인 앞부분은 두고 뒤는 걷어낸 뒤, 그다음 자리에 맞는 문장을 놓는다
+export function hintStep(picks) {
+  const right = firstMismatch(picks);
+  if (right < 0) return [0, 1, 2];
+  return [...picks.slice(0, right), right];
 }
 export function challengeStore(storage) {
   const unsaved = new Map();
@@ -100,6 +108,19 @@ export function challengeRoom(root, ctx, record, params) {
   let state = progress.read(id) || newRound();
   let wrong = null;
   let transient = '';
+  let tipAt = -1, // 실마리를 보여 준 자리(같은 자리에서 한 번 더 누르면 문장을 놓아 준다)
+    classOn = false, // 수업 모드: 선생님 공개는 저장하지 않는다
+    reasonOpen = false,
+    studentState = null, // 수업 모드에 들어가기 전 학생 화면
+    alive = true;
+  // 자리마다 실마리(틀렸을 때와 힌트에서 같이 쓴다)
+  const tips = [
+    '어떤 도형이나 조건에서 출발하는지 찾아보세요.',
+    record.status === 'circular'
+      ? '결론을 미리 받아들인 부분을 찾아보세요.'
+      : '첫 문장에 나온 도형 사이의 관계를 찾아보세요.',
+    '앞에서 찾은 관계가 어느 결론으로 이어지는지 살펴보세요.',
+  ];
   const header = activityHeader('challenge', record, ctx.records, ctx.statuses, presets);
   const grid = el('div', 'challenge-grid');
   const reference = el('aside', 'challenge-reference');
@@ -154,13 +175,6 @@ export function challengeRoom(root, ctx, record, params) {
         transient = '';
       } else {
         wrong = mismatch;
-        const tips = [
-          '어떤 도형이나 조건에서 출발하는지 찾아보세요.',
-          record.status === 'circular'
-            ? '결론을 미리 받아들인 부분을 찾아보세요.'
-            : '첫 문장에 나온 도형 사이의 관계를 찾아보세요.',
-          '앞에서 찾은 관계가 어느 결론으로 이어지는지 살펴보세요.',
-        ];
         transient = mismatch + 1 + '번째 문장부터 도감의 순서와 다릅니다. ' + tips[mismatch];
       }
       save();
@@ -198,6 +212,7 @@ export function challengeRoom(root, ctx, record, params) {
     () => {
       state = newRound(state);
       wrong = null;
+      tipAt = -1;
       transient = '문장을 다시 섞었습니다.';
       save();
       renderOrder();
@@ -207,7 +222,30 @@ export function challengeRoom(root, ctx, record, params) {
     'outline',
   );
   const reasonJump = button('이유 문항 풀기', () => reasonTitle.focus(), 'outline');
-  controls.append(check, correctFrom, reveal, retry, reasonJump);
+  const hintButton = button('힌트: 실마리 보기', () => giveHint(), 'outline challenge-hint');
+  function giveHint() {
+    if (state.outcome !== 'open') return;
+    const pos = firstMismatch(state.picks);
+    if (pos < 0) {
+      transient = '세 문장을 모두 놓았어요. 순서 확인을 눌러 보세요.';
+      renderOrder();
+      return;
+    }
+    state.hints = (state.hints || 0) + 1;
+    wrong = null;
+    if (tipAt !== pos) {
+      tipAt = pos;
+      transient = pos + 1 + '번째 문장 실마리: ' + tips[pos];
+    } else {
+      state.picks = hintStep(state.picks);
+      tipAt = -1;
+      transient = pos + 1 + '번째 문장을 놓아 주었습니다.';
+    }
+    save();
+    renderOrder();
+    hintButton.focus({ preventScroll: true });
+  }
+  controls.append(check, hintButton, correctFrom, reveal, retry, reasonJump);
   order.append(bankLabel, bank, placedLabel, placed, feedback, controls);
   activity.append(order);
   const reason = el('section', 'reason-card');
@@ -221,9 +259,80 @@ export function challengeRoom(root, ctx, record, params) {
     activity.append(reason);
   }
   grid.append(reference, activity);
+  const classButton = ctx.classMode ? button('수업 모드', () => enterClass(), 'solid class-enter') : null;
+  if (classButton) header.querySelector('.activity-bar').append(classButton);
+  // 수업 모드: → 문장 1·2·3 차례로 공개 → 이유 문항으로 → 이유 정답 공개, ← 하나 되돌리기
+  function classNext() {
+    if (state.picks.length < 3 || state.outcome === 'open') {
+      state.picks = hintStep(state.picks);
+      if (state.picks.length === 3) state.outcome = 'shown';
+      wrong = null;
+      transient = '';
+      renderOrder();
+      return;
+    }
+    if (!question) return;
+    if (!reasonOpen) {
+      reasonOpen = true;
+      reason.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (state.choice !== question.answer) {
+      state.choice = question.answer;
+      renderReason();
+      reasonFeedback.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function classPrev() {
+    if (state.choice !== null) {
+      state.choice = null;
+      renderReason();
+      return;
+    }
+    if (reasonOpen) {
+      reasonOpen = false;
+      order.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (!state.picks.length) return;
+    state.outcome = 'open';
+    state.picks = state.picks.slice(0, -1);
+    renderOrder();
+  }
+  function enterClass() {
+    ctx.classMode.enter('challenge', {
+      next: classNext,
+      prev: classPrev,
+      exit: () => {
+        classOn = false;
+        if (!alive) return;
+        // 학생 기록으로 되돌린다
+        state = progress.read(id) || studentState || newRound();
+        studentState = null;
+        wrong = null;
+        transient = '';
+        tipAt = -1;
+        renderOrder();
+        renderReason();
+        updateStats();
+        classButton.focus({ preventScroll: true });
+      },
+    });
+    studentState = { ...state, picks: [...state.picks] };
+    classOn = true;
+    reasonOpen = false;
+    // 같은 문장 묶음으로 처음부터(학생 기록은 그대로 둔다)
+    state = { ...state, picks: [], outcome: 'open', choice: null };
+    wrong = null;
+    transient = '';
+    tipAt = -1;
+    renderOrder();
+    renderReason();
+  }
   root.replaceChildren(header, grid, activityLinks(record, 'challenge'));
 
   function save() {
+    if (classOn) return;
     const canSave = progress.write(id, state);
     resume.textContent = canSave
       ? '풀이 기록은 이 브라우저에 저장됩니다.'
@@ -249,6 +358,7 @@ export function challengeRoom(root, ctx, record, params) {
   }
   function changed() {
     wrong = null;
+    tipAt = -1;
     transient = '';
     save();
     renderOrder();
@@ -303,13 +413,17 @@ export function challengeRoom(root, ctx, record, params) {
     });
     feedback.textContent =
       state.outcome === 'ordered'
-        ? '세 문장이 도감의 순서와 일치합니다.'
+        ? '세 문장이 도감의 순서와 일치합니다.' + (state.hints ? ' 힌트를 ' + state.hints + '번 쓰고 완성했습니다.' : '')
         : state.outcome === 'shown'
-          ? '해설을 열었습니다. 문장을 다시 섞어 풀 수 있습니다.'
+          ? classOn
+            ? '함께 맞춘 해설 순서입니다.'
+            : '해설을 열었습니다. 문장을 다시 섞어 풀 수 있습니다.'
           : transient;
     feedback.hidden = !feedback.textContent;
     feedback.classList.toggle('success', state.outcome === 'ordered');
     check.hidden = done;
+    hintButton.hidden = done;
+    hintButton.textContent = tipAt >= 0 && tipAt === firstMismatch(state.picks) ? '힌트: 문장 놓아 주기' : '힌트: 실마리 보기';
     check.disabled = state.picks.length !== 3;
     reveal.hidden = done;
     retry.hidden = !done;
@@ -346,6 +460,7 @@ export function challengeRoom(root, ctx, record, params) {
     }
   }
   function receive(event) {
+    if (classOn) return;
     if (event.key !== prefix + id && event.key !== null) {
       if (event.key.startsWith(prefix)) updateStats();
       return;
@@ -369,6 +484,7 @@ export function challengeRoom(root, ctx, record, params) {
     });
   }
   return () => {
+    alive = false;
     cancelAnimationFrame(reasonFrame);
     window.removeEventListener('storage', receive);
   };

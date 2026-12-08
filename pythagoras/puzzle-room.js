@@ -9,6 +9,8 @@ import {
   makePuzzle,
   middle,
   pose,
+  nextPlacement,
+  squareNumbers,
   validPlacements,
   verdict,
 } from './puzzle-math.js';
@@ -82,13 +84,16 @@ export function puzzleThumbnail(pieces) {
   });
   return svg;
 }
-export function puzzleRoom(root, byId, id, mode) {
+// ctx = { classMode } (없으면 수업 모드 단추를 두지 않는다)
+export function puzzleRoom(root, byId, id, mode, ctx = {}) {
   const record = byId.get(id);
   const model = makePuzzle(record.drawing.pieces);
   const key = 'atelier-pythagoras-puzzle-v1:' + id + ':' + mode;
   let placed = validPlacements(model, readProgress(key));
   let selected = '',
     hint = false,
+    hintLevel = 0, // 단서 단계: 0 어느 조각부터 → 1 들어갈 자리 → 2 대신 놓기
+    alive = true,
     drag = null,
     layout;
   const positions = new Map(),
@@ -100,6 +105,8 @@ export function puzzleRoom(root, byId, id, mode) {
   title.tabIndex = -1;
   const top = el('div', 'room-heading');
   top.append(title, link(address(id), '이 증명 읽기', 'text-link'));
+  const classButton = ctx.classMode ? button('수업 모드', () => enterClass(), 'solid class-enter') : null;
+  if (classButton) top.append(classButton);
   const intro = el(
     'p',
     'work-intro',
@@ -138,6 +145,21 @@ export function puzzleRoom(root, byId, id, mode) {
       '두 직각변 위의 정사각형 조각과 빗변 위의 정사각형. 아래 선택 상자나 터치로 조각을 놓을 수 있습니다.',
   });
   board.append(cap, svg);
+  const finale = el('div', 'puzzle-finale');
+  const sides = squareNumbers(record.drawing.points);
+  const sameLegs = !sides.whole && Math.abs(sides.a - sides.b) < 1e-6;
+  const finaleEq = sides.whole
+    ? sides.a + '² + ' + sides.b + '² = ' + sides.a * sides.a + ' + ' + sides.b * sides.b + ' = ' + sides.c * sides.c + ' = ' + sides.c + '²'
+    : sameLegs
+      ? 'a² + a² = c²'
+      : 'a² + b² = c²';
+  const finaleNote = sides.whole
+    ? '세 변의 비가 ' + sides.a + ' : ' + sides.b + ' : ' + sides.c + '인 직각삼각형입니다.'
+    : sameLegs
+      ? '두 직각변의 길이가 같은 직각삼각형입니다.'
+      : '';
+  finale.append(el('b', 'puzzle-finale-title', '완성!'), el('p', 'puzzle-finale-eq', finaleEq));
+  if (finaleNote) finale.append(el('p', 'puzzle-finale-note', finaleNote));
   const panel = el('aside', 'puzzle-tools');
   const count = el('b', 'piece-count'),
     filled = el('output', 'area-value');
@@ -177,40 +199,30 @@ export function puzzleRoom(root, byId, id, mode) {
   turns.append(...turnButtons);
   turns.hidden = mode !== 'turn';
   const place = button('이 자리에 놓기', () => attempt(slotPick.select.value), 'solid');
-  const hintBtn = button(
-    '단서 보기',
-    () => {
-      if (!selected) choose(model.parts.find((p) => !placed.has(p.label))?.label || '');
-      hint = !hint;
-      hintBtn.setAttribute('aria-pressed', String(hint));
-      if (hint && selected) {
-        const choices = freeSlots().filter((s) => model.solutions.get(selected).get(s.key).length);
-        announce(
-          '모양과 크기가 맞는 자리 ' +
-            choices.map((s) => s.name).join(' 또는 ') +
-            '에 테두리를 표시했습니다.',
-        );
-      } else announce('단서를 닫았습니다.');
-      draw();
-    },
-    'outline',
-  );
-  hintBtn.setAttribute('aria-pressed', 'false');
-  const undoBtn = button(
-    '되돌리기',
-    () => {
-      if (!undo.length) return;
-      placed = new Map(undo.pop());
-      positions.clear();
-      angles.clear();
-      selected = '';
-      hint = false;
-      save();
-      announce('이전 배치로 돌아갔습니다.');
-      refresh();
-    },
-    'outline',
-  );
+  const HINT_TEXT = ['단서: 어느 조각부터?', '단서: 들어갈 자리', '단서: 대신 놓기'];
+  const hintBtn = button(HINT_TEXT[0], () => giveHint(), 'outline puzzle-hint');
+  function giveHint() {
+    if (placed.size === model.parts.length) return;
+    const mine = selected && !placed.has(selected) ? selected : '';
+    if (hintLevel === 0 || !mine) {
+      const step = nextPlacement(model, placed, mine) || nextPlacement(model, placed);
+      if (!step) return;
+      choose(step.piece);
+      hintLevel = 1;
+      announce(step.piece + '번 조각부터 맞춰 보세요. 반짝이는 조각입니다.');
+    } else if (hintLevel === 1) {
+      hint = true;
+      hintLevel = 2;
+      const choices = freeSlots().filter((s) => model.solutions.get(mine).get(s.key).length);
+      announce('모양과 크기가 맞는 자리 ' + choices.map((s) => s.name).join(' 또는 ') + '에 테두리를 표시했습니다.');
+    } else {
+      const step = nextPlacement(model, placed, mine);
+      if (step) commit(step.piece, step.slot, step.piece + '번 조각을 대신 놓았습니다.');
+      return;
+    }
+    refresh();
+  }
+  const undoBtn = button('되돌리기', () => stepBack(), 'outline');
   const reset = button(
     '처음부터',
     () => {
@@ -220,6 +232,7 @@ export function puzzleRoom(root, byId, id, mode) {
       angles.clear();
       selected = '';
       hint = false;
+      hintLevel = 0;
       save();
       announce('조각을 원래 두 정사각형으로 돌려놓았습니다.');
       refresh();
@@ -238,7 +251,7 @@ export function puzzleRoom(root, byId, id, mode) {
     scope.textContent =
       '원전의 작도 길이를 보완한 열 조각입니다. 보완 근거는 이 증명의 원전 설명에서 확인할 수 있습니다.';
   else scope.hidden = true;
-  panel.append(stat, help, fields, turns, place, more, msg, scope);
+  panel.append(stat, finale, help, fields, turns, place, more, msg, scope);
   const layoutNode = el('div', 'puzzle-layout');
   layoutNode.append(board, panel);
   root.replaceChildren(top, intro, choices, layoutNode);
@@ -254,6 +267,7 @@ export function puzzleRoom(root, byId, id, mode) {
     msg.textContent = text;
   }
   function choose(label) {
+    if (label !== selected) hintLevel = 0;
     selected = label;
     hint = false;
     hintBtn.setAttribute('aria-pressed', 'false');
@@ -272,6 +286,9 @@ export function puzzleRoom(root, byId, id, mode) {
     place.disabled = !selected || !slotPick.select.value;
     for (const b of turnButtons) b.disabled = !selected;
     hintBtn.disabled = placed.size === model.parts.length;
+    hintBtn.textContent = HINT_TEXT[hintLevel];
+    finale.hidden = placed.size !== model.parts.length;
+    help.hidden = place.hidden = fields.hidden = !finale.hidden; // 완성하면 놓기 안내는 숨긴다
     undoBtn.disabled = !undo.length;
     reset.disabled = !placed.size && !positions.size && !angles.size;
   }
@@ -307,6 +324,9 @@ export function puzzleRoom(root, byId, id, mode) {
       draw();
       return;
     }
+    commit(piece, slotKey, piece + '번 조각을 놓았습니다.');
+  }
+  function commit(piece, slotKey, text) {
     undo.push([...placed]);
     placed.set(piece, slotKey);
     positions.delete(piece);
@@ -314,12 +334,25 @@ export function puzzleRoom(root, byId, id, mode) {
     const persisted = save();
     selected = '';
     hint = false;
-    let message = piece + '번 조각을 놓았습니다.';
+    hintLevel = 0;
+    let message = text;
     if (placed.size === model.parts.length)
       message =
         '완성했습니다. 두 정사각형의 조각이 빗변 정사각형을 빈틈없이 채웁니다. 조각의 모양과 넓이는 그대로입니다.';
     if (!persisted) message += ' 진행 상황은 이 탭에서 유지됩니다.';
     announce(message);
+    refresh();
+  }
+  function stepBack() {
+    if (!undo.length) return;
+    placed = new Map(undo.pop());
+    positions.clear();
+    angles.clear();
+    selected = '';
+    hint = false;
+    hintLevel = 0;
+    save();
+    announce('이전 배치로 돌아갔습니다.');
     refresh();
   }
   function refresh() {
@@ -339,7 +372,6 @@ export function puzzleRoom(root, byId, id, mode) {
     count.textContent = placed.size + ' / ' + model.parts.length + '조각';
     filled.textContent = '채운 넓이 ' + Number(pct.toFixed(1)) + '%';
     meter.value = pct;
-    hintBtn.setAttribute('aria-pressed', String(hint));
     updateButtons();
     draw();
   }
@@ -404,7 +436,7 @@ export function puzzleRoom(root, byId, id, mode) {
       const shape = pose(p.local, s.angle, s.flip).map(([x, y]) => [c[0] + x * scale, c[1] + y * scale]);
       const g = svgEl('g', {
         'data-piece': p.label,
-        class: 'move-piece' + (p.label === selected ? ' chosen' : ''),
+        class: 'move-piece' + (p.label === selected ? ' chosen' : '') + (p.label === selected && hintLevel > 0 ? ' hint-pulse' : ''),
       });
       g.append(svgEl('polygon', { points: coords(shape), fill: colors[Number(p.label) - 1] }));
       g.append(svgEl('text', { x: c[0], y: c[1], class: 'piece-label' }, p.label));
@@ -497,5 +529,27 @@ export function puzzleRoom(root, byId, id, mode) {
     );
   const observer = new ResizeObserver(resize);
   observer.observe(board);
-  return () => observer.disconnect();
+  // 수업 모드: → 한 조각씩 대신 놓기(시연), ← 한 조각 되돌리기
+  function enterClass() {
+    ctx.classMode.enter('puzzle', {
+      next: () => {
+        const step = nextPlacement(model, placed);
+        if (step) commit(step.piece, step.slot, step.piece + '번 조각을 놓았습니다.');
+      },
+      prev: () => stepBack(),
+      theme: () => draw(),
+      exit: () => {
+        if (!alive) return;
+        layout = null;
+        requestAnimationFrame(resize);
+        classButton.focus({ preventScroll: true });
+      },
+    });
+    layout = null;
+    requestAnimationFrame(resize);
+  }
+  return () => {
+    alive = false;
+    observer.disconnect();
+  };
 }

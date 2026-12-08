@@ -1,4 +1,6 @@
+import { ROLE_COLORS, BOARD_INK } from './palette.js';
 const NS = 'http://www.w3.org/2000/svg';
+const role3 = ['a', 'b', 'c'];
 const LIGHT = {
   ink: '#285158',
   muted: '#839c99',
@@ -27,7 +29,7 @@ function svgRoot(width, height, label) {
   svg.append(svgElement('title', {}, label));
   return svg;
 }
-function sequence(item, points) {
+export function sequence(item, points) {
   if (Array.isArray(item)) return item;
   const value = String(item || '');
   if (/[\s>|/]/.test(value)) return value.trim().split(/[\s>|/]+/);
@@ -117,21 +119,42 @@ function drawPanel(d, w, h, opts) {
   }
   const map = project(extent, w, h, mini ? 7 : 23);
   const coords = Object.fromEntries(entries.map(([k, p]) => [k, map(p)]));
-  const face = (names, shade, alpha) => {
+  const face = (names, shade, alpha, cls) => {
     if (names.length < 3 || names.some((n) => !coords[n])) return;
-    panel.append(
-      svgElement('polygon', {
-        points: pointString(names.map((n) => coords[n])),
-        fill: shade,
-        'fill-opacity': alpha,
-      }),
-    );
+    const node = svgElement('polygon', {
+      points: pointString(names.map((n) => coords[n])),
+      fill: shade,
+      'fill-opacity': alpha,
+    });
+    if (cls) node.setAttribute('class', cls);
+    panel.append(node);
   };
-  (d.regions || d.polygons || []).forEach((region, i) =>
-    face(sequence(region, points), colors.fill[i % 3], mini ? 0.62 : 0.26),
-  );
+  const area = (names) =>
+    Math.abs(
+      names.reduce((t, n, i) => {
+        const p = coords[n],
+          q = coords[names[(i + 1) % names.length]];
+        return t + p[0] * q[1] - q[0] * p[1];
+      }, 0),
+    ) / 2;
+  const role = opts.role && ['right', ...role3].every((k) => k === 'right' ? coords[opts.role.right] : opts.role[k]?.every((n) => coords[n])) ? opts.role : null;
+  const rc = dark ? ROLE_COLORS.dark : ROLE_COLORS.light;
+  const same = (x, y) => x.length === y.length && x.every((n) => y.includes(n));
+  const roleSquares = role ? role3.filter((k) => role.squares?.[k]).map((k) => [k, role.squares[k]]) : [];
+  (d.regions || d.polygons || []).forEach((region, i) => {
+    const names = sequence(region, points);
+    if (!role) return face(names, colors.fill[i % 3], mini ? 0.62 : 0.26);
+    if (roleSquares.some(([, sq]) => same(sq, names))) return;
+    if (same(names, [role.right, role.c[0], role.c[1]])) return face(names, rc.tri, mini ? 0.7 : 0.2);
+    face(names, rc.neutral, mini ? 0.35 : 0.16);
+  });
+  for (const [k, sq] of roleSquares) face(sq, rc[k].fill, mini ? 0.78 : dark ? 0.42 : 0.32);
   const refs = references(sentence, points);
-  if (!mini) refs.regions.slice(0, 4).forEach((r, i) => face(r, colors.fill[i % 3], 0.18));
+  // 이 단계 해설에 나온 도형 중 가장 큰 것 하나를 옅게 칠해 단계마다 그림이 달라 보이게 한다
+  if (!mini && refs.regions.length) {
+    const biggest = refs.regions.reduce((x, y) => (area(y) > area(x) ? y : x));
+    face(biggest, dark ? '#f6e7b0' : '#e2b350', 0.3, 'step-face');
+  }
   for (const circle of d.circles || []) {
     const [o, a] = sequence(circle, points);
     if (!coords[o] || !coords[a]) continue;
@@ -166,6 +189,7 @@ function drawPanel(d, w, h, opts) {
       );
     }
   const strokes = [];
+  const roleSpots = [];
   const drawLines = (items, dashed = false) => {
     for (const raw of items || []) {
       const names = sequence(raw, points);
@@ -208,6 +232,83 @@ function drawPanel(d, w, h, opts) {
   };
   drawLines(d.lines);
   drawLines(d.dashed, true);
+  if (role) {
+    // 세 변을 역할 색으로 굵게, 변 바깥쪽에 a·b·빗변 글자(작은 그림은 색만)
+    const corner = (k) => (k === 'c' ? role.right : role[k][1] === role.c[0] ? role.c[1] : role.c[0]);
+    for (const k of role3) {
+      const [p, q] = role[k].map((n) => coords[n]);
+      panel.append(
+        svgElement('line', {
+          x1: p[0],
+          y1: p[1],
+          x2: q[0],
+          y2: q[1],
+          stroke: rc[k].edge,
+          'stroke-width': mini ? 2.2 : 3,
+          'stroke-linecap': 'round',
+        }),
+      );
+      if (mini) continue;
+      strokes.push([p, q]);
+      const name = k === 'c' ? role.hypName || 'c' : k;
+      const square = role.squares?.[k];
+      let at, text, fontSize;
+      if (square) {
+        // 첫 화면처럼 정사각형 가운데에 a² b² c²
+        const corners = square.map((n) => coords[n]);
+        at = mid(corners[0], corners[2]);
+        text = name + '²';
+        fontSize = Math.max(13, Math.min(24, distance(p, q) * 0.3));
+        // 가운데에 다른 점(페리갈의 중심 O 등)이 있으면 삼각형 반대쪽으로 비켜 쓴다
+        const others = [
+          ...Object.entries(coords)
+            .filter(([n]) => !square.includes(n))
+            .map(([, c]) => c),
+          ...(d.marks || []).map((m) => m.at || m.point).filter(Array.isArray).map(map),
+        ];
+        const room = (c) => Math.min(Infinity, ...others.map((o) => distance(o, c)));
+        if (room(at) < fontSize * 1.6) {
+          // 가운데와 네 꼭짓점 쪽 1/4 지점 가운데 다른 점에서 가장 먼 곳
+          const centre = at;
+          const toward = (c, f) => [centre[0] + (c[0] - centre[0]) * f, centre[1] + (c[1] - centre[1]) * f];
+          const edges = corners.map((c, i) => mid(c, corners[(i + 1) % 4]));
+          const spots = [centre];
+          for (const f of [0.25, 0.4]) for (const c of [...corners, ...edges]) spots.push(toward(c, f));
+          at = spots.reduce((x, y) => (room(y) > room(x) ? y : x));
+        }
+      } else {
+        const m = mid(p, q),
+          o = coords[corner(k)],
+          away = [m[0] - o[0], m[1] - o[1]],
+          size = Math.hypot(...away) || 1;
+        at = [m[0] + (away[0] / size) * 15, m[1] + (away[1] / size) * 15];
+        text = name;
+        fontSize = 15;
+      }
+      roleSpots.push(at);
+      panel.append(
+        svgElement(
+          'text',
+          {
+            x: at[0],
+            y: at[1],
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            'font-size': fontSize,
+            'font-style': 'italic',
+            'font-family': 'Georgia, serif',
+            'font-weight': 700,
+            fill: rc[k].edge,
+            stroke: dark ? '#12343b' : '#ffffff',
+            'stroke-width': 3,
+            'paint-order': 'stroke',
+            class: 'role-label',
+          },
+          text,
+        ),
+      );
+    }
+  }
   if (!mini) {
     for (const mark of d.marks || []) {
       const pos = mark.at || mark.point;
@@ -297,15 +398,52 @@ function drawPanel(d, w, h, opts) {
     }
   }
   if (!mini && opts.overlay) opts.overlay(panel, map);
-  if (!mini && labels) {
+  // 해설 글자를 가리키면 그 점·선분·도형을 강조한다
+  const hl = (opts.highlight || []).every((n) => coords[n]) ? opts.highlight || [] : [];
+  if (!mini && hl.length) {
+    const ink = dark ? '#ffe08a' : '#b06a00';
+    const at = hl.map((n) => coords[n]);
+    if (hl.length >= 3)
+      panel.append(
+        svgElement('polygon', {
+          points: pointString(at),
+          fill: ink,
+          'fill-opacity': 0.55,
+          stroke: ink,
+          'stroke-width': 3,
+          'stroke-linejoin': 'round',
+          class: 'hl-face',
+        }),
+      );
+    else if (hl.length === 2)
+      panel.append(
+        svgElement('line', {
+          x1: at[0][0],
+          y1: at[0][1],
+          x2: at[1][0],
+          y2: at[1][1],
+          stroke: ink,
+          'stroke-width': 5,
+          'stroke-linecap': 'round',
+          class: 'hl-edge',
+        }),
+      );
+    else
+      panel.append(
+        svgElement('circle', { cx: at[0][0], cy: at[0][1], r: 6, fill: ink, stroke: dark ? '#12343b' : '#fff', 'stroke-width': 2, class: 'hl-point' }),
+      );
+  }
+  if (!mini && (labels || hl.length)) {
     const center = [w / 2, h / 2],
-      placed = [];
+      placed = [...roleSpots];
     const extra = Object.keys(coords).filter((n) => /^[A-Z][0-9′']*$/.test(n) && sentence?.includes(n));
-    const allow = new Set([
-      ...(d.labels || Object.keys(coords)),
-      ...extra,
-      ...(focusEdge || '').split('|').filter(Boolean),
-    ]);
+    const allow = new Set(
+      labels
+        ? [...(d.labels || Object.keys(coords)), ...extra, ...(focusEdge || '').split('|').filter(Boolean), ...hl]
+        : hl,
+    );
+    // 장면이 끝에 보여 줄 이름은 시작 그림에서 숨긴다(본문에 나와도)
+    for (const name of d.hidden || []) allow.delete(name);
     for (const name of allow) {
       const p = coords[name];
       if (!p) continue;
@@ -336,12 +474,14 @@ function drawPanel(d, w, h, opts) {
 export function geometry(d, label, opts = {}) {
   const settings = { mini: false, labels: true, dark: true, sentence: '', ...opts };
   const panels = d.panels || [d];
+  const roles = settings.roles || [];
+  const shown = settings.mini ? null : roles.find((r) => r && r.hypName && r.hypName !== 'c');
   const w = settings.mini ? 115 : settings.width || 455,
     h = settings.mini ? 82 : 265;
-  const svg = svgRoot(w, h, label);
+  const svg = svgRoot(w, h + (shown ? 20 : 0), label);
   const cell = w / panels.length;
   panels.forEach((p, i) => {
-    const g = drawPanel(p, cell, h, settings);
+    const g = drawPanel(p, cell, h, { ...settings, role: roles[i] || null });
     g.setAttribute('transform', `translate(${i * cell} 0)`);
     svg.append(g);
     if (i)
@@ -353,6 +493,23 @@ export function geometry(d, label, opts = {}) {
         }),
       );
   });
+  // 원전이 빗변을 다른 글자로 쓰면 그림 아래 한 줄로 알려 준다
+  if (shown)
+    svg.append(
+      svgElement(
+        'text',
+        {
+          x: w / 2,
+          y: h + 8,
+          'text-anchor': 'middle',
+          'font-size': 12.5,
+          fill: settings.dark ? '#cfe2dd' : '#36585c',
+          'font-family': 'system-ui, sans-serif',
+          class: 'role-note',
+        },
+        '빗변 = c (이 증명에서는 ' + shown.hypName + ')',
+      ),
+    );
   return svg;
 }
 function polygon(svg, points, fill, stroke, alpha = 0.75) {
@@ -396,7 +553,9 @@ export function triangleRelation(a, b, degrees) {
   const cSquared = degrees === 90 ? sum : sum - 2 * a * b * Math.cos(angle);
   return { angle, sum, cSquared, sign: degrees === 90 ? '=' : degrees < 90 ? '>' : '<' };
 }
-export function squares(a, b, degrees = 90) {
+export function squares(a, b, degrees = 90, { dark = true } = {}) {
+  const RC = ROLE_COLORS[dark ? 'dark' : 'light'],
+    INK = BOARD_INK[dark ? 'dark' : 'light'];
   const { angle } = triangleRelation(a, b, degrees);
   const h = [0, 0],
     x = [a, 0],
@@ -406,8 +565,8 @@ export function squares(a, b, degrees = 90) {
     v = 258,
     scale = project(polys.flat(), w, v, 16);
   const svg = svgRoot(w, v, '변 a와 b 사이의 각 ' + degrees + '도와 세 변에 그린 정사각형');
-  const fill = ['#b17c43', '#439f8e', '#6285b3'],
-    edge = ['#ffce8d', '#8ce9d1', '#bbd3f8'];
+  const fill = role3.map((k) => RC[k].fill),
+    edge = role3.map((k) => RC[k].edge);
   polys.forEach((points, i) => {
     const p = points.map(scale);
     polygon(svg, p, fill[i], edge[i], 0.76);
@@ -417,11 +576,11 @@ export function squares(a, b, degrees = 90) {
         svg,
         mid(p[0], p[2]),
         ['a²', 'b²', 'c²'][i],
-        '#fff8e8',
+        INK.label,
         Math.max(13, Math.min(25, length * 0.37)),
       );
   });
-  polygon(svg, [h, x, y].map(scale), '#ecf3e0', '#f2f0d2', 0.95);
+  polygon(svg, [h, x, y].map(scale), RC.tri, INK.triEdge, 0.95);
   const rr = Math.min(a, b) * 0.18;
   const right = (
     degrees === 90

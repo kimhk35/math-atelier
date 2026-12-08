@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const folder = 'pythagoras';
-const version = '20261204-pythagoras-theatre';
+const version = '20261208-pythagoras-predict-more';
 const expected = { A: 109, G: 256, Q: 4, D: 2 };
 const files = fs.readdirSync(path.join(folder, 'data')).filter((name) => name.endsWith('.json'));
 const records = files.flatMap((name) => JSON.parse(fs.readFileSync(path.join(folder, 'data', name), 'utf8')));
@@ -92,22 +92,12 @@ edit('sw.js', (s) => {
   s = s.replace(/const VERSION = "[^"]+";/, 'const VERSION = "' + version + '";');
   const urls = [
     '/pythagoras/',
-    '/pythagoras/lab.css',
-    '/pythagoras/lab.js',
-    '/pythagoras/diagram.js',
-    '/pythagoras/elements.js',
-    '/pythagoras/workroom.css',
-    '/pythagoras/stage.css',
-    '/pythagoras/activity.js',
-    '/pythagoras/stage.js',
-    '/pythagoras/stage-geometry.js',
-    '/pythagoras/challenge.js',
-    '/pythagoras/reason-questions.js',
-    '/pythagoras/compare.js',
-    '/pythagoras/puzzle-room.js',
-    '/pythagoras/puzzle-math.js',
-    '/pythagoras/notebook.js',
-    '/pythagoras/cover.svg',
+    // 화면 파일은 폴더에서 모두 모은다(새 파일을 빠뜨리면 오프라인에서 화면이 깨짐)
+    ...fs
+      .readdirSync(folder)
+      .filter((f) => /\.(js|css|svg)$/.test(f))
+      .sort()
+      .map((f) => '/pythagoras/' + f),
     ...files.map((f) => '/pythagoras/data/' + f),
   ];
   return insert(s, 'const CORE = [', 'const CORE = [' + urls.map((u) => JSON.stringify(u)).join(',') + ',');

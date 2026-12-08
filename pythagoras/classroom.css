@@ -1,0 +1,240 @@
+/* 수업 모드: 화면에 띄워 설명하기 좋게 그림과 해설을 크게 */
+.class-enter {
+  white-space: nowrap;
+}
+html.class-mode body {
+  overflow: hidden;
+}
+html.class-mode .mast,
+html.class-mode .foot,
+html.class-mode .skip {
+  display: none;
+}
+.class-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  word-break: keep-all;
+}
+.class-bar button {
+  font-size: 1.1rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.2rem;
+  white-space: nowrap;
+}
+.class-hint {
+  color: var(--sub);
+  font-size: 0.9rem;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .class-hint {
+    display: none;
+  }
+  .class-bar button {
+    font-size: 1rem;
+    padding: 0.45rem 0.8rem;
+  }
+}
+
+/* 도감 */
+html[data-class-view='reader'] #reader {
+  position: fixed;
+  inset: 0 0 5.4rem 0;
+  z-index: 50;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.5rem 0.5rem;
+  background: var(--paper);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+html[data-class-view='reader'] #reader > :not(.reader-grid):not(#proof-title):not(.type-line) {
+  display: none;
+}
+html[data-class-view='reader'] #proof-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  margin: 0 0 0.6rem;
+}
+html[data-class-view='reader'] .type-line {
+  margin: 0;
+}
+html[data-class-view='reader'] .reader-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+html[data-class-view='reader'] .proof-board,
+html[data-class-view='reader'] .steps {
+  min-height: 0;
+  overflow: auto;
+}
+html[data-class-view='reader'] #diagram-tools {
+  display: none;
+}
+html[data-class-view='reader'] .proof-board #proof-drawing {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 12rem;
+}
+html[data-class-view='reader'] .formula {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+}
+html[data-class-view='reader'] .steps {
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  line-height: 1.6;
+}
+html[data-class-view='reader'] .steps h2 {
+  font-size: 1.1em;
+}
+html[data-class-view='reader'] .step-buttons {
+  display: none;
+}
+html[data-class-view='reader'] .step-tab {
+  font-size: 1.1rem;
+  min-width: 3rem;
+  min-height: 3rem;
+}
+/* 해설 가리기(H): 질문 카드는 남기고 해설·확인 결과만 가린다 */
+html.class-notes-hidden .step-content > :not(.predict-card),
+html.class-notes-hidden #formula {
+  visibility: hidden;
+}
+html.class-notes-hidden #predict-result {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  html[data-class-view='reader'] .reader-grid {
+    grid-template-columns: 1fr;
+  }
+  html[data-class-view='reader'] .reader-grid {
+    flex: none;
+  }
+  html[data-class-view='reader'] .proof-board #proof-drawing {
+    flex: none;
+    height: 42vh;
+  }
+  html[data-class-view='reader'] #reader,
+  html[data-class-view='hero'] #lab {
+    bottom: 3.8rem;
+  }
+  .class-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+  .class-bar button {
+    min-height: 2.6rem;
+  }
+}
+
+/* 첫 화면 */
+html[data-class-view='hero'] #lab {
+  position: fixed;
+  inset: 0 0 5.4rem 0;
+  z-index: 50;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem 2rem;
+  background: var(--paper);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: center;
+  overflow: auto;
+}
+html[data-class-view='hero'] #lab .hero-intro {
+  font-size: 1.2rem;
+}
+html[data-class-view='hero'] #hero-class,
+html[data-class-view='hero'] #angle-experiment {
+  display: none;
+}
+html[data-class-view='hero'] .hero-drawing {
+  height: min(58vh, 48vw);
+}
+html[data-class-view='hero'] #hero-equation {
+  font-size: 1.5em;
+}
+
+/* 밝은 배경(프로젝터가 어두울 때) */
+html[data-class-theme='light'] .board {
+  background: #fbfaf3;
+  color: #1b2a2c;
+  border-color: #c9d4cf;
+  background-image: none;
+}
+html[data-class-theme='light'] .board figcaption,
+html[data-class-theme='light'] .board .formula,
+html[data-class-theme='light'] .board .board-eq {
+  color: #1b2a2c;
+}
+/* 어두운 그림판용 연한 보조 글자(그림 번호·관계식 보충 설명)를 밝은 배경에서도 읽히게 */
+html[data-class-theme='light'] .board figcaption span,
+html[data-class-theme='light'] .formula-note {
+  color: #55706c;
+}
+/* 첫 화면 보기 단추·조각 옮기기 막대 */
+html[data-class-theme='light'] .hero-views button:not([aria-pressed='true']) {
+  color: #1b2a2c;
+  border-color: #8aa19c;
+}
+html[data-class-theme='light'] .hero-move {
+  color: #1b2a2c;
+}
+html[data-class-theme='light'] .hero-move .outline {
+  background: #ffffff;
+  color: #1b2a2c;
+  border-color: #8aa19c;
+}
+html[data-class-theme='light'] .board .a-ink {
+  color: #94591b;
+}
+html[data-class-theme='light'] .board .b-ink {
+  color: #17725f;
+}
+html[data-class-theme='light'] .board .c-ink {
+  color: #3a5d93;
+}
+html[data-class-view='reader'] .step-content p {
+  font-size: inherit;
+}
+/* 수업 모드: 질문 카드가 한 화면에 들어오게 */
+html[data-class-view='reader'] #steps-heading {
+  display: none;
+}
+html[data-class-view='reader'] .step-content .predict-ask {
+  font-size: 1em;
+}
+html[data-class-view='reader'] .predict-choice {
+  font-size: 0.85em;
+  padding: 0.35rem 0.7rem;
+}
+html[data-class-view='reader'] .step-content .predict-result p {
+  font-size: 0.8em;
+}
+/* 수업 모드 확인 화면: 원전 해설은 숨기고 장면 설명만(한 화면에 들어오게, 수업 모드 밖에서는 그대로) */
+html[data-class-view='reader'] #source-label,
+html[data-class-view='reader'] .step-content #step-text.source-small {
+  display: none;
+}
+/* 첫 화면 수업 모드의 해설 가리기: 관계식 숫자를 가려 학생이 먼저 계산해 보게 */
+html.class-notes-hidden[data-class-view='hero'] #hero-equation {
+  visibility: hidden;
+}

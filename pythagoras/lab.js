@@ -1,3 +1,6 @@
+import { predictCard } from './predict-card.js';
+import { lessonRoom } from './lesson.js';
+import { applyRoom } from './apply.js';
 import {
   geometry,
   squares,
@@ -10,13 +13,168 @@ import {
   segmentChoices,
 } from './diagram.js';
 
-import { GROUP, el, link, sourceLink, button, copyUrl, idOf, groupText, address } from './elements.js';
+import {
+  GROUP,
+  el,
+  link,
+  sourceLink,
+  button,
+  copyUrl,
+  idOf,
+  groupText,
+  address,
+  replaceViewHash,
+  isLocalReplacement,
+} from './elements.js';
 import { comparison, comparisonLink } from './compare.js';
 import { puzzleRoom, puzzleId, puzzleThumbnail } from './puzzle-room.js';
 import { proofNotebook, notesRoom, worksheet } from './notebook.js';
 import { stageRoom } from './stage.js';
 import { challengeRoom } from './challenge.js';
 import { sceneLabels } from './activity.js';
+import { recordRoles, rolesFor } from './roles.js';
+import { formulaNode } from './formula.js';
+import { linkSentence } from './linking.js';
+import { createClassMode } from './classroom.js';
+import { gridSquares, rearrangement } from './hero-views.js';
+// 첫 화면 보기: area(넓이 비교) | grid(칸 세기) | move(조각 옮기기)
+let heroView = 'area',
+  moveHandle = 0;
+function setHeroView(view, update = true) {
+  heroView = ['grid', 'move'].includes(view) ? view : 'area';
+  for (const b of document.querySelectorAll('#hero-views button'))
+    b.setAttribute('aria-pressed', String(b.dataset.view === heroView));
+  if (update) replaceViewHash(heroView === 'area' ? '#lab' : '#lab?view=' + heroView);
+  hero();
+}
+function playMove() {
+  cancelAnimationFrame(moveHandle);
+  const input = document.getElementById('move-t');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    input.value = '100';
+    return hero();
+  }
+  let start = 0;
+  const tick = (now) => {
+    if (!start) start = now;
+    const t = Math.min(1, (now - start) / 2400);
+    input.value = String(Math.round(t * 100));
+    hero();
+    if (t < 1) moveHandle = requestAnimationFrame(tick);
+  };
+  moveHandle = requestAnimationFrame(tick);
+}
+import { STAGE_IDS, sceneController, sceneCaption } from './stage-geometry.js';
+import {
+  predictEnabled,
+  setPredictEnabled,
+  stepEnter,
+  choose,
+  startPlay,
+  finish,
+  classNext,
+  choiceKey,
+} from './predict.js';
+// 도감 그림 자리에서 상영관 장면을 움직여 보기. '예측 먼저'가 켜져 있으면 장면을 멈춘 채 질문부터.
+let moving = false,
+  stopMotion = () => {},
+  scene = null,
+  guess = { phase: 'off' };
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const storage = () => {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return null;
+  }
+};
+function playStep() {
+  stopMotion();
+  guess = stepEnter(idOf(readerRecord), step, predictEnabled(storage()));
+  scene = sceneController($('proof-drawing'), readerRecord, step, {
+    reduce: reduceMotion(),
+    dark: boardDark(),
+    onDone: () => {
+      guess = finish(guess);
+      renderStepText();
+    },
+  });
+  stopMotion = scene.stop;
+  if (guess.phase === 'off') scene.play();
+  renderStepText();
+}
+function playGuess() {
+  if (guess.phase !== 'ask') return;
+  guess = startPlay(guess);
+  renderStepText();
+  scene.play();
+}
+function pickGuess(i) {
+  guess = choose(guess, i);
+  renderStepText();
+  // 카드를 다시 그려도 고른 선택지에 키보드 위치를 둔다
+  $('predict-card').querySelectorAll('.predict-choice')[i]?.focus({ preventScroll: true });
+}
+function setMoving(value) {
+  moving = value;
+  const b = document.getElementById('motion-toggle');
+  if (b) {
+    b.textContent = value ? '원래 그림 보기' : '움직여 보기';
+    b.setAttribute('aria-pressed', String(value));
+  }
+  classMode?.refresh?.();
+  if (value) playStep();
+  else {
+    stopMotion();
+    stopMotion = () => {};
+    const wasPlaying = !!scene;
+    scene = null;
+    guess = { phase: 'off' };
+    renderStepText();
+    if (wasPlaying) showDiagram();
+  }
+}
+function setPredict(on) {
+  setPredictEnabled(storage(), on);
+  const b = document.getElementById('predict-toggle');
+  if (b) b.setAttribute('aria-pressed', String(on));
+  if (moving) playStep();
+}
+// 해설 칸: 움직여 보기를 끄면 원전 해설만, 켜면 질문 카드 → (확인 뒤) 장면 설명 + 작은 원전 해설
+function renderStepText() {
+  const card = $('predict-card'),
+    caption = $('scene-caption'),
+    label = $('source-label'),
+    text = $('step-text');
+  if (!card || !readerRecord) return;
+  const asking = moving && (guess.phase === 'ask' || guess.phase === 'playing');
+  const explained = moving && !asking;
+  card.hidden = !(moving && guess.phase !== 'off');
+  caption.hidden = !explained;
+  label.hidden = !explained;
+  text.hidden = asking;
+  text.classList.toggle('source-small', explained);
+  // 관계식 칸도 답을 알려 주므로 질문 중에는 가린다(자리는 그대로)
+  $('formula').style.visibility = asking ? 'hidden' : '';
+  caption.textContent = explained ? sceneCaption(readerRecord, step) : '';
+  if (card.hidden) return card.replaceChildren();
+  card.replaceChildren(...predictCard(guess, { onPick: pickGuess, onPlay: playGuess }));
+  // 수업 모드처럼 칸이 좁으면 확인 결과가 보이게 내린다
+  if (guess.phase === 'done') card.querySelector('#predict-result')?.scrollIntoView?.({ block: 'nearest' });
+}
+// 질문 카드가 보일 때만 1·2·3으로 고른다
+document.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+  if (!moving || guess.phase !== 'ask' || $('reader').hidden) return;
+  if (document.querySelector('dialog[open]')) return; // 그림 확대 창이 열려 있으면 뒤 카드는 고르지 않음
+  const i = choiceKey(event.key, event.target);
+  if (i === null) return;
+  event.preventDefault();
+  pickGuess(i);
+});
+const classMode = createClassMode();
+// 수업 모드에서 밝은 배경을 고르면 그림도 밝은 배경용 색으로 그린다
+const boardDark = () => !(classMode.active && document.documentElement.dataset.classTheme === 'light');
 const $ = (id) => document.getElementById(id);
 const GUIDES = {
   A1: {
@@ -81,6 +239,8 @@ let readerRecord = null,
   labels = true,
   lastList = '',
   focusEdge = '',
+  highlight = [],
+  pinned = null,
   whichPanel = -1,
   motion = { selection: '', fraction: 0 },
   loaded = false;
@@ -154,7 +314,17 @@ function hero() {
         : '끼인각이 90°보다 커서 맞은편 정사각형의 넓이가 두 넓이의 합보다 큽니다.';
   const rounded = Math.abs(cSquared - Number(numberFormat(cSquared))) > 1e-7;
   $('angle-result').textContent = feedback + (rounded ? ' c²는 소수 셋째 자리까지 표시합니다.' : '');
-  $('hero-drawing').replaceChildren(squares(a, b, degrees));
+  // 각도 실험 중에는 보기 전환 없이 기존 넓이 비교만
+  const view = experiment ? 'area' : heroView;
+  $('hero-views').hidden = experiment;
+  $('hero-move').hidden = view !== 'move';
+  $('hero-drawing').replaceChildren(
+    view === 'grid'
+      ? gridSquares(a, b, { dark: boardDark() })
+      : view === 'move'
+        ? rearrangement(a, b, Number($('move-t').value) / 100, { dark: boardDark() })
+        : squares(a, b, degrees, { dark: boardDark() }),
+  );
   const formula = el('div', 'eq-symbols'),
     values = el('div', 'eq-values');
   for (const [row, items] of [
@@ -214,7 +384,11 @@ function featured() {
     const drawing = el('span', 'featured-icon');
     drawing.setAttribute('aria-hidden', 'true');
     drawing.append(
-      geometry(g.construct ? g.construct(0.62) : r.drawing, g.name, { mini: true, dark: false }),
+      geometry(g.construct ? g.construct(0.62) : r.drawing, g.name, {
+        mini: true,
+        dark: false,
+        roles: rolesFor(r, g.construct ? g.construct(0.62) : r.drawing),
+      }),
     );
     const copy = el('span');
     copy.append(el('small', '', g.aside + ' / ' + groupText(r)), el('strong', '', g.name));
@@ -233,7 +407,7 @@ function catalogAddress() {
 }
 function updateSearchUrl() {
   lastList = catalogAddress();
-  history.replaceState(null, '', lastList);
+  replaceViewHash(lastList);
 }
 function normalize(text) {
   return String(text || '')
@@ -295,7 +469,7 @@ function renderCatalog() {
       a = link(address(id), '', 'proof-card');
     const thumb = el('span', 'thumb');
     thumb.setAttribute('aria-hidden', 'true');
-    thumb.append(geometry(r.drawing, r.title, { mini: true, dark: false }));
+    thumb.append(geometry(r.drawing, r.title, { mini: true, dark: false, roles: recordRoles(r) }));
     const copy = el('span', 'card-copy');
     copy.append(
       el('small', '', groupText(r) + (r.status ? ' / ' + STATUS[r.status][0] : '')),
@@ -372,15 +546,23 @@ function selectedDrawing() {
   const drawing = workDrawing();
   return drawing.panels?.[whichPanel] || drawing;
 }
+function currentRoles() {
+  const all = rolesFor(readerRecord, workDrawing());
+  return whichPanel >= 0 && workDrawing().panels ? [all[whichPanel]] : all;
+}
 function proofSvg() {
   return geometry(selectedDrawing(), readerRecord.title + ' / ' + readerRecord.steps[step], {
     labels,
     sentence: readerRecord.steps[step],
     focusEdge,
+    highlight,
     motion,
+    dark: boardDark(),
+    roles: currentRoles(),
   });
 }
 function showDiagram() {
+  if (moving) return playStep();
   $('proof-drawing').replaceChildren(proofSvg());
   if (dialog.open) {
     modalSvg.replaceChildren(proofSvg());
@@ -510,12 +692,43 @@ function renderTools() {
     );
   $('diagram-tools').replaceChildren(...controls);
 }
+// 해설 문장: 그림에 있는 이름은 눌러서 그림에서 찾을 수 있는 단추가 된다
+function stepParts() {
+  const panels = whichPanel >= 0 && workDrawing().panels ? [selectedDrawing()] : workDrawing().panels || [workDrawing()];
+  return linkSentence(readerRecord.steps[step], panels).map((part) => {
+    if (!part.names) return document.createTextNode(part.text);
+    const ref = button(part.text, () => {
+      pinned = pinned === ref ? null : ref;
+      for (const other of $('step-text').querySelectorAll('.ref')) other.setAttribute('aria-pressed', String(other === pinned));
+      showHighlight(pinned ? part.names : []);
+    }, 'ref');
+    ref.setAttribute('aria-pressed', 'false');
+    ref.setAttribute('aria-label', part.text + ' 그림에서 찾기');
+    const on = () => showHighlight(part.names);
+    const off = () => showHighlight(pinned ? pinnedNames() : []);
+    ref.addEventListener('pointerenter', on);
+    ref.addEventListener('focus', on);
+    ref.addEventListener('pointerleave', off);
+    ref.addEventListener('blur', off);
+    ref.dataset.names = part.names.join(' ');
+    return ref;
+  });
+}
+const pinnedNames = () => (pinned ? pinned.dataset.names.split(' ') : []);
+function showHighlight(names) {
+  if (names.join() === highlight.join()) return;
+  highlight = names;
+  if (moving) return; // 움직이는 장면을 처음부터 다시 돌리지 않는다
+  showDiagram();
+}
 function setStep(index, update = true) {
   step = Math.max(0, Math.min(index, readerRecord.steps.length - 1));
-  if (update) history.replaceState(null, '', address(idOf(readerRecord), step));
+  if (update) replaceViewHash(address(idOf(readerRecord), step));
   const names = sceneLabels(readerRecord);
   $('step-name').textContent = step + 1 + '단계 / ' + (names[step] || '이어 보기');
-  $('step-text').textContent = readerRecord.steps[step];
+  highlight = [];
+  pinned = null;
+  $('step-text').replaceChildren(...stepParts());
   $('step-tabs').replaceChildren(
     ...readerRecord.steps.map((_, i) => {
       const b = button(String(i + 1), () => setStep(i), 'step-tab');
@@ -526,7 +739,7 @@ function setStep(index, update = true) {
   );
   $('step-prev').disabled = step === 0;
   $('step-next').disabled = step === readerRecord.steps.length - 1;
-  $('formula').replaceChildren(document.createTextNode(readerRecord.visual));
+  $('formula').replaceChildren(formulaNode(readerRecord.visual, currentRoles().find(Boolean)?.hypName));
   if (readerRecord.visualNote) $('formula').append(el('small', 'formula-note', readerRecord.visualNote));
   showDiagram();
 }
@@ -556,6 +769,7 @@ function readerSource(r) {
   $('proof-source').replaceChildren(entry, intro, links);
 }
 function showReader(r, initialStep) {
+  setMoving(false);
   readerRecord = r;
   ratio = 0.62;
   labels = true;
@@ -578,11 +792,22 @@ function showReader(r, initialStep) {
   setStep(initialStep, false);
   proofNotebook($('proof-notebook'), r);
   const id = idOf(r);
-  const activities = [
-    link('#stage/' + id, '상영관에서 보기', 'solid action-link'),
+  const activities = [];
+  if (STAGE_IDS.includes(id)) {
+    const motion = button('움직여 보기', () => setMoving(!moving), 'solid');
+    motion.id = 'motion-toggle';
+    motion.setAttribute('aria-pressed', 'false');
+    const ahead = button('예측 먼저', () => setPredict(!predictEnabled(storage())), 'outline');
+    ahead.id = 'predict-toggle';
+    ahead.title = '움직여 보기를 켰을 때 장면을 틀기 전에 질문을 먼저 보여 줍니다';
+    ahead.setAttribute('aria-pressed', String(predictEnabled(storage())));
+    activities.push(motion, ahead);
+  }
+  activities.push(
+    link('#stage/' + id, '상영관에서 보기', STAGE_IDS.includes(id) ? 'outline action-link' : 'solid action-link'),
     link('#challenge/' + id, '논증 도전', 'outline action-link'),
     link(comparisonLink(id), '다른 증명과 비교', 'outline action-link'),
-  ];
+  );
   if (puzzleId(id))
     activities.push(link('#puzzle/' + puzzleId(id), '이 분할로 퍼즐 풀기', 'outline action-link'));
   activities.push(button('빈 활동지', () => worksheet([r], { diagrams: [workDrawing()] }), 'outline'));
@@ -607,16 +832,35 @@ function showReader(r, initialStep) {
 }
 function route() {
   if (!loaded) return;
-  const [hash, params = ''] = location.hash.slice(1).split('?'),
-    p = new URLSearchParams(params);
+  // 수업 화면 등 열린 방을 먼저 정리한 뒤 수업 모드를 끈다(수업 화면이 첫 화면으로 되돌리지 않게)
   if (leaveRoom) {
     leaveRoom();
     leaveRoom = null;
   }
+  classMode.exit();
+  setMoving(false);
+  const [hash, params = ''] = location.hash.slice(1).split('?'),
+    p = new URLSearchParams(params);
   const room = $('workroom');
   room.hidden = true;
+  const lesson = $('lesson');
+  lesson.hidden = true;
+  lesson.replaceChildren();
   const [kind, first, second] = hash.split('/');
-  if (['compare', 'puzzle', 'notes', 'stage', 'challenge'].includes(kind)) {
+  if (kind === 'lesson') {
+    $('overview').hidden = true;
+    $('reader').hidden = true;
+    readerRecord = null;
+    lesson.hidden = false;
+    leaveRoom = lessonRoom(
+      lesson,
+      { byId, classMode, dark: boardDark, reduce: reduceMotion },
+      (Number(p.get('s')) || 1) - 1,
+    );
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (['compare', 'puzzle', 'notes', 'stage', 'challenge', 'apply'].includes(kind)) {
     $('overview').hidden = true;
     $('reader').hidden = true;
     room.hidden = false;
@@ -625,7 +869,7 @@ function route() {
     if (kind === 'stage' || kind === 'challenge') {
       const record = byId.get(first?.toUpperCase()) || byId.get('G33');
       const show = kind === 'stage' ? stageRoom : challengeRoom;
-      leaveRoom = show(room, { records, byId, statuses: STATUS }, record, p);
+      leaveRoom = show(room, { records, byId, statuses: STATUS, classMode }, record, p);
     } else if (kind === 'compare') {
       const other = byId.has(second?.toUpperCase()) ? second.toUpperCase() : 'G33';
       const right = other === left ? (left === 'G33' ? 'A1' : 'G33') : other;
@@ -636,7 +880,10 @@ function route() {
         byId,
         puzzleId(first?.toUpperCase()) || 'G16',
         p.get('mode') === 'turn' ? 'turn' : 'place',
+        { classMode },
       );
+    } else if (kind === 'apply') {
+      leaveRoom = applyRoom(room, { classMode, dark: boardDark }, p.get('tab'));
     } else notesRoom(room, records);
     document.title = $('work-title').textContent + ' | 피타고라스 정리 탐구실';
     window.scrollTo(0, 0);
@@ -693,6 +940,7 @@ function route() {
       $('sources').querySelector('details').open = true;
       requestAnimationFrame(() => $('sources').scrollIntoView());
     } else if (hash === 'lab' || hash) requestAnimationFrame(() => $('lab').scrollIntoView());
+    if (hash === 'lab' || !hash) setHeroView(p.get('view'), false);
   }
 }
 $('query').addEventListener('input', (e) => {
@@ -727,7 +975,63 @@ $('pin').addEventListener('click', () => {
   renderPin();
 });
 $('copy-link').addEventListener('click', (event) => copyUrl(event.currentTarget));
+$('reader-class').addEventListener('click', () =>
+  classMode.enter('reader', {
+    // 질문이면 재생, 재생 중이면 기다림, 확인 뒤에는 다음 단계
+    next: () => {
+      const action = moving ? classNext(guess) : 'step';
+      if (action === 'play') playGuess();
+      else if (action === 'step' && step < readerRecord.steps.length - 1) setStep(step + 1);
+    },
+    // 대표 증명이면 수업 막대에서도 움직여 보기를 켜고 끈다(아니면 단추 없음)
+    motion: () => setMoving(!moving),
+    motionState: () => (STAGE_IDS.includes(idOf(readerRecord)) ? moving : null),
+    prev: () => setStep(step - 1),
+    theme: showDiagram,
+    exit: () => {
+      showDiagram();
+      $('reader-class').focus({ preventScroll: true });
+    },
+  }),
+);
+// 첫 화면 수업 모드: 다음·이전으로 대표 직각삼각형을 차례로 보여 준다
+const HERO_PRESETS = [
+  [3, 4],
+  [6, 8],
+  [5, 5],
+  [2, 7],
+  [4.5, 6],
+];
+let heroPreset = 0;
+function heroShow(n) {
+  heroPreset = (n + HERO_PRESETS.length) % HERO_PRESETS.length;
+  [$('side-a').value, $('side-b').value] = HERO_PRESETS[heroPreset].map(String);
+  hero();
+}
+$('hero-class').addEventListener('click', () => {
+  $('angle-experiment').open = false;
+  classMode.enter('hero', {
+    theme: hero,
+    next: () => heroShow(heroPreset + 1),
+    prev: () => heroShow(heroPreset - 1),
+    exit: () => {
+      hero();
+      $('hero-class').focus({ preventScroll: true });
+    },
+  });
+  heroShow(0); // 수업 모드(밝은 배경 포함)에 들어간 뒤 3·4부터 그린다. 첫 '다음'이 6·8
+});
 $('side-a').addEventListener('input', hero);
+for (const b of document.querySelectorAll('#hero-views button'))
+  b.addEventListener('click', () => setHeroView(b.dataset.view));
+$('move-t').addEventListener('input', () => {
+  cancelAnimationFrame(moveHandle);
+  hero();
+});
+$('move-play').addEventListener('click', () => {
+  if (Number($('move-t').value) >= 100) $('move-t').value = '0';
+  playMove();
+});
 $('side-b').addEventListener('input', hero);
 document.querySelector('.skip').addEventListener('click', (e) => {
   e.preventDefault();
@@ -752,17 +1056,28 @@ $('angle-experiment').addEventListener('toggle', () => {
   if (!$('angle-experiment').open) $('angle-input').value = 90;
   hero();
 });
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', (event) => {
+  if (!isLocalReplacement(event)) route();
+});
 hero();
 sourceNotes();
-async function initialize() {
-  const groups = await Promise.all(
+async function loadProofGroups() {
+  const embedded = document.getElementById('proof-data');
+  if (embedded) {
+    const sets = JSON.parse(embedded.textContent);
+    return SETS.map((name) => sets[name]);
+  }
+  return Promise.all(
     SETS.map(async (name) => {
       const res = await fetch('/pythagoras/data/' + name + '.json');
       if (!res.ok) throw Error(res.status);
       return res.json();
     }),
   );
+}
+
+async function initialize() {
+  const groups = await loadProofGroups();
   const order = Object.keys(GROUP);
   records = groups
     .flat()

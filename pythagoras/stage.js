@@ -1,6 +1,8 @@
-import { button, copyUrl, el, groupText, idOf } from './elements.js';
+import { button, copyUrl, replaceViewHash, el, groupText, idOf } from './elements.js';
 import { activityHeader, activityLinks, sceneLabels } from './activity.js';
-import { sceneCaption, sceneFormula, sceneIllustration, stageDrawing } from './stage-geometry.js';
+import { sceneCaption, sceneFormula, sceneIllustration, sceneDrawing } from './stage-geometry.js';
+import { formulaNode } from './formula.js';
+import { recordRoles } from './roles.js';
 
 const presets = [
   ['G33', '유클리드의 회전'],
@@ -9,6 +11,21 @@ const presets = [
   ['A1', '르장드르의 닮음'],
   ['A36', '바스카라의 두 넓이'],
   ['G16', '다섯 조각'],
+  ['G9', '페리갈의 네 조각'],
+  ['G37', '두 번 밀기'],
+  ['G46', '레오나르도의 육각형'],
+  ['A18', '접어서 같은 넓이'],
+  // 4차 확장: 예측 질문이 붙은 증명 10개
+  ['G7', '이등변 직각삼각형'],
+  ['G12', '평행선 하나로 가르기'],
+  ['G25', '둘과 셋으로 나누기'],
+  ['G19', '여덟 삼각형'],
+  ['G24', '네 부분씩 나누기'],
+  ['G27', '두 내접 정사각형'],
+  ['G56', '네 삼각형 빼기'],
+  ['A82', '원과 접선'],
+  ['G82', '파푸스의 평행사변형'],
+  ['A66', '프톨레마이오스'],
 ];
 
 export function scenePosition(position) {
@@ -29,7 +46,7 @@ export function startPosition(params) {
 export function stageRoom(root, ctx, record, params) {
   const id = idOf(record);
   const labels = sceneLabels(record);
-  const drawing = stageDrawing(record);
+  const drawing = sceneDrawing(record);
   const narrow = matchMedia('(max-width: 680px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let position = startPosition(params);
@@ -134,7 +151,7 @@ export function stageRoom(root, ctx, record, params) {
       sceneName.textContent = String(index + 1) + '장면 / ' + labels[index];
       narration.textContent = record.steps[index];
       cue.textContent = sceneCaption(record, index);
-      formula.textContent = sceneFormula(record, index, drawing);
+      formula.replaceChildren(formulaNode(sceneFormula(record, index, drawing), recordRoles(record).find(Boolean)?.hypName));
       if (index === 2 && record.visualNote)
         formula.append(el('small', 'scene-formula-note', record.visualNote));
       sceneButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
@@ -151,7 +168,7 @@ export function stageRoom(root, ctx, record, params) {
     play.setAttribute('aria-pressed', String(playing));
   }
   function updateUrl() {
-    history.replaceState(null, '', stageAddress(id, position));
+    replaceViewHash(stageAddress(id, position));
   }
   function stop() {
     cancelAnimationFrame(handle);

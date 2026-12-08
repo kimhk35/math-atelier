@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="/pythagoras/lab.css" />
     <link rel="stylesheet" href="/pythagoras/workroom.css" />
     <link rel="stylesheet" href="/pythagoras/stage.css" />
+    <link rel="stylesheet" href="/pythagoras/classroom.css" />
+    <link rel="stylesheet" href="/pythagoras/lesson.css" />
+    <link rel="stylesheet" href="/pythagoras/apply.css" />
     <script>
       if (/^#(?:proof\/|compare(?:\/|$)|(?:puzzle|stage|challenge)(?:\/|$)|notes$)/i.test(location.hash))
         document.documentElement.dataset.opening = 'true';
@@ -73,6 +76,10 @@
                 aria-label="직각변 b의 길이"
               />
             </div>
+            <div class="hero-class-actions">
+              <button type="button" class="outline class-enter" id="hero-class">수업 모드로 크게 보기</button
+              ><a class="solid lesson-start" href="#lesson">오늘 수업 시작</a>
+            </div>
             <details id="angle-experiment" class="angle-experiment">
               <summary>두 변 사이의 각이 달라지면?</summary>
               <label for="angle-input">끼인각 <output id="angle-value" for="angle-input">90°</output></label>
@@ -96,11 +103,27 @@
           </div>
           <figure class="board hero-board">
             <figcaption><b>세 정사각형의 넓이</b><span id="triangle-name">직각삼각형</span></figcaption>
+            <div id="hero-views" class="hero-views" role="group" aria-label="넓이를 보는 방법">
+              <button type="button" data-view="area" aria-pressed="true">넓이 비교</button
+              ><button type="button" data-view="grid" aria-pressed="false">칸 세기</button
+              ><button type="button" data-view="move" aria-pressed="false">조각 옮기기</button>
+            </div>
             <div id="hero-drawing" class="hero-drawing"></div>
+            <div id="hero-move" class="hero-move" hidden>
+              <button type="button" id="move-play" class="outline">재생</button>
+              <input id="move-t" type="range" min="0" max="100" step="1" value="0" aria-label="삼각형 옮기기 진행" />
+            </div>
             <div id="hero-equation" class="board-eq"></div>
           </figure>
         </section>
         <section class="shell practice-start" aria-label="수업 활동">
+          <a class="practice-card lesson-start" href="#lesson">
+            <span class="practice-art lesson-art" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>…</i><i>8</i></span>
+            <span
+              ><strong>오늘 수업 (45분)</strong
+              ><small>문제 제기부터 한 문장 정리까지 장면 8개를 → 키 하나로 이어 갑니다.</small></span
+            >
+          </a>
           <a class="practice-card" href="#stage/G33">
             <span class="practice-art stage-preview" id="stage-preview" aria-hidden="true"></span>
             <span
@@ -122,6 +145,13 @@
               ><small>두 정사각형의 조각을 옮겨 빗변 정사각형을 채워 보세요.</small></span
             ></a
           >
+          <a class="practice-card" href="#apply">
+            <span class="practice-art apply-art" aria-hidden="true"><i>3</i><i>4</i><i>5</i></span>
+            <span
+              ><strong>응용 실험실</strong
+              ><small>직각인지 판별하고 피타고라스 수를 찾고 두 점 사이 거리를 재 보세요.</small></span
+            >
+          </a>
           <a class="practice-card" href="#compare/A1/G33"
             ><span class="practice-art" id="compare-preview" aria-hidden="true"></span
             ><span
@@ -174,7 +204,8 @@
           <a id="back-list" href="#catalog">증명 도감으로</a>
           <div>
             <button type="button" class="outline" id="pin" aria-pressed="false">저장하기</button
-            ><button type="button" class="outline" id="copy-link">주소 복사</button>
+            ><button type="button" class="outline" id="copy-link">주소 복사</button
+            ><button type="button" class="solid class-enter" id="reader-class">수업 모드</button>
           </div>
         </div>
         <p class="type-line" id="proof-tag"></p>
@@ -192,6 +223,9 @@
             <div id="step-tabs" class="step-tabs" role="group" aria-label="해설 단계"></div>
             <div class="step-content" aria-live="polite">
               <h3 id="step-name"></h3>
+              <div id="predict-card" class="predict-card" hidden></div>
+              <p id="scene-caption" class="scene-caption" hidden></p>
+              <small id="source-label" class="source-label" hidden>원전 해설</small>
               <p id="step-text"></p>
             </div>
             <div class="step-buttons">
@@ -209,6 +243,7 @@
         <nav id="neighbors" class="neighbors" aria-label="인접한 항목"></nav>
       </article>
       <section id="workroom" class="shell workroom" hidden aria-labelledby="work-title"></section>
+      <section id="lesson" class="lesson" hidden aria-labelledby="lesson-title"></section>
       <p class="shell load-error" id="load-error" hidden role="alert"></p>
       <noscript
         ><p class="shell">

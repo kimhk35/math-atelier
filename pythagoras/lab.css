@@ -7,9 +7,12 @@
   --line: #cbd6d2;
   --soft: #e7eeea;
   --teal: #06665b;
-  --sea: #84dbc9;
-  --gold: #f3b56b;
-  --blue: #a4badf;
+  --col-a: #ffce8d;
+  --col-b: #8ce9d1;
+  --col-c: #bbd3f8;
+  --sea: var(--col-b);
+  --gold: var(--col-a);
+  --blue: var(--col-c);
   --board: #12343b;
   --boardline: #426068;
   --boardink: #f2f8f5;
@@ -951,6 +954,33 @@ details div a {
     background: #cbdcd5;
   }
 }
+.ref {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 0.08em;
+  margin: 0;
+  border-bottom: 2px dotted var(--teal);
+  border-radius: 0.2em;
+  cursor: pointer;
+  min-height: 0;
+}
+.ref:hover,
+.ref:focus-visible,
+.ref[aria-pressed='true'] {
+  background: #ffe08a;
+  color: #1b2a2c;
+  border-bottom-color: transparent;
+  outline: none;
+}
+.formula-lines {
+  display: block;
+}
+.formula-line {
+  display: block;
+  white-space: normal;
+}
 .formula-note {
   display: block;
   font: 400 0.875rem/1.5 var(--sans);
@@ -988,4 +1018,131 @@ details div a {
   .featured-icon {
     width: 66px;
   }
+}
+
+/* 첫 화면 보기 전환: 넓이 비교 / 칸 세기 / 조각 옮기기 */
+.hero-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.2rem 1.4rem 0;
+  word-break: keep-all;
+}
+.hero-views button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--boardink);
+  background: transparent;
+  border: 1px solid var(--boardline);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  min-height: 2.2rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hero-views button[aria-pressed='true'] {
+  background: var(--col-b);
+  border-color: var(--col-b);
+  color: #12343b;
+  font-weight: 700;
+}
+.hero-move {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.2rem 1.4rem 0.5rem;
+}
+.hero-move[hidden],
+.hero-views[hidden] {
+  display: none;
+}
+.hero-move input {
+  flex: 1;
+}
+
+/* 예측하고 확인하기: 해설 칸의 질문 카드 */
+.predict-card {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.predict-card[hidden],
+.scene-caption[hidden],
+.source-label[hidden],
+#step-text[hidden] {
+  display: none;
+}
+.step-content .predict-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.4;
+}
+.step-content .predict-ask {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.predict-choices {
+  display: grid;
+  gap: 0.45rem;
+}
+.predict-choice {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  white-space: normal;
+}
+.predict-choice:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.predict-choice.is-answer {
+  border: 3px solid var(--teal);
+}
+.predict-choice .answer-mark {
+  font-weight: 800;
+  color: inherit;
+}
+#predict-play {
+  justify-self: start;
+}
+.predict-result {
+  border-left: 4px solid var(--teal);
+  padding: 0.3rem 0 0.3rem 0.8rem;
+}
+.step-content .predict-result p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.predict-result .verdict {
+  font-weight: 700;
+}
+.step-content .scene-caption {
+  font-weight: 650;
+}
+.source-label {
+  display: block;
+  color: var(--sub);
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+.step-content #step-text.source-small {
+  font-size: 0.95rem;
+  color: var(--sub);
+}
+.predict-choice .answer-mark {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--card);
+  font-size: 0.85em;
+}
+.predict-choice[aria-pressed='true'] .answer-mark {
+  background: var(--card);
+  color: var(--teal);
 }
