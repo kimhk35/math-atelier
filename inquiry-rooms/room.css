@@ -125,7 +125,7 @@ table.cantor td.dg{background:var(--accent);color:#fff;font-weight:800}table.can
 .viz-chart .ground{stroke:var(--ink);stroke-width:2}.viz-chart .rail{stroke:var(--sub);stroke-width:1.5;stroke-dasharray:5 4}.viz-chart .rolled{stroke:var(--accent);stroke-width:5;opacity:.6}.viz-chart .rolled.b{stroke:var(--alt)}
 .viz-chart .trace{fill:none;stroke:var(--accent);stroke-width:1.2}.viz-chart .trace.b{stroke:var(--alt)}.viz-chart .whl{fill:none;stroke:var(--accent);stroke-width:2}.viz-chart .whl.b{stroke:var(--alt)}
 .viz-chart .earth{fill:color-mix(in srgb,#3a6fd1 30%,var(--paper));stroke:#24509f;stroke-width:1.5}.viz-chart .rope-r{fill:none;stroke:#b06a1c;stroke-width:2.2}
-.viz-chart .st{fill:var(--tint);stroke:var(--sub);stroke-width:1.5}.viz-chart .st.ok{fill:color-mix(in srgb,#2f9e5b 30%,var(--paper));stroke:#1f7a43;stroke-width:2.5}.viz-chart .loop{fill:none;stroke:#1f7a43;stroke-width:2.2}
+.viz-chart .st:not(text){fill:var(--tint);stroke:var(--sub);stroke-width:1.5}.viz-chart .st.ok:not(text){fill:color-mix(in srgb,#2f9e5b 30%,var(--paper));stroke:#1f7a43;stroke-width:2.5}.viz-chart .loop{fill:none;stroke:#1f7a43;stroke-width:2.2}
 .viz-chart .day{fill:var(--tint);stroke:var(--line);cursor:pointer}.viz-chart .day.past{fill:var(--paper)}.viz-chart .day.exam{fill:var(--accent);stroke:var(--accent)}
 .viz-chart .grain{fill:#d6a75a;stroke:#9a7414;stroke-width:.5}
 html[data-theme=dark] table.cantor td.dg{color:#1b1030}
