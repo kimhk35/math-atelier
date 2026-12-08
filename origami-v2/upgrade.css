@@ -1,0 +1,85 @@
+/* 종이접기 공방 고도화 모양(원본 origami-v2/upgrade.css) */
+.ori-new { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .03em; color: #3b2800; background: #f0c46a; border-radius: 5px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; }
+
+/* 머리글: Atelier 본 메뉴와 같은 차례 + 언어 단추 */
+.atelier-bar .ori-lang { display: inline-flex; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 2px; margin-left: 10px; }
+.atelier-bar .ori-lang button { border: 0; background: transparent; color: #fff; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.atelier-bar .ori-lang button[aria-pressed="true"] { background: #fff; color: #13294b; }
+.atelier-bar .ori-lang button:focus-visible, .ori-map button:focus-visible, .ori-map a:focus-visible, .ori-dock button:focus-visible { outline: 3px solid #f0c46a; outline-offset: 2px; }
+.atelier-kicker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 예측 먼저 */
+.ori-qlabel { margin: 6px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--gold, #ad654d); }
+#question { font-size: 18px; font-weight: 600; margin-top: 2px; }
+.ori-predict label { font-weight: 700; margin: 14px 0 6px; font-size: 15px; }
+.ori-predict label small { font-weight: 400; }
+.ori-predict textarea { min-height: 76px; }
+.ori-lock { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #13294b 8%, transparent); font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ori-lock button { margin-left: auto; font-size: 12.5px; padding: 4px 10px; }
+.ori-found { margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 2px solid #2f8f6c; background: color-mix(in srgb, #2f8f6c 8%, transparent); }
+.ori-found > b { color: #1f6f50; }
+.ori-found h3 { margin: 6px 0; font-size: 20px; }
+.ori-mine { margin: 4px 0 8px; font-size: 14px; color: var(--ui-muted, #5b6475); }
+:root[data-theme="dark"] .ori-found > b { color: #7fd4ae; }
+:root[data-theme="dark"] .ori-lock { background: rgba(255, 255, 255, .07); }
+
+/* 주제 지도 */
+.ori-map { margin: 26px 0 10px; scroll-margin-top: 80px; }
+.ori-map h2 { display: flex; align-items: center; flex-wrap: wrap; }
+.ori-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.ori-branch { border: 1px solid var(--line, #d5d7cb); border-top: 5px solid var(--bc); border-radius: 12px; padding: 12px 14px; background: var(--ui-sheet, #fffdf7); color: var(--ui-ink, #13233f); }
+.ori-branch h3 { margin: 0 0 8px; font-size: 17px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ori-star { color: #b8860b; font-size: 13px; letter-spacing: 1px; }
+.ori-bcount { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--ui-muted, #6b7c73); }
+.ori-branch ul { list-style: none; margin: 0; padding: 0; }
+.ori-branch li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px; align-items: center; padding: 3px 0; border-top: 1px dashed color-mix(in srgb, var(--bc) 25%, transparent); }
+.ori-branch li:first-child { border-top: 0; }
+.ori-topic { border: 0 !important; background: none !important; padding: 4px 0 !important; text-align: left; font-size: 14.5px; color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--bc) 45%, transparent); text-underline-offset: 3px; }
+.ori-dots { display: inline-flex; gap: 2px; }
+.ori-dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--bc); display: block; }
+.ori-dots i.on { background: var(--bc); }
+.ori-dots i.cur { outline: 2px solid #f0c46a; outline-offset: 1px; }
+.ori-start { font-size: 12.5px; color: var(--bc); font-weight: 700; white-space: nowrap; }
+:root[data-theme="dark"] .ori-start, :root[data-theme="dark"] .ori-star { color: color-mix(in srgb, var(--bc) 45%, #fff); }
+:root[data-theme="dark"] .ori-dots i { border-color: color-mix(in srgb, var(--bc) 50%, #fff); }
+:root[data-theme="dark"] .ori-dots i.on { background: color-mix(in srgb, var(--bc) 50%, #fff); }
+.ori-ws { font-size: 12px !important; padding: 2px 8px !important; }
+
+/* 학습지 고르기 창 */
+.ori-wsdlg { position: fixed; inset: 0; background: rgba(10, 20, 40, .45); display: grid; place-items: center; z-index: 60; }
+.ori-wsdlg > div { background: var(--ui-sheet, #fff); color: var(--ui-ink, #13233f); border-radius: 14px; padding: 20px 22px; max-width: 92vw; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.ori-wsdlg h3 { margin: 0 0 14px; }
+
+/* 휴대폰 */
+.ori-dock { display: none; }
+@media (max-width: 720px) {
+  .ori-branches { grid-template-columns: 1fr; }
+  .bench .stage { margin-inline: -14px; border-radius: 0; border-inline: 0; }
+  .ori-dock:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--ui-sheet, #fff) 94%, transparent); backdrop-filter: blur(6px); border-top: 1px solid var(--line, #d5d7cb); box-shadow: 0 -6px 18px rgba(0, 0, 0, .08); }
+  .ori-dock button { flex: 1; padding: 11px 6px; font-size: 15px; font-weight: 700; }
+  body:has(.ori-dock:not([hidden])) footer { padding-bottom: 80px; }
+}
+
+/* 인쇄: 학습지만 */
+#ori-ws { display: none; }
+@media print {
+  body.ori-printing > *:not(#ori-ws) { display: none !important; }
+  body.ori-printing #ori-ws { display: block !important; color: #000; font: 11pt/1.5 'Malgun Gothic', sans-serif; }
+  #ori-ws header { display: block; border-bottom: 2px solid #000; margin-bottom: 8px; }
+  #ori-ws h1 { font-size: 16pt; margin: 0 0 4px; letter-spacing: 0; }
+  .ori-wsgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ori-wsgrid article { border: 1px solid #999; padding: 6px 8px; break-inside: avoid; }
+  .ori-wsgrid h2 { font-size: 11pt; margin: 0 0 4px; }
+  .ori-wsgrid svg { width: 100%; height: 150px; display: block; background: #f4f4f0; }
+  .ori-wsgrid ol { margin: 4px 0; padding-left: 18px; font-size: 9.5pt; }
+  .ori-wsgrid p { margin: 3px 0; font-size: 9.5pt; }
+  .ori-line { border-bottom: 1px solid #777; height: 22px; }
+  .ori-exp { color: #333; }
+}
+
+/* 휴대폰 머리글: 로고 그림 · 언어 · 밝기 한 줄, 메뉴 한 줄 */
+@media (max-width: 480px) {
+  .atelier-bar .atelier-logo span { display: none; }
+  .atelier-bar .ori-lang { margin-left: auto; }
+  .atelier-bar .atelier-theme { font-size: 12.5px; padding: 6px 10px; }
+}

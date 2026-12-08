@@ -23,6 +23,8 @@ require('./integrate-euclid.cjs');
 
 require('./integrate-rooms.cjs');
 
+require('./integrate-origami.cjs');
+
 require('./integrate-contrast.cjs');
 
 require('./integrate-inquiry-news.cjs');
