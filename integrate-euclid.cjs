@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // 공개하는 날에 맞춰 바꾼다.
-const RELEASE = { iso: '2026-12-05', ko: '2026년 12월 5일', short: '12월 5일' };
+const RELEASE = { iso: '2026-12-08', ko: '2026년 12월 8일', short: '12월 8일' };
 const version = RELEASE.iso.replaceAll('-', '') + '-euclid';
 const src = path.join('euclid', 'dist');
 
@@ -128,7 +128,8 @@ const announcement =
 edit('updates/notice-content.js', () => 'export const NOTICE_TITLE = "유클리드 원론 증명 탐구실을 열었습니다";\nexport const NOTICE_BODY = ' + JSON.stringify(announcement) + ';\n');
 edit('updates/notice.js', (s) =>
   s
-    .replaceAll('20261204-pythagoras-theatre', version)
+    // 피타고라스 쪽이 판 이름을 자주 바꾸므로(theatre → predict-more …) 이름과 상관없이 바꾼다
+    .replace(/\d{8}-pythagoras-[a-z-]+/g, version)
     .replaceAll('2026년 12월 4일', RELEASE.ko)
     .replaceAll('/updates/#pythagoras-lab', '/updates/#euclid')
     .replace('<span>NEW</span>피타고라스 정리 탐구실', '<span>NEW</span>유클리드 원론 탐구실'),
