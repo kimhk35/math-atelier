@@ -25,6 +25,7 @@ require('./integrate-rooms.cjs');
 
 require('./integrate-origami.cjs');
 require('./integrate-elem-en.cjs');
+require('./integrate-adv-en.cjs');
 
 require('./integrate-contrast.cjs');
 
