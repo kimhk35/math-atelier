@@ -95,6 +95,11 @@ const catalogueItem = {
 };
 const startCard =
   '<a class="v3-rc v3-start" href="/euclid/"><span class="v3-rc-thumb" aria-hidden="true"><img src="/euclid/og.png" alt="" style="width:100%;height:100%;object-fit:cover"></span><span class="v3-rc-tx"><b>유클리드 원론 증명 탐구실</b><small>13권 465개 명제 · 세 언어 대조</small></span></a>';
+const elIcon = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="11" r="5.5"/><circle cx="12.5" cy="11" r="5.5"/><path d="M7.5 11h5L10 6.2z"/></svg>';
+const navItem = '<a href="/euclid/" class="nv-euclid">' + elIcon + '<span class="nv-t">원론</span><b class="nv-new">NEW</b><small class="nv-d">유클리드 13권</small></a>';
+const band =
+  '<a class="eu-band" href="/euclid/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="36" r="18" fill="none" stroke="#bfe9d8" stroke-width="2"/><circle cx="40" cy="36" r="18" fill="none" stroke="#bfe9d8" stroke-width="2"/><path d="M24 36L40 36L32 20.4Z" fill="#f0c46a" stroke="#fff" stroke-width="2"/></svg>' +
+  '<span class="eu-tx"><b>유클리드 원론 증명 탐구실</b><p>13권 465개 명제를 그림과 함께 읽고, 직접 작도하고, 증명을 이어 봐요.</p><span class="eu-chips"><span>직접 작도 10</span><span>추론 문제 117</span><span>뿌리 나무</span><span>교과서 연결 42</span></span></span><span class="eu-go">원론 탐구실 열기 →</span></a>';
 edit('atelier.js', (text) => {
   text = insert(text, 'for (const lab of PLUS_LABS)', 'g.push(' + JSON.stringify(catalogueItem) + ');\nfor (const lab of PLUS_LABS)');
   text = insert(
@@ -108,6 +113,12 @@ edit('atelier.js', (text) => {
     'if(e[0] === "lab" && a?.module === "euclid-elements"){ location.replace("/euclid/"); return; }\n  if(e[0] === "lab" && a?.module === "pythagoras-proofs")',
   );
   text = insert(text, '<h2>새로 열린 곳</h2></div><div class="v3-rcrow">', '<h2>새로 열린 곳</h2></div><div class="v3-rcrow">' + startCard);
+  // 위쪽 메뉴: 특별관 다음에 「원론」 칸(2026-12-08 사용자 요청: 잘 보이는 메뉴)
+  text = insert(text, '<small class="nv-d">역설 · 역사 · 퍼즐</small></a>', '<small class="nv-d">역설 · 역사 · 퍼즐</small></a>' + navItem);
+  // 첫 화면: 큰 제목 바로 아래 띠
+  return insert(text, '</dl></div></section><div class="v3-home">', '</dl></div></section>' + band + '<div class="v3-home">');
+});
+edit('atelier.js', (text) => {
   // 검색창: 실험 결과 아래에 원론 명제도 함께 보여 준다
   return insert(
     text,
@@ -119,8 +130,11 @@ edit('index.html', (s) =>
   s
     .replace(/src="atelier\.js\?[^"]+"/, 'src="atelier.js?v=' + version + '"')
     .replace(/src="updates\/notice\.js\?[^"]+"/, 'src="updates/notice.js?v=' + version + '"')
-    .replace('</body>', '<script type="module" src="/euclid/atelier-links.js?v=' + version + '"></script>\n</body>'),
+    .replace('</body>', '<script type="module" src="/euclid/atelier-links.js?v=' + version + '"></script>\n</body>')
+    .replace('</head>', '<link rel="stylesheet" href="/atelier-ui/euclid-entry.css?v=' + version + '">\n</head>'),
 );
+fs.copyFileSync(path.join('euclid', 'atelier-entry.css'), path.join('public', 'atelier-ui', 'euclid-entry.css'));
+edit('lab-chunks/en-ui.js', (t) => insert(t, '"다크": "Dark",', '"다크": "Dark", "원론": "Elements", "유클리드 13권": "Euclid, 13 books", "유클리드 원론 증명 탐구실": "Euclid\'s Elements proof room", "원론 탐구실 열기 →": "Open the Elements room →",'));
 
 // 5) 새 소식 창과 업데이트 소식
 const announcement =
@@ -132,7 +146,9 @@ edit('updates/notice.js', (s) =>
     .replace(/\d{8}-pythagoras-[a-z-]+/g, version)
     .replaceAll('2026년 12월 4일', RELEASE.ko)
     .replaceAll('/updates/#pythagoras-lab', '/updates/#euclid')
-    .replace('<span>NEW</span>피타고라스 정리 탐구실', '<span>NEW</span>유클리드 원론 탐구실'),
+    .replace('<span>NEW</span>피타고라스 정리 탐구실', '<span>NEW</span>유클리드 원론 탐구실')
+    // 위쪽 메뉴·첫 화면 띠가 생겼으므로 오른쪽 아래 작은 NEW 단추는 띄우지 않는다(2026-12-08)
+    .replace('document.body.append(newsLink);', ''),
 );
 edit('updates/notice-policy.js', (s) => s.replace(/const NOTICE_KEY = '[^']+'/, "const NOTICE_KEY = 'mckay-notice-" + RELEASE.iso + "-euclid-hidden-day'"));
 edit('updates/index.html', (s) => {

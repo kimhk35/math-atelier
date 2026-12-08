@@ -138,17 +138,20 @@ body.at .ae-new-lab p > a {
   stroke: #3a557e;
 }
 
-/* 영어 모드 900~979px: 찾기 단추의 긴 영어 안내문 때문에 머리글이 화면 밖으로 밀렸다 → 그 폭에서만 돋보기만 보인다 */
-@media (min-width: 861px) and (max-width: 979px) {
+/* 영어 모드 861~1120px: 찾기 단추의 긴 영어 안내문·메뉴 이름 때문에 머리글이 화면 밖으로 밀렸다 → 돋보기만 보이고 메뉴를 촘촘히
+   (2026-12-08 위쪽 메뉴에 「Elements」가 더해져 1120px까지 넓힘) */
+@media (min-width: 861px) and (max-width: 1120px) {
   html[lang="en"] body.at .at-find.v3-find-m .at-find-t {
     display: none;
   }
-  html[lang="en"] body.at header nav a {
+  html[lang="en"] body.at header nav a,
+  html[lang="en"] body.at .at-nav a {
     padding-inline: 5px;
     font-size: 0.84rem;
     letter-spacing: -0.01em;
   }
-  html[lang="en"] body.at header nav {
+  html[lang="en"] body.at header nav,
+  html[lang="en"] body.at .at-nav {
     gap: 0;
   }
 }

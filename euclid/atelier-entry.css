@@ -1,0 +1,68 @@
+/* Atelier 첫 화면·위쪽 메뉴에서 원론 탐구실로 들어가는 길(integrate-euclid.cjs가 atelier-ui/로 복사) */
+
+/* 위쪽 메뉴의 「원론」 칸: 다른 칸과 같은 크기, 초록 테두리와 NEW 표시로만 구별 */
+.at-nav a.nv-euclid {
+  position: relative;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #2f8f6c 55%, transparent);
+  background: color-mix(in srgb, #2f8f6c 12%, transparent);
+  padding-inline: 8px;
+}
+.at-nav a.nv-euclid:hover { background: color-mix(in srgb, #2f8f6c 22%, transparent); }
+.at-nav a.nv-euclid .nv-new {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #3b2800;
+  background: #f0c46a;
+  border-radius: 5px;
+  padding: 2px 4px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+html[lang="en"] .at-nav a.nv-euclid .nv-new { display: none; }
+
+/* 첫 화면 큰 제목 바로 아래 띠 */
+.eu-band {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 1180px;
+  margin: 22px auto 4px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(120deg, #1b4a3c, #246350);
+  border: 1px solid #5fb594;
+  box-shadow: 0 8px 22px rgba(20, 60, 45, 0.18);
+}
+.v3-home ~ .eu-band, .eu-band + .v3-home { margin-top: 0; }
+.eu-band:hover { filter: brightness(1.06); }
+.eu-band:focus-visible { outline: 3px solid #f0c46a; outline-offset: 3px; }
+.eu-band svg { flex: none; width: 64px; height: 64px; }
+.eu-band .eu-tx { min-width: 0; }
+.eu-band b, body.at .eu-band b { display: block; font-size: 21px; line-height: 1.3; color: #fff; }
+.eu-band p { margin: 4px 0 0; color: #d4efe4; font-size: 15px; line-height: 1.5; }
+.eu-band .eu-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.eu-band .eu-chips span { font-size: 12.5px; border: 1px solid #7cc7a9; border-radius: 999px; padding: 1px 9px; color: #e5f6ee; }
+.eu-band .eu-go { margin-left: auto; flex: none; background: #f0c46a; color: #3b2800; font-weight: 800; border-radius: 10px; padding: 10px 18px; white-space: nowrap; }
+@media (max-width: 1240px) { .eu-band { margin-inline: 20px; } }
+@media (max-width: 720px) {
+  .eu-band { flex-wrap: wrap; gap: 12px 16px; padding: 16px; margin-inline: 14px; }
+  .eu-band svg { width: 48px; height: 48px; }
+  .eu-band .eu-tx { flex: 1 1 200px; }
+  .eu-band .eu-go { margin-left: 0; width: 100%; text-align: center; }
+}
+
+/* 「원론」 칸이 더해져 메뉴가 6칸: 861~1000px 한국어 머리글이 화면 밖으로 밀리지 않게 촘촘히 */
+@media (min-width: 861px) and (max-width: 1000px) {
+  html:not([lang="en"]) body.at .at-nav a { padding-inline: 6px; font-size: 15px; }
+  html:not([lang="en"]) body.at .at-nav { gap: 0; }
+  body.at .at-nav a.nv-euclid .nv-new { display: none; }
+}
+/* 휴대폰 메뉴: 6칸이 두 줄씩 딱 맞으므로 마지막 칸을 한 줄 전체로 늘리지 않는다 */
+@media (max-width: 860px) {
+  body.at.nav-open .v3-head .at-nav a:last-child { grid-column: auto; }
+}
