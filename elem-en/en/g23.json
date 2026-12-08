@@ -1,0 +1,1497 @@
+[
+ {
+  "id": "elem3-share",
+  "title": "Equal Sharing — Quotient and Remainder",
+  "desc": "Share objects equally among people and see how many are left over.",
+  "q": "If you share 17 items among 4 people, how many does each person get?",
+  "obs": [
+   "The quotient is the most each person can get when everyone gets the same amount.",
+   "The remainder is always smaller than the number of people."
+  ],
+  "formula": "The quotient is the most each person can get when everyone gets the same amount.",
+  "controls": [
+   "Total items",
+   "Number of people"
+  ],
+  "missions": [
+   [
+    "Share 17",
+    "Share 17 items among 4 people."
+   ],
+   [
+    "Share with nothing left",
+    "Share 24 items among 6 people."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Equal sharing"
+  ]
+ },
+ {
+  "id": "elem3-x-three-digit-add",
+  "title": "Place Value in Three-Digit Addition",
+  "desc": "Why is it handy to add hundreds, tens and ones separately? Change the numbers and look at the picture and the calculation together.",
+  "q": "Why is it handy to add hundreds, tens and ones separately?",
+  "obs": [
+   "Adding the same places together lets you check the count in each group.",
+   "Adding the results from each place gives the total sum."
+  ],
+  "formula": "Adding the same places together lets you check the count in each group.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Addition without regrouping",
+    "Set First number 243 / Second number 125, then explain the picture."
+   ],
+   [
+    "Addition with regrouping",
+    "Set First number 278 / Second number 156, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Place value in three-digit addition"
+  ]
+ },
+ {
+  "id": "elem3-x-three-digit-sub",
+  "title": "Three-Digit Subtraction and Breaking Bundles",
+  "desc": "To subtract 278 from 604, which bundles do you need to break apart? Change the numbers and look at the picture and the calculation together.",
+  "q": "To subtract 278 from 604, which bundles do you need to break apart?",
+  "obs": [
+   "If there aren't enough ones, break apart a bundle of ten.",
+   "If there aren't enough tens either, trade one hundred for 10 tens."
+  ],
+  "formula": "If there aren't enough ones, break apart a bundle of ten.",
+  "controls": [
+   "Starting number",
+   "Number to subtract"
+  ],
+  "missions": [
+   [
+    "Subtract from a number with 0",
+    "Set Starting number 604 / Number to subtract 278, then explain the picture."
+   ],
+   [
+    "Subtract each place directly",
+    "Set Starting number 876 / Number to subtract 345, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Three-digit subtraction and breaking bundles"
+  ]
+ },
+ {
+  "id": "elem3-x-product-tens",
+  "title": "Seeing a Two-Digit Product in Parts",
+  "desc": "Can 4 groups of 23 be split into groups of 20 and groups of 3? Change the numbers and look at the picture and the calculation together.",
+  "q": "Can 4 groups of 23 be split into groups of 20 and groups of 3?",
+  "obs": [
+   "A two-digit number can be split into a tens part and a ones part.",
+   "Adding the products of the parts gives the whole product."
+  ],
+  "formula": "A two-digit number can be split into a tens part and a ones part.",
+  "controls": [
+   "Items per group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "4 groups of 23",
+    "Set Items per group 23 / Number of groups 4, then explain the picture."
+   ],
+   [
+    "4 groups of 20",
+    "Set Items per group 20 / Number of groups 4, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Seeing a two-digit product in parts"
+  ]
+ },
+ {
+  "id": "elem3-x-product-carry",
+  "title": "Making Tens in Multiplication Too",
+  "desc": "In 3 groups of 8, what happens when 10 ones gather together? Change the numbers and look at the picture and the calculation together.",
+  "q": "In 3 groups of 8, what happens when 10 ones gather together?",
+  "obs": [
+   "When the product of the ones goes over 10, you can trade them for a ten.",
+   "Changing how the groups look doesn't change the total."
+  ],
+  "formula": "When the product of the ones goes over 10, you can trade them for a ten.",
+  "controls": [
+   "Items per group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "3 times 18",
+    "Set Items per group 18 / Number of groups 3, then explain the picture."
+   ],
+   [
+    "5 times 18",
+    "Set Items per group 18 / Number of groups 5, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Making tens in multiplication"
+  ]
+ },
+ {
+  "id": "elem3-x-divide-sharing",
+  "title": "Division — How Many Each?",
+  "desc": "When you share a total equally, how do you find each person's share? Change the numbers and look at the picture and the calculation together.",
+  "q": "When you share a total equally, how do you find each person's share?",
+  "obs": [
+   "Dividing the total by the number of people tells how many each person gets.",
+   "When it divides evenly, nothing is left over."
+  ],
+  "formula": "Dividing the total by the number of people tells how many each person gets.",
+  "controls": [
+   "Total items",
+   "Number of people"
+  ],
+  "missions": [
+   [
+    "24 among 6 people",
+    "Set Total items 24 / Number of people 6, then explain the picture."
+   ],
+   [
+    "36 among 6 people",
+    "Set Total items 36 / Number of people 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Division"
+  ]
+ },
+ {
+  "id": "elem3-x-divide-groups",
+  "title": "Division — How Many Groups?",
+  "desc": "If you make groups of 4, how many groups will there be? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you make groups of 4, how many groups will there be?",
+  "obs": [
+   "Count how many times a group of the chosen size fits into the total.",
+   "You can check the number of groups with a multiplication sentence."
+  ],
+  "formula": "Count how many times a group of the chosen size fits into the total.",
+  "controls": [
+   "Total items",
+   "Items per group"
+  ],
+  "missions": [
+   [
+    "Groups of 4",
+    "Set Total items 24 / Items per group 4, then explain the picture."
+   ],
+   [
+    "Groups of 8",
+    "Set Total items 24 / Items per group 8, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Division"
+  ]
+ },
+ {
+  "id": "elem3-x-remainder-limit",
+  "title": "Why Is the Remainder Smaller Than the Divisor?",
+  "desc": "If what's left is as big as a group, couldn't you make one more group? Change the numbers and look at the picture and the calculation together.",
+  "q": "If what's left is as big as a group, couldn't you make one more group?",
+  "obs": [
+   "If the remainder is equal to or bigger than the divisor, you can make one more group.",
+   "When no more groups can be made, the remainder is smaller than the divisor."
+  ],
+  "formula": "If the remainder is equal to or bigger than the divisor, you can make one more group.",
+  "controls": [
+   "Total items",
+   "Items per group"
+  ],
+  "missions": [
+   [
+    "Just short of a group",
+    "Set Total items 24 / Items per group 5, then explain the picture."
+   ],
+   [
+    "One more full group",
+    "Set Total items 25 / Items per group 5, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Why the remainder is smaller than the divisor"
+  ]
+ },
+ {
+  "id": "elem3-x-division-check",
+  "title": "Finding the Original Number from Quotient and Remainder",
+  "desc": "If you put the groups and the leftovers back together, do you get the starting number? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you put the groups and the leftovers back together, do you get the starting number?",
+  "obs": [
+   "Multiply the divisor by the quotient, then add the remainder to get the total.",
+   "You can check division with multiplication and addition."
+  ],
+  "formula": "Multiply the divisor by the quotient, then add the remainder to get the total.",
+  "controls": [
+   "Total items",
+   "Items per group"
+  ],
+  "missions": [
+   [
+    "29 divided by 6",
+    "Set Total items 29 / Items per group 6, then explain the picture."
+   ],
+   [
+    "31 divided by 6",
+    "Set Total items 31 / Items per group 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Finding the original number from quotient and remainder"
+  ]
+ },
+ {
+  "id": "elem3-x-zero-dividend",
+  "title": "Dividing When There Is Nothing",
+  "desc": "If you share 0 items equally among several people, how many does each get? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you share 0 items equally among several people, how many does each get?",
+  "obs": [
+   "0 divided by any number other than 0 gives a quotient of 0.",
+   "There is nothing to give anyone, so the remainder is 0 too."
+  ],
+  "formula": "0 divided by any number other than 0 gives a quotient of 0.",
+  "controls": [
+   "Total items",
+   "Number of people"
+  ],
+  "missions": [
+   [
+    "0 among 4 people",
+    "Set Total items 0 / Number of people 4, then explain the picture."
+   ],
+   [
+    "12 among 4 people",
+    "Set Total items 12 / Number of people 4, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Dividing when there is nothing"
+  ]
+ },
+ {
+  "id": "elem3-x-division-double",
+  "title": "Doubling Both the Total and the Group Size",
+  "desc": "If you double both the total and the group size, is the number of groups the same? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you double both the total and the group size, is the number of groups the same?",
+  "obs": [
+   "Multiplying the total and the group size by the same number can keep the quotient the same.",
+   "In this activity we compare two cases that divide evenly."
+  ],
+  "formula": "Multiplying the total and the group size by the same number can keep the quotient the same.",
+  "controls": [
+   "Total items",
+   "Items per group"
+  ],
+  "missions": [
+   [
+    "12 in groups of 3",
+    "Set Total items 12 / Items per group 3, then explain the picture."
+   ],
+   [
+    "24 in groups of 6",
+    "Set Total items 24 / Items per group 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Doubling the total and group size"
+  ]
+ },
+ {
+  "id": "elem3-x-compare-large",
+  "title": "Compare Three-Digit Numbers from the Biggest Place",
+  "desc": "If the hundreds digits are the same, which place do you look at next? Change the numbers and look at the picture and the calculation together.",
+  "q": "If the hundreds digits are the same, which place do you look at next?",
+  "obs": [
+   "When the numbers have the same number of digits, compare from the biggest place.",
+   "If the hundreds are the same, look at the tens; if those are the same too, look at the ones."
+  ],
+  "formula": "When the numbers have the same number of digits, compare from the biggest place.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Decided by the tens",
+    "Set First number 427 / Second number 472, then explain the picture."
+   ],
+   [
+    "Decided by the ones",
+    "Set First number 427 / Second number 429, then explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Numbers and Operations",
+   "Comparing three-digit numbers"
+  ]
+ },
+ {
+  "id": "elem3-x-step-pattern",
+  "title": "Finding a Rule from the Differences",
+  "desc": "Can the difference between neighboring numbers help you predict the next one? Change the numbers and look at the picture and the calculation together.",
+  "q": "Can the difference between neighboring numbers help you predict the next one?",
+  "obs": [
+   "If you keep adding the same number, neighboring numbers always differ by the same amount.",
+   "If you know the starting number and the step, you can continue the pattern."
+  ],
+  "formula": "If you keep adding the same number, neighboring numbers always differ by the same amount.",
+  "controls": [
+   "Starting number",
+   "Step",
+   "How many numbers to show"
+  ],
+  "missions": [
+   [
+    "From 3, add 4 each time",
+    "Set Starting number 3 / Step 4 / How many numbers to show 6, then explain the picture."
+   ],
+   [
+    "From 3, add 6 each time",
+    "Set Starting number 3 / Step 6 / How many numbers to show 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Patterns",
+   "Finding a rule from differences"
+  ]
+ },
+ {
+  "id": "elem3-x-multiplication-table",
+  "title": "Looking at One Row of the Times Table",
+  "desc": "In the times table, how much bigger does the product get when you add one more group? Change the numbers and look at the picture and the calculation together.",
+  "q": "In the times table, how much bigger does the product get when you add one more group?",
+  "obs": [
+   "In one number's times table, the products grow by equal jumps.",
+   "Each jump is the same as the number of items in one group."
+  ],
+  "formula": "In one number's times table, the products grow by equal jumps.",
+  "controls": [
+   "Items per group",
+   "Starting number of groups",
+   "Groups to show"
+  ],
+  "missions": [
+   [
+    "First five of the 6 times table",
+    "Set Items per group 6 / Starting number of groups 1 / Groups to show 5, then explain the picture."
+   ],
+   [
+    "First five of the 8 times table",
+    "Set Items per group 8 / Starting number of groups 1 / Groups to show 5, then explain the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Patterns",
+   "One row of the times table"
+  ]
+ },
+ {
+  "id": "elem3-x-growing-array",
+  "title": "The Rule of Doubling",
+  "desc": "Is adding 2 each time the same rule as doubling each time? Change the numbers and look at the picture and the calculation together.",
+  "q": "Is adding 2 each time the same rule as doubling each time?",
+  "obs": [
+   "When you double the previous number, the amount added keeps getting bigger.",
+   "Adding the same number and multiplying by the same number are different rules."
+  ],
+  "formula": "When you double the previous number, the amount added keeps getting bigger.",
+  "controls": [
+   "Starting number",
+   "Multiply by",
+   "How many numbers to show"
+  ],
+  "missions": [
+   [
+    "Doubling from 1",
+    "Set Starting number 1 / Multiply by 2 / How many numbers to show 5, then explain the picture."
+   ],
+   [
+    "Doubling from 3",
+    "Set Starting number 3 / Multiply by 2 / How many numbers to show 5, then explain the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Patterns",
+   "The rule of doubling"
+  ]
+ },
+ {
+  "id": "elem3-x-rectangle-change",
+  "title": "What Stays the Same When a Rectangle Stretches",
+  "desc": "When you stretch a rectangle, which properties don't change? Change the numbers and look at the picture and the calculation together.",
+  "q": "When you stretch a rectangle, which properties don't change?",
+  "obs": [
+   "Opposite sides are equal in length.",
+   "All four angles of a rectangle are right angles."
+  ],
+  "formula": "Opposite sides are equal in length.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Make it wide",
+    "Set Width 8 / Height 3, then explain the picture."
+   ],
+   [
+    "Make it tall",
+    "Set Width 3 / Height 8, then explain the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Plane Shapes",
+   "What stays the same when a rectangle stretches"
+  ]
+ },
+ {
+  "id": "elem3-x-square-rectangle",
+  "title": "Is a Square a Rectangle?",
+  "desc": "When width and height are equal, are all four angles still right angles? Change the numbers and look at the picture and the calculation together.",
+  "q": "When width and height are equal, are all four angles still right angles?",
+  "obs": [
+   "A square also has four right angles.",
+   "A square has all the properties of a rectangle, plus four equal sides."
+  ],
+  "formula": "A square also has four right angles.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Check the square",
+    "Set Width 4 / Height 4, then explain the picture."
+   ],
+   [
+    "Stretch only one pair of sides",
+    "Set Width 6 / Height 4, then explain the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Plane Shapes",
+   "Is a square a rectangle?"
+  ]
+ },
+ {
+  "id": "elem3-x-polygon-invariant",
+  "title": "Turn It — the Polygon's Name Stays the Same",
+  "desc": "While you turn a shape, does the number of sides ever change? Change the numbers and look at the picture and the calculation together.",
+  "q": "While you turn a shape, does the number of sides ever change?",
+  "obs": [
+   "A polygon is named by its number of sides.",
+   "Turning a shape doesn't change its lengths or its number of sides."
+  ],
+  "formula": "A polygon is named by its number of sides.",
+  "controls": [
+   "Number of sides",
+   "Turn angle"
+  ],
+  "missions": [
+   [
+    "Pentagon at the start",
+    "Set Number of sides 5 / Turn angle 0, then explain the picture."
+   ],
+   [
+    "Turn the pentagon",
+    "Set Number of sides 5 / Turn angle 75, then explain the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Plane Shapes",
+   "Turning keeps a polygon's name"
+  ]
+ },
+ {
+  "id": "elem3-s-line-segment",
+  "title": "Line Segment — a Straight Line Between Two Endpoints",
+  "desc": "If you move or turn a line segment, does it stop having two endpoints? Change the values and find what stays true in the picture.",
+  "q": "If you move or turn a line segment, does it stop having two endpoints?",
+  "obs": [
+   "A line segment is the straight part of a line joining two points.",
+   "Moving or turning a segment keeps its two endpoints and the length between them."
+  ],
+  "formula": "A line segment is the straight part of a line joining two points.",
+  "controls": [
+   "Distance between points",
+   "Turn direction",
+   "Slide sideways"
+  ],
+  "missions": [
+   [
+    "Look at a horizontal segment",
+    "Set Distance between points 4 / Turn direction 0 / Slide sideways 0, then explain why."
+   ],
+   [
+    "The same segment, turned and moved",
+    "Set Distance between points 4 / Turn direction 60 / Slide sideways 2, then explain why."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Plane Shapes",
+   "Line segment"
+  ]
+ },
+ {
+  "id": "elem3-s-ray-start",
+  "title": "Ray — a Line That Goes On from One End",
+  "desc": "If you keep the starting point and extend the line forever in one direction only, what do you get? Change the values and find what stays true in the picture.",
+  "q": "If you keep the starting point and extend the line forever in one direction only, what do you get?",
+  "obs": [
+   "A ray is a straight line that starts at one point and goes on forever in one direction.",
+   "The arrow means it keeps going that way; the edge of the screen is not an endpoint."
+  ],
+  "formula": "A ray is a straight line that starts at one point and goes on forever in one direction.",
+  "controls": [
+   "Distance between points",
+   "Turn direction",
+   "Slide sideways"
+  ],
+  "missions": [
+   [
+    "A ray going right",
+    "Set Distance between points 4 / Turn direction 0 / Slide sideways 0, then explain why."
+   ],
+   [
+    "A ray pointing another way",
+    "Set Distance between points 4 / Turn direction 120 / Slide sideways 0, then explain why."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Plane Shapes",
+   "Ray"
+  ]
+ },
+ {
+  "id": "elem3-s-line-both",
+  "title": "Line — Going On Forever Both Ways",
+  "desc": "Are the two points marked on a line its endpoints? Change the values and find what stays true in the picture.",
+  "q": "Are the two points marked on a line its endpoints?",
+  "obs": [
+   "A line is straight and goes on forever in both directions, so it has no endpoints.",
+   "The two marked points are just reference points on the line; the line continues beyond them."
+  ],
+  "formula": "A line is straight and goes on forever in both directions, so it has no endpoints.",
+  "controls": [
+   "Distance between points",
+   "Turn direction",
+   "Slide sideways"
+  ],
+  "missions": [
+   [
+    "Extend past the two points",
+    "Set Distance between points 4 / Turn direction 0 / Slide sideways 0, then explain why."
+   ],
+   [
+    "Change direction and position",
+    "Set Distance between points 6 / Turn direction 45 / Slide sideways -2, then explain why."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Plane Shapes",
+   "Line"
+  ]
+ },
+ {
+  "id": "elem3-length",
+  "title": "Reading Length Two Ways — cm and mm",
+  "desc": "Look at the ruler marks and compare the same length written in cm and in mm.",
+  "q": "How many mm is 3 cm 4 mm in all?",
+  "obs": [
+   "1 cm is 10 mm.",
+   "Change the cm part into mm, then add the leftover mm."
+  ],
+  "formula": "1 cm is 10 mm.",
+  "controls": [
+   "cm part",
+   "mm part"
+  ],
+  "missions": [
+   [
+    "Make 34 mm",
+    "Set it to 3 cm and 4 mm."
+   ],
+   [
+    "Make 75 mm",
+    "Set it to 7 cm and 5 mm."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Reading length two ways"
+  ]
+ },
+ {
+  "id": "elem3-x-cm-mm",
+  "title": "Reading Between Centimeters with Small Marks",
+  "desc": "What unit do you need to read more exactly between 4 cm and 5 cm? Change the numbers and look at the picture and the calculation together.",
+  "q": "What unit do you need to read more exactly between 4 cm and 5 cm?",
+  "obs": [
+   "When 1 cm is split into 10 spaces, each space is 1 mm.",
+   "With mm you can show lengths shorter than 1 cm."
+  ],
+  "formula": "When 1 cm is split into 10 spaces, each space is 1 mm.",
+  "controls": [
+   "cm part",
+   "mm part"
+  ],
+  "missions": [
+   [
+    "Read 42 mm",
+    "Set cm part 4 / mm part 2, then explain the picture."
+   ],
+   [
+    "Read 49 mm",
+    "Set cm part 4 / mm part 9, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Reading between centimeters"
+  ]
+ },
+ {
+  "id": "elem3-x-meter-convert",
+  "title": "Changing m to cm to Calculate",
+  "desc": "How do you write 2 m 36 cm using just one unit? Change the numbers and look at the picture and the calculation together.",
+  "q": "How do you write 2 m 36 cm using just one unit?",
+  "obs": [
+   "1 m is 100 cm.",
+   "Changing a bigger unit into a smaller unit makes the number bigger."
+  ],
+  "formula": "1 m is 100 cm.",
+  "controls": [
+   "m part",
+   "cm part"
+  ],
+  "missions": [
+   [
+    "Make 236 cm",
+    "Set m part 2 / cm part 36, then explain the picture."
+   ],
+   [
+    "Make 305 cm",
+    "Set m part 3 / cm part 5, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Changing m to cm"
+  ]
+ },
+ {
+  "id": "elem3-x-kilogram",
+  "title": "Showing Weight in kg and g",
+  "desc": "How many g is 1 kg 250 g in all? Change the numbers and look at the picture and the calculation together.",
+  "q": "How many g is 1 kg 250 g in all?",
+  "obs": [
+   "1 kg is 1000 g.",
+   "Change the kg part into g, then add the leftover g."
+  ],
+  "formula": "1 kg is 1000 g.",
+  "controls": [
+   "kg part",
+   "g part"
+  ],
+  "missions": [
+   [
+    "Show 1250 g",
+    "Set kg part 1 / g part 250, then explain the picture."
+   ],
+   [
+    "Show 2500 g",
+    "Set kg part 2 / g part 500, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Showing weight in kg and g"
+  ]
+ },
+ {
+  "id": "elem3-x-mass-half",
+  "title": "Comparing Half a kg and 500 g",
+  "desc": "If you put 500 g together twice, what bigger unit do you get? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you put 500 g together twice, what bigger unit do you get?",
+  "obs": [
+   "1000 g together make 1 kg.",
+   "500 g is one of two equal parts of 1 kg."
+  ],
+  "formula": "1000 g together make 1 kg.",
+  "controls": [
+   "kg part",
+   "g part"
+  ],
+  "missions": [
+   [
+    "Half a kg",
+    "Set kg part 0 / g part 500, then explain the picture."
+   ],
+   [
+    "1 and a half kg",
+    "Set kg part 1 / g part 500, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Comparing half a kg and 500 g"
+  ]
+ },
+ {
+  "id": "elem3-x-liter",
+  "title": "Reading Capacity in L and mL",
+  "desc": "How many mL is 1 L 300 mL in all? Change the numbers and look at the picture and the calculation together.",
+  "q": "How many mL is 1 L 300 mL in all?",
+  "obs": [
+   "1 L is 1000 mL.",
+   "Write the L part and the mL part in the same unit, then add."
+  ],
+  "formula": "1 L is 1000 mL.",
+  "controls": [
+   "L part",
+   "mL part"
+  ],
+  "missions": [
+   [
+    "1300 mL",
+    "Set L part 1 / mL part 300, then explain the picture."
+   ],
+   [
+    "2400 mL",
+    "Set L part 2 / mL part 400, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Reading capacity in L and mL"
+  ]
+ },
+ {
+  "id": "elem3-x-capacity-unit",
+  "title": "Filling 1 L with Small Amounts",
+  "desc": "Is 250 mL four times the same as 1 L? Change the numbers and look at the picture and the calculation together.",
+  "q": "Is 250 mL four times the same as 1 L?",
+  "obs": [
+   "250 mL is one fourth of 1000 mL.",
+   "Putting the same amount together several times lets you compare it with a bigger unit."
+  ],
+  "formula": "250 mL is one fourth of 1000 mL.",
+  "controls": [
+   "L part",
+   "mL part"
+  ],
+  "missions": [
+   [
+    "Look at 250 mL",
+    "Set L part 0 / mL part 250, then explain the picture."
+   ],
+   [
+    "Check 1 L",
+    "Set L part 1 / mL part 0, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Filling 1 L with small amounts"
+  ]
+ },
+ {
+  "id": "elem3-x-time-cross",
+  "title": "Reading Time That Passes the Hour",
+  "desc": "What time is it 35 minutes after 10:50? Change the numbers and look at the picture and the calculation together.",
+  "q": "What time is it 35 minutes after 10:50?",
+  "obs": [
+   "Add the minutes that passed to the starting minutes, and change every 60 minutes into 1 hour.",
+   "In time calculations, 1 hour is 60 minutes, not 100 minutes."
+  ],
+  "formula": "Add the minutes that passed to the starting minutes, and change every 60 minutes into 1 hour.",
+  "controls": [
+   "Starting hour",
+   "Starting minute",
+   "Minutes passed"
+  ],
+  "missions": [
+   [
+    "Arrive at 11:25",
+    "Set Starting hour 10 / Starting minute 50 / Minutes passed 35, then explain the picture."
+   ],
+   [
+    "Arrive at 12:20",
+    "Set Starting hour 10 / Starting minute 50 / Minutes passed 90, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Reading time past the hour"
+  ]
+ },
+ {
+  "id": "elem3-x-clock-quarter",
+  "title": "Where the Hands Are at 15 and 45 Minutes",
+  "desc": "When the minute hand goes a quarter of the way around, how many minutes is that? Change the numbers and look at the picture and the calculation together.",
+  "q": "When the minute hand goes a quarter of the way around, how many minutes is that?",
+  "obs": [
+   "One fourth of a full turn of 60 minutes is 15 minutes.",
+   "At 45 minutes, the minute hand has gone three fourths of the way around."
+  ],
+  "formula": "One fourth of a full turn of 60 minutes is 15 minutes.",
+  "controls": [
+   "Hour",
+   "Minute"
+  ],
+  "missions": [
+   [
+    "4:15",
+    "Set Hour 4 / Minute 15, then explain the picture."
+   ],
+   [
+    "4:45",
+    "Set Hour 4 / Minute 45, then explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Measurement",
+   "Clock hands at 15 and 45 minutes"
+  ]
+ },
+ {
+  "id": "elem3-fraction",
+  "title": "Fraction Strips — a Whole Split Equally",
+  "desc": "Split a whole into equal parts and read the chosen parts as a fraction.",
+  "q": "How many parts is 3/4 of the whole?",
+  "obs": [
+   "The denominator is how many equal parts the whole is split into.",
+   "The numerator is how many parts are colored."
+  ],
+  "formula": "The denominator is how many equal parts the whole is split into.",
+  "controls": [
+   "Equal parts",
+   "Colored parts"
+  ],
+  "missions": [
+   [
+    "Make 3/4",
+    "Split the whole into 4 parts and color 3."
+   ],
+   [
+    "Half of the whole",
+    "Split the whole into 8 parts and color 4."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fraction strips"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-unit",
+  "title": "Unit Fractions — the Size of One Piece",
+  "desc": "If you split the same whole into more pieces, does each piece get bigger? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you split the same whole into more pieces, does each piece get bigger?",
+  "obs": [
+   "The more equal pieces you split the same whole into, the smaller each piece gets.",
+   "A fraction with numerator 1 is called a unit fraction."
+  ],
+  "formula": "The more equal pieces you split the same whole into, the smaller each piece gets.",
+  "controls": [
+   "Colored pieces",
+   "Pieces in the whole"
+  ],
+  "missions": [
+   [
+    "One of 3 equal pieces",
+    "Set Colored pieces 1 / Pieces in the whole 3, then explain the picture."
+   ],
+   [
+    "One of 6 equal pieces",
+    "Set Colored pieces 1 / Pieces in the whole 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Unit fractions"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-whole",
+  "title": "Showing One Whole as a Fraction",
+  "desc": "If you color every piece, how do you write it as a fraction? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you color every piece, how do you write it as a fraction?",
+  "obs": [
+   "When the numerator and denominator are the same, the fraction is one whole.",
+   "Putting all the parts back together makes the original whole."
+  ],
+  "formula": "When the numerator and denominator are the same, the fraction is one whole.",
+  "controls": [
+   "Colored pieces",
+   "Pieces in the whole"
+  ],
+  "missions": [
+   [
+    "Half of the whole",
+    "Set Colored pieces 3 / Pieces in the whole 6, then explain the picture."
+   ],
+   [
+    "Color the whole thing",
+    "Set Colored pieces 6 / Pieces in the whole 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Showing one whole as a fraction"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-empty",
+  "title": "When No Part of a Fraction Is Colored",
+  "desc": "If you split something into 8 pieces but color none, how much is colored? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you split something into 8 pieces but color none, how much is colored?",
+  "obs": [
+   "Even with a denominator, if the numerator is 0, the colored amount is 0.",
+   "Each piece you color adds 1/8."
+  ],
+  "formula": "Even with a denominator, if the numerator is 0, the colored amount is 0.",
+  "controls": [
+   "Colored pieces",
+   "Pieces in the whole"
+  ],
+  "missions": [
+   [
+    "Color nothing",
+    "Set Colored pieces 0 / Pieces in the whole 8, then explain the picture."
+   ],
+   [
+    "Color just one piece",
+    "Set Colored pieces 1 / Pieces in the whole 8, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "When no part is colored"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-same-den",
+  "title": "Same Denominator? Compare the Numerators",
+  "desc": "When the pieces are the same size, which fraction is bigger? Change the numbers and look at the picture and the calculation together.",
+  "q": "When the pieces are the same size, which fraction is bigger?",
+  "obs": [
+   "When the denominators are the same, the pieces are the same size.",
+   "The one with more same-size pieces is bigger."
+  ],
+  "formula": "When the denominators are the same, the pieces are the same size.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "3/8 and 5/8",
+    "Set First numerator 3 / First denominator 8 / Second numerator 5 / Second denominator 8, then explain the picture."
+   ],
+   [
+    "6/8 and 2/8",
+    "Set First numerator 6 / First denominator 8 / Second numerator 2 / Second denominator 8, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Comparing numerators with the same denominator"
+  ]
+ },
+ {
+  "id": "elem3-x-unit-compare",
+  "title": "Comparing Unit Fractions",
+  "desc": "Which piece is bigger, 1/3 or 1/5? Change the numbers and look at the picture and the calculation together.",
+  "q": "Which piece is bigger, 1/3 or 1/5?",
+  "obs": [
+   "For the same whole, a piece from fewer splits is bigger.",
+   "For unit fractions, the bigger the denominator, the smaller the fraction."
+  ],
+  "formula": "For the same whole, a piece from fewer splits is bigger.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "3 parts vs 5 parts",
+    "Set First numerator 1 / First denominator 3 / Second numerator 1 / Second denominator 5, then explain the picture."
+   ],
+   [
+    "4 parts vs 8 parts",
+    "Set First numerator 1 / First denominator 4 / Second numerator 1 / Second denominator 8, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Comparing unit fractions"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-complement",
+  "title": "Finding the Fraction That's Left",
+  "desc": "If you color 6 of 10 pieces, how much is not colored? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you color 6 of 10 pieces, how much is not colored?",
+  "obs": [
+   "The colored part and the uncolored part together make the whole.",
+   "Subtract the colored pieces from all the pieces to get the pieces left."
+  ],
+  "formula": "The colored part and the uncolored part together make the whole.",
+  "controls": [
+   "Colored pieces",
+   "Pieces in the whole"
+  ],
+  "missions": [
+   [
+    "Color 6/10",
+    "Set Colored pieces 6 / Pieces in the whole 10, then explain the picture."
+   ],
+   [
+    "Color only the other 4/10",
+    "Set Colored pieces 4 / Pieces in the whole 10, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Finding the fraction that's left"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-more-one",
+  "title": "Fractions Bigger Than One Whole",
+  "desc": "If you have 7 pieces of 1/4, how many wholes is that more than? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you have 7 pieces of 1/4, how many wholes is that more than?",
+  "obs": [
+   "When the numerator is bigger than the denominator, the fraction is bigger than 1.",
+   "You can group pieces into wholes and look at the leftover pieces separately."
+  ],
+  "formula": "When the numerator is bigger than the denominator, the fraction is bigger than 1.",
+  "controls": [
+   "Numerator",
+   "Denominator"
+  ],
+  "missions": [
+   [
+    "1 and 3/4",
+    "Set Numerator 7 / Denominator 4, then explain the picture."
+   ],
+   [
+    "2 and 1/4",
+    "Set Numerator 9 / Denominator 4, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Fractions bigger than one whole"
+  ]
+ },
+ {
+  "id": "elem3-x-fraction-groups",
+  "title": "Counting Unit Fractions",
+  "desc": "How many 1/9s are in 5/9? Change the numbers and look at the picture and the calculation together.",
+  "q": "How many 1/9s are in 5/9?",
+  "obs": [
+   "The numerator tells how many unit-fraction pieces there are.",
+   "5/9 is 5 pieces of 1/9 put together."
+  ],
+  "formula": "The numerator tells how many unit-fraction pieces there are.",
+  "controls": [
+   "Numerator",
+   "Denominator"
+  ],
+  "missions": [
+   [
+    "Five 1/9s",
+    "Set Numerator 5 / Denominator 9, then explain the picture."
+   ],
+   [
+    "Eight 1/9s",
+    "Set Numerator 8 / Denominator 9, then explain the picture."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Counting unit fractions"
+  ]
+ },
+ {
+  "id": "elem3-s-decimal-tenths",
+  "title": "0.1 and 1/10 — Two Names for the Same Amount",
+  "desc": "If you split one whole into ten pieces, how do you write one piece as a decimal? Change the values and find what stays true in the picture.",
+  "q": "If you split one whole into ten pieces, how do you write one piece as a decimal?",
+  "obs": [
+   "One of 10 equal pieces of a whole is 1/10, which is 0.1.",
+   "Ten 0.1s make one whole, and seventeen 0.1s make 1.7."
+  ],
+  "formula": "One of 10 equal pieces of a whole is 1/10, which is 0.1.",
+  "controls": [
+   "Decimal"
+  ],
+  "missions": [
+   [
+    "Seven 0.1s",
+    "Set Decimal 0.7, then explain why."
+   ],
+   [
+    "Seventeen, more than one whole",
+    "Set Decimal 1.7, then explain why."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "0.1 and 1/10"
+  ]
+ },
+ {
+  "id": "elem3-s-decimal-compare",
+  "title": "Comparing Decimals — Wholes First, Then Pieces",
+  "desc": "To compare 1.2 and 0.9, is it enough to look at just 2 and 9? Change the values and find what stays true in the picture.",
+  "q": "To compare 1.2 and 0.9, is it enough to look at just 2 and 9?",
+  "obs": [
+   "If the whole-number parts differ, the decimal with the bigger whole-number part is bigger.",
+   "If the whole-number parts are the same, the decimal with more 0.1 pieces is bigger."
+  ],
+  "formula": "If the whole-number parts differ, the decimal with the bigger whole-number part is bigger.",
+  "controls": [
+   "First decimal",
+   "Second decimal"
+  ],
+  "missions": [
+   [
+    "Compare the wholes first",
+    "Set First decimal 1.2 / Second decimal 0.9, then explain why."
+   ],
+   [
+    "Compare when the wholes match",
+    "Set First decimal 1.2 / Second decimal 1.7, then explain why."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Fractions and Decimals",
+   "Comparing decimals"
+  ]
+ },
+ {
+  "id": "elem3-picture",
+  "title": "Picture Graph — One Picture, One Vote",
+  "desc": "Change the votes for three choices and compare the number of pictures and the total.",
+  "q": "What is the difference between the most popular and the least popular choice?",
+  "obs": [
+   "Each picture stands for one vote.",
+   "Compare the number of pictures in each row to see which choice got more."
+  ],
+  "formula": "Each picture stands for one vote.",
+  "controls": [
+   "Votes for apple",
+   "Votes for pear",
+   "Votes for banana"
+  ],
+  "missions": [
+   [
+    "Apple ahead by 2",
+    "Make 6 votes for apple, 4 for pear and 3 for banana."
+   ],
+   [
+    "All the same",
+    "Give all three choices 5 votes each."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Picture graph"
+  ]
+ },
+ {
+  "id": "elem3-x-bar-total",
+  "title": "Totals and Differences in a Bar Graph",
+  "desc": "Can you tell the total amount of data just from the longest bar? Change the numbers and look at the picture and the calculation together.",
+  "q": "Can you tell the total amount of data just from the longest bar?",
+  "obs": [
+   "To find the total, you need to add up the counts for every item.",
+   "The longest bar only tells you which item has the most."
+  ],
+  "formula": "To find the total, you need to add up the counts for every item.",
+  "controls": [
+   "First item count",
+   "Second item count",
+   "Third item count"
+  ],
+  "missions": [
+   [
+    "Total of 20",
+    "Set First item count 9 / Second item count 7 / Third item count 4, then explain the picture."
+   ],
+   [
+    "Same total, different spread",
+    "Set First item count 5 / Second item count 5 / Third item count 10, then explain the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Data and Chance",
+   "Totals and differences in a bar graph"
+  ]
+ },
+ {
+  "id": "elem3-x-bar-ranking",
+  "title": "When One Count Changes, Does the Ranking?",
+  "desc": "If you increase one item's count, does the top item change? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you increase one item's count, does the top item change?",
+  "obs": [
+   "When an item's count changes, the bar's length and the ranking can change.",
+   "When two items have the same count, their bars are the same length."
+  ],
+  "formula": "When an item's count changes, the bar's length and the ranking can change.",
+  "controls": [
+   "First item count",
+   "Second item count",
+   "Third item count"
+  ],
+  "missions": [
+   [
+    "Second item on top",
+    "Set First item count 5 / Second item count 8 / Third item count 3, then explain the picture."
+   ],
+   [
+    "First item on top",
+    "Set First item count 10 / Second item count 8 / Third item count 3, then explain the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Data and Chance",
+   "When one count changes the ranking"
+  ]
+ },
+ {
+  "id": "elem3-x-bar-transfer",
+  "title": "Same Total, Different Spread",
+  "desc": "If you move 2 from one item to another, what happens to the total? Change the numbers and look at the picture and the calculation together.",
+  "q": "If you move 2 from one item to another, what happens to the total?",
+  "obs": [
+   "Moving counts between items changes each item but keeps the total the same.",
+   "Data with the same total can still have bars of different shapes."
+  ],
+  "formula": "Moving counts between items changes each item but keeps the total the same.",
+  "controls": [
+   "First item count",
+   "Second item count",
+   "Third item count"
+  ],
+  "missions": [
+   [
+    "Before moving",
+    "Set First item count 8 / Second item count 4 / Third item count 6, then explain the picture."
+   ],
+   [
+    "After moving 2",
+    "Set First item count 6 / Second item count 6 / Third item count 6, then explain the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 3",
+   "Data and Chance",
+   "Same total, different spread"
+  ]
+ }
+]

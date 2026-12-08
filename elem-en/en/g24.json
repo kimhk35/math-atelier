@@ -1,0 +1,1570 @@
+[
+ {
+  "id": "elem4-x-place-value",
+  "title": "Place Value in Four-Digit Numbers",
+  "desc": "One in the thousands place means 1000. One in the hundreds place means 100, and the last two digits go from 0 to 99.",
+  "q": "If the thousands digit goes up by 1, how much bigger does the number get?",
+  "obs": [
+   "One in the thousands place means 1000.",
+   "One in the hundreds place means 100, and the last two digits go from 0 to 99."
+  ],
+  "formula": "One in the thousands place means 1000.",
+  "controls": [
+   "Thousands place",
+   "Hundreds place",
+   "Last two digits"
+  ],
+  "missions": [
+   [
+    "Make 3425",
+    "Set thousands 3 / hundreds 4 / last two digits 25."
+   ],
+   [
+    "Change only the thousands",
+    "Set thousands 4 / hundreds 4 / last two digits 25."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Place Value in Four-Digit Numbers"
+  ]
+ },
+ {
+  "id": "elem4-x-place-zero",
+  "title": "Zero Holds the Place",
+  "desc": "The digit 0 shows there are no groups in that place. If you remove the 0 and shift the other digits, the place values change.",
+  "q": "If you take the hundreds-place 0 out of 3025, is it still the same number?",
+  "obs": [
+   "The digit 0 shows there are no groups in that place.",
+   "If you remove the 0 and shift the other digits, the place values change."
+  ],
+  "formula": "The digit 0 shows there are no groups in that place.",
+  "controls": [
+   "Thousands place",
+   "Hundreds place",
+   "Last two digits"
+  ],
+  "missions": [
+   [
+    "Empty hundreds place",
+    "Set thousands 3 / hundreds 0 / last two digits 25."
+   ],
+   [
+    "Add hundreds groups",
+    "Set thousands 3 / hundreds 2 / last two digits 25."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Zero Holds the Place"
+  ]
+ },
+ {
+  "id": "elem4-x-large-compare",
+  "title": "Compare Big Numbers from the Highest Place",
+  "desc": "If two numbers have the same number of digits, compare from the highest place. If the front digits match, the first place that differs decides which is bigger.",
+  "q": "Which place decides whether 34560 or 34605 is bigger?",
+  "obs": [
+   "If two numbers have the same number of digits, compare from the highest place.",
+   "If the front digits match, the first place that differs decides which is bigger."
+  ],
+  "formula": "If two numbers have the same number of digits, compare from the highest place.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Compare the hundreds",
+    "Set first number 34560 / second number 34605."
+   ],
+   [
+    "Compare the tens",
+    "Set first number 34560 / second number 34506."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Compare Big Numbers from the Highest Place"
+  ]
+ },
+ {
+  "id": "elem4-x-addition-order",
+  "title": "Switching the Order of Addition",
+  "desc": "Changing the order of two addends does not change the sum. Line up place values and add like units together.",
+  "q": "If you switch the order of two numbers you add, is the sum the same?",
+  "obs": [
+   "Changing the order of two addends does not change the sum.",
+   "Line up place values and add like units together."
+  ],
+  "formula": "Changing the order of two addends does not change the sum.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Add 175 to 248",
+    "Set first number 248 / second number 175."
+   ],
+   [
+    "Switch the order",
+    "Set first number 175 / second number 248."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Switching the Order of Addition"
+  ]
+ },
+ {
+  "id": "elem4-x-subtraction-check",
+  "title": "Check What Is Left with Subtraction",
+  "desc": "Subtract the amount taken away from the total to get what is left. Adding what is left and what was taken away gives the total.",
+  "q": "If you use 178 out of 500, how many are left?",
+  "obs": [
+   "Subtract the amount taken away from the total to get what is left.",
+   "Adding what is left and what was taken away gives the total."
+  ],
+  "formula": "Subtract the amount taken away from the total to get what is left.",
+  "controls": [
+   "Total",
+   "Amount taken away"
+  ],
+  "missions": [
+   [
+    "Take away 178",
+    "Set total 500 / amount taken away 178."
+   ],
+   [
+    "Take away 1 more",
+    "Set total 500 / amount taken away 179."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Check What Is Left with Subtraction"
+  ]
+ },
+ {
+  "id": "elem4-x-multiply-split",
+  "title": "Break Multiplication into Parts",
+  "desc": "23 can be split into 20 and 3. Adding the products of the parts gives the product of the whole.",
+  "q": "Can 23 groups of 12 be counted as 20 groups and 3 groups?",
+  "obs": [
+   "23 can be split into 20 and 3.",
+   "Adding the products of the parts gives the product of the whole."
+  ],
+  "formula": "23 can be split into 20 and 3.",
+  "controls": [
+   "Number of groups",
+   "Number in each group"
+  ],
+  "missions": [
+   [
+    "Count 23 groups",
+    "Set number of groups 23 / number in each group 12."
+   ],
+   [
+    "Count 20 groups first",
+    "Set number of groups 20 / number in each group 12."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Break Multiplication into Parts"
+  ]
+ },
+ {
+  "id": "elem4-x-multiply-balance",
+  "title": "Trade Number of Groups for Group Size",
+  "desc": "Number of groups times the number in each group is the total. If you double one and halve the other, the product stays the same.",
+  "q": "If you double the group size and halve the number of groups, does the total change?",
+  "obs": [
+   "Number of groups times the number in each group is the total.",
+   "If you double one and halve the other, the product stays the same."
+  ],
+  "formula": "Number of groups times the number in each group is the total.",
+  "controls": [
+   "Number of groups",
+   "Number in each group"
+  ],
+  "missions": [
+   [
+    "6 groups of 8",
+    "Set number of groups 6 / number in each group 8."
+   ],
+   [
+    "3 groups of 16",
+    "Set number of groups 3 / number in each group 16."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Trade Number of Groups for Group Size"
+  ]
+ },
+ {
+  "id": "elem4-x-division-remainder",
+  "title": "The Remainder Is Smaller Than the Divisor",
+  "desc": "The quotient is how many equal groups you can make. If the remainder is at least the divisor, you can make one more group.",
+  "q": "If you pack 59 items 6 to a box, how many boxes and how many leftovers are there?",
+  "obs": [
+   "The quotient is how many equal groups you can make.",
+   "If the remainder is at least the divisor, you can make one more group."
+  ],
+  "formula": "The quotient is how many equal groups you can make.",
+  "controls": [
+   "Dividend",
+   "Divisor"
+  ],
+  "missions": [
+   [
+    "One short of a group",
+    "Set dividend 59 / divisor 6."
+   ],
+   [
+    "Pack with nothing left",
+    "Set dividend 60 / divisor 6."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "The Remainder Is Smaller Than the Divisor"
+  ]
+ },
+ {
+  "id": "elem4-x-division-zero",
+  "title": "Division with a Quotient of 0",
+  "desc": "If the dividend is smaller than the divisor, the whole-number quotient is 0. Then all of the items are the remainder.",
+  "q": "If there are fewer items than one group, what is the quotient?",
+  "obs": [
+   "If the dividend is smaller than the divisor, the whole-number quotient is 0.",
+   "Then all of the items are the remainder."
+  ],
+  "formula": "If the dividend is smaller than the divisor, the whole-number quotient is 0.",
+  "controls": [
+   "Number of items",
+   "Number in each group"
+  ],
+  "missions": [
+   [
+    "Fewer than one group",
+    "Set number of items 7 / number in each group 12."
+   ],
+   [
+    "Complete one group",
+    "Set number of items 12 / number in each group 12."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Division with a Quotient of 0"
+  ]
+ },
+ {
+  "id": "elem4-x-missing-addend",
+  "title": "Solve a Missing Addend Backward",
+  "desc": "Subtract the known addend from the sum to find the missing number. Add the number back to check that you get the original sum.",
+  "q": "If a number plus 125 makes 300, what is the number?",
+  "obs": [
+   "Subtract the known addend from the sum to find the missing number.",
+   "Add the number back to check that you get the original sum."
+  ],
+  "formula": "Subtract the known addend from the sum to find the missing number.",
+  "controls": [
+   "Known addend",
+   "Sum"
+  ],
+  "missions": [
+   [
+    "Missing number for sum 300",
+    "Set known addend 125 / sum 300."
+   ],
+   [
+    "Sum grows by 50",
+    "Set known addend 125 / sum 350."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Numbers and Operations",
+   "Solve a Missing Addend Backward"
+  ]
+ },
+ {
+  "id": "elem4-x-add-pattern",
+  "title": "A Pattern That Grows by the Same Amount",
+  "desc": "This rule keeps adding the same number to the previous number. The difference between neighboring numbers stays the same.",
+  "q": "Starting at 3 and adding 4 each time, what numbers appear?",
+  "obs": [
+   "This rule keeps adding the same number to the previous number.",
+   "The difference between neighboring numbers stays the same."
+  ],
+  "formula": "This rule keeps adding the same number to the previous number.",
+  "controls": [
+   "Starting number",
+   "Amount added",
+   "Number of terms shown"
+  ],
+  "missions": [
+   [
+    "Add 4 each time",
+    "Set starting number 3 / amount added 4 / number of terms 5."
+   ],
+   [
+    "Change only the step",
+    "Set starting number 3 / amount added 2 / number of terms 5."
+   ]
+  ],
+  "lesson": "Finding Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Finding Patterns",
+   "A Pattern That Grows by the Same Amount"
+  ]
+ },
+ {
+  "id": "elem4-x-double-pattern",
+  "title": "A Pattern That Grows by Multiplying",
+  "desc": "This rule keeps multiplying the previous number by the same number. Unlike the adding rule, the differences between neighbors are not the same.",
+  "q": "If you keep doubling, starting at 2, how fast does it grow?",
+  "obs": [
+   "This rule keeps multiplying the previous number by the same number.",
+   "Unlike the adding rule, the differences between neighbors are not the same."
+  ],
+  "formula": "This rule keeps multiplying the previous number by the same number.",
+  "controls": [
+   "Starting number",
+   "Multiplier",
+   "Number of terms shown"
+  ],
+  "missions": [
+   [
+    "Doubling rule",
+    "Set starting number 2 / multiplier 2 / number of terms 5."
+   ],
+   [
+    "Tripling rule",
+    "Set starting number 2 / multiplier 3 / number of terms 5."
+   ]
+  ],
+  "lesson": "Finding Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Finding Patterns",
+   "A Pattern That Grows by Multiplying"
+  ]
+ },
+ {
+  "id": "elem4-x-rule-table",
+  "title": "Find the Rule in a Table",
+  "desc": "Multiply the input by the same number, then add a set number. When the input goes up by 1, the output goes up by the multiplier.",
+  "q": "When the input goes up by 1, how much does the output go up?",
+  "obs": [
+   "Multiply the input by the same number, then add a set number.",
+   "When the input goes up by 1, the output goes up by the multiplier."
+  ],
+  "formula": "Multiply the input by the same number, then add a set number.",
+  "controls": [
+   "Number added",
+   "Input multiplier",
+   "Number of inputs shown"
+  ],
+  "missions": [
+   [
+    "Times 3, plus 2",
+    "Set number added 2 / input multiplier 3 / number of inputs 5."
+   ],
+   [
+    "Times 3 only",
+    "Set number added 0 / input multiplier 3 / number of inputs 5."
+   ]
+  ],
+  "lesson": "Finding Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Finding Patterns",
+   "Find the Rule in a Table"
+  ]
+ },
+ {
+  "id": "elem4-angle",
+  "title": "Protractor — Measuring How Wide It Opens",
+  "desc": "Read on the scale how far the angle has turned from the base line.",
+  "q": "What angle is 30° bigger than a right angle?",
+  "obs": [
+   "The size of an angle is how far apart its two rays open.",
+   "A right angle is 90° and a straight angle is 180°."
+  ],
+  "formula": "The size of an angle is how far apart its two rays open.",
+  "controls": [
+   "Angle °"
+  ],
+  "missions": [
+   [
+    "Make a right angle",
+    "Set the angle to 90°."
+   ],
+   [
+    "30° more than a right angle",
+    "Set the angle to 120°."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Protractor"
+  ]
+ },
+ {
+  "id": "elem4-rectangle",
+  "title": "Rectangles and Squares — Sides and Angles",
+  "desc": "Change the width and height to see the properties of the four sides and four angles.",
+  "q": "If all four sides of a rectangle become equal, what shape is it?",
+  "obs": [
+   "A rectangle has four right angles, and its opposite sides are equal.",
+   "A square has four right angles, and all four sides are equal too."
+  ],
+  "formula": "A rectangle has four right angles, and its opposite sides are equal.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Look at a rectangle",
+    "Make it width 6 and height 4."
+   ],
+   [
+    "Make a square",
+    "Make both width and height 5."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Rectangles and Squares"
+  ]
+ },
+ {
+  "id": "elem4-x-acute-angle",
+  "title": "Find the Acute Angle",
+  "desc": "An angle greater than 0° and less than 90° is an acute angle. The size of an angle is how far apart its two rays open.",
+  "q": "Try changing the size of an angle smaller than 90°.",
+  "obs": [
+   "An angle greater than 0° and less than 90° is an acute angle.",
+   "The size of an angle is how far apart its two rays open."
+  ],
+  "formula": "An angle greater than 0° and less than 90° is an acute angle.",
+  "controls": [
+   "Angle °"
+  ],
+  "missions": [
+   [
+    "A 45° acute angle",
+    "Set angle ° to 45."
+   ],
+   [
+    "Edge of acute: the right angle",
+    "Set angle ° to 90."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Find the Acute Angle"
+  ]
+ },
+ {
+  "id": "elem4-x-obtuse-angle",
+  "title": "Past a Right Angle to Obtuse",
+  "desc": "An angle greater than 90° and less than 180° is an obtuse angle. The wider you open the angle, the bigger the number on the protractor.",
+  "q": "What do we call an angle bigger than a right angle but smaller than a straight angle?",
+  "obs": [
+   "An angle greater than 90° and less than 180° is an obtuse angle.",
+   "The wider you open the angle, the bigger the number on the protractor."
+  ],
+  "formula": "An angle greater than 90° and less than 180° is an obtuse angle.",
+  "controls": [
+   "Angle °"
+  ],
+  "missions": [
+   [
+    "A 120° obtuse angle",
+    "Set angle ° to 120."
+   ],
+   [
+    "A 150° obtuse angle",
+    "Set angle ° to 150."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Past a Right Angle to Obtuse"
+  ]
+ },
+ {
+  "id": "elem4-x-straight-angle",
+  "title": "Open Up to a Straight Angle",
+  "desc": "A 180° angle is a straight angle, where the two rays form a straight line. Half of a straight angle is a 90° right angle.",
+  "q": "What shape do two rays make when opened to 180°?",
+  "obs": [
+   "A 180° angle is a straight angle, where the two rays form a straight line.",
+   "Half of a straight angle is a 90° right angle."
+  ],
+  "formula": "A 180° angle is a straight angle, where the two rays form a straight line.",
+  "controls": [
+   "Angle °"
+  ],
+  "missions": [
+   [
+    "Make a straight angle",
+    "Set angle ° to 180."
+   ],
+   [
+    "Half a straight angle",
+    "Set angle ° to 90."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Open Up to a Straight Angle"
+  ]
+ },
+ {
+  "id": "elem4-x-rectangle-property",
+  "title": "Find the Square Among Rectangles",
+  "desc": "A rectangle has four right angles. If its width and height are equal, it is a square with four equal sides.",
+  "q": "What does a rectangle become when its width and height are equal?",
+  "obs": [
+   "A rectangle has four right angles.",
+   "If its width and height are equal, it is a square with four equal sides."
+  ],
+  "formula": "A rectangle has four right angles.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Two different lengths",
+    "Set width 6 / height 4."
+   ],
+   [
+    "Two equal lengths",
+    "Set width 5 / height 5."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Find the Square Among Rectangles"
+  ]
+ },
+ {
+  "id": "elem4-x-triangle-outline",
+  "title": "Tall and Short Triangles",
+  "desc": "A triangle is a shape with three sides and three vertices. Changing the height does not change the number of sides or vertices.",
+  "q": "If you keep the base and change the height, how does the shape change?",
+  "obs": [
+   "A triangle is a shape with three sides and three vertices.",
+   "Changing the height does not change the number of sides or vertices."
+  ],
+  "formula": "A triangle is a shape with three sides and three vertices.",
+  "controls": [
+   "Base length",
+   "Height"
+  ],
+  "missions": [
+   [
+    "A short triangle",
+    "Set base length 6 / height 3."
+   ],
+   [
+    "A tall triangle",
+    "Set base length 6 / height 6."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Tall and Short Triangles"
+  ]
+ },
+ {
+  "id": "elem4-x-quarter-turn",
+  "title": "Turn a Shape by a Right Angle",
+  "desc": "A 90° turn is one quarter of a full turn. After a full turn, the shape returns to its starting position and direction.",
+  "q": "Which way does a shape face after a 90° turn?",
+  "obs": [
+   "A 90° turn is one quarter of a full turn.",
+   "After a full turn, the shape returns to its starting position and direction."
+  ],
+  "formula": "A 90° turn is one quarter of a full turn.",
+  "controls": [
+   "Turn angle °"
+  ],
+  "missions": [
+   [
+    "Turn once",
+    "Set turn angle ° to 90."
+   ],
+   [
+    "Turn all the way around",
+    "Set turn angle ° to 360."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Turn a Shape by a Right Angle"
+  ]
+ },
+ {
+  "id": "elem4-x-half-turn",
+  "title": "Half Turn vs. Full Turn",
+  "desc": "A half turn is 180°. Two 180° turns add up to 360°, a full turn.",
+  "q": "If you make two half turns, does the shape return to its starting look?",
+  "obs": [
+   "A half turn is 180°.",
+   "Two 180° turns add up to 360°, a full turn."
+  ],
+  "formula": "A half turn is 180°.",
+  "controls": [
+   "Turn angle °"
+  ],
+  "missions": [
+   [
+    "Half turn",
+    "Set turn angle ° to 180."
+   ],
+   [
+    "Two half turns",
+    "Set turn angle ° to 360."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Half Turn vs. Full Turn"
+  ]
+ },
+ {
+  "id": "elem4-x-mirror-distance",
+  "title": "Same Distance from the Mirror Line",
+  "desc": "Two points that are mirror images are the same distance from the line of symmetry. A point on the line of symmetry stays in place when flipped.",
+  "q": "How far apart are two points facing each other across the line?",
+  "obs": [
+   "Two points that are mirror images are the same distance from the line of symmetry.",
+   "A point on the line of symmetry stays in place when flipped."
+  ],
+  "formula": "Two points that are mirror images are the same distance from the line of symmetry.",
+  "controls": [
+   "Horizontal position",
+   "Vertical position",
+   "Line of symmetry"
+  ],
+  "missions": [
+   [
+    "Point off the line",
+    "Set horizontal position 2 / vertical position 1 / line of symmetry 0."
+   ],
+   [
+    "Point on the line",
+    "Set horizontal position 0 / vertical position 1 / line of symmetry 0."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Same Distance from the Mirror Line"
+  ]
+ },
+ {
+  "id": "elem4-s-parallel-lines",
+  "title": "Parallel Lines Even When Tilted",
+  "desc": "Two lines in a plane that never meet, no matter how far they extend, are parallel. The perpendicular distance between parallel lines is the same everywhere.",
+  "q": "If you tilt both lines together, do they stop being parallel?",
+  "obs": [
+   "Two lines in a plane that never meet, no matter how far they extend, are parallel.",
+   "The perpendicular distance between parallel lines is the same everywhere."
+  ],
+  "formula": "Two lines in a plane that never meet, no matter how far they extend, are parallel.",
+  "controls": [
+   "Tilt of both lines °",
+   "Perpendicular distance between lines"
+  ],
+  "missions": [
+   [
+    "Horizontal parallel lines",
+    "Set tilt ° 0 / perpendicular distance 2."
+   ],
+   [
+    "Tilted parallel lines",
+    "Set tilt ° 45 / perpendicular distance 2."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Parallel Lines Even When Tilted"
+  ]
+ },
+ {
+  "id": "elem4-s-perpendicular-lines",
+  "title": "Perpendicular Lines Even When Turned",
+  "desc": "Two lines that meet at a right angle are perpendicular. Turning both lines together or changing the segment length keeps the right angle.",
+  "q": "If you tilt the cross shape, does the right angle between the lines disappear?",
+  "obs": [
+   "Two lines that meet at a right angle are perpendicular.",
+   "Turning both lines together or changing the segment length keeps the right angle."
+  ],
+  "formula": "Two lines that meet at a right angle are perpendicular.",
+  "controls": [
+   "Turn of both lines °",
+   "Segment length in picture"
+  ],
+  "missions": [
+   [
+    "Horizontal and vertical right angle",
+    "Set turn ° 0 / segment length 5."
+   ],
+   [
+    "A tilted right angle",
+    "Set turn ° 45 / segment length 5."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Perpendicular Lines Even When Turned"
+  ]
+ },
+ {
+  "id": "elem4-s-triangle-angle-sum",
+  "title": "Find the Missing Angle of a Triangle",
+  "desc": "The three angles of a triangle add up to 180°. Subtract the sum of two angles from 180° to find the third.",
+  "q": "If two angles of a triangle are 50° and 60°, what is the third angle?",
+  "obs": [
+   "The three angles of a triangle add up to 180°.",
+   "Subtract the sum of two angles from 180° to find the third."
+  ],
+  "formula": "The three angles of a triangle add up to 180°.",
+  "controls": [
+   "First angle °",
+   "Second angle °"
+  ],
+  "missions": [
+   [
+    "Find the 70° angle",
+    "Set first angle ° 50 / second angle ° 60."
+   ],
+   [
+    "A triangle with three equal angles",
+    "Set first angle ° 60 / second angle ° 60."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Plane Figures",
+   "Find the Missing Angle of a Triangle"
+  ]
+ },
+ {
+  "id": "elem4-x-mass-unit",
+  "title": "Reading kg as g",
+  "desc": "1 kg is 1000 g. Change the kg part to g, then add the remaining g.",
+  "q": "How many grams is 2 kg 350 g in all?",
+  "obs": [
+   "1 kg is 1000 g.",
+   "Change the kg part to g, then add the remaining g."
+  ],
+  "formula": "1 kg is 1000 g.",
+  "controls": [
+   "kg part",
+   "g part"
+  ],
+  "missions": [
+   [
+    "Read 2350 g",
+    "Set kg part 2 / g part 350."
+   ],
+   [
+    "A weight with 0 in the g part",
+    "Set kg part 3 / g part 0."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Measurement",
+   "Reading kg as g"
+  ]
+ },
+ {
+  "id": "elem4-x-capacity-unit",
+  "title": "Reading the Same Amount in L and mL",
+  "desc": "1 L is 1000 mL. Change the L part and the mL part to the same unit and combine them.",
+  "q": "How many mL is 1 L 750 mL in all?",
+  "obs": [
+   "1 L is 1000 mL.",
+   "Change the L part and the mL part to the same unit and combine them."
+  ],
+  "formula": "1 L is 1000 mL.",
+  "controls": [
+   "L part",
+   "mL part"
+  ],
+  "missions": [
+   [
+    "Read 1750 mL",
+    "Set L part 1 / mL part 750."
+   ],
+   [
+    "2 L in mL",
+    "Set L part 2 / mL part 0."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Measurement",
+   "Reading the Same Amount in L and mL"
+  ]
+ },
+ {
+  "id": "elem4-x-length-unit",
+  "title": "The mm Inside a cm",
+  "desc": "1 cm is 10 mm. When the cm number goes up by 1, the length in mm goes up by 10.",
+  "q": "Can you write 8 cm 6 mm using only mm?",
+  "obs": [
+   "1 cm is 10 mm.",
+   "When the cm number goes up by 1, the length in mm goes up by 10."
+  ],
+  "formula": "1 cm is 10 mm.",
+  "controls": [
+   "cm part",
+   "mm part"
+  ],
+  "missions": [
+   [
+    "Read 86 mm",
+    "Set cm part 8 / mm part 6."
+   ],
+   [
+    "Add 1 to cm only",
+    "Set cm part 9 / mm part 6."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Measurement",
+   "The mm Inside a cm"
+  ]
+ },
+ {
+  "id": "elem4-x-elapsed-hour",
+  "title": "Time Passes to the Next Hour",
+  "desc": "60 minutes make 1 hour. If the minutes add up past 60, carry over to the hour.",
+  "q": "What time is it 30 minutes after 10:45?",
+  "obs": [
+   "60 minutes make 1 hour.",
+   "If the minutes add up past 60, carry over to the hour."
+  ],
+  "formula": "60 minutes make 1 hour.",
+  "controls": [
+   "Hour",
+   "Minute",
+   "Minutes passed"
+  ],
+  "missions": [
+   [
+    "30 minutes past the hour mark",
+    "Set hour 10 / minute 45 / minutes passed 30."
+   ],
+   [
+    "One hour later",
+    "Set hour 10 / minute 45 / minutes passed 60."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Measurement",
+   "Time Passes to the Next Hour"
+  ]
+ },
+ {
+  "id": "elem4-x-clock-between",
+  "title": "The Hour Hand Can Sit Between Numbers",
+  "desc": "While the minute hand moves, the hour hand moves a little too. After 30 minutes, the hour hand is halfway to the next number.",
+  "q": "At 6:30, is the short hand still right on the 6?",
+  "obs": [
+   "While the minute hand moves, the hour hand moves a little too.",
+   "After 30 minutes, the hour hand is halfway to the next number."
+  ],
+  "formula": "While the minute hand moves, the hour hand moves a little too.",
+  "controls": [
+   "Hour",
+   "Minute"
+  ],
+  "missions": [
+   [
+    "6:30",
+    "Set hour 6 / minute 30."
+   ],
+   [
+    "6 o'clock",
+    "Set hour 6 / minute 0."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Measurement",
+   "The Hour Hand Can Sit Between Numbers"
+  ]
+ },
+ {
+  "id": "elem4-fracadd",
+  "title": "Adding Fractions with Like Denominators",
+  "desc": "Join same-size fraction pieces and see sums that go past 1.",
+  "q": "How many wholes do you get when you add 3/4 and 2/4?",
+  "obs": [
+   "The pieces are the same size, so add the numerators and keep the denominator.",
+   "When the sum goes past the denominator, it is bigger than 1 whole."
+  ],
+  "formula": "The pieces are the same size, so add the numerators and keep the denominator.",
+  "controls": [
+   "Denominator",
+   "First numerator",
+   "Second numerator"
+  ],
+  "missions": [
+   [
+    "A sum past 1",
+    "With denominator 4, add 3/4 and 2/4."
+   ],
+   [
+    "Make 1 whole",
+    "With denominator 8, add 3/8 and 5/8."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Adding Fractions with Like Denominators"
+  ]
+ },
+ {
+  "id": "elem4-decimal",
+  "title": "Decimals on a 100 Grid — 0.1 Is Ten 0.01s",
+  "desc": "Compare tenths and hundredths inside the same whole.",
+  "q": "How many squares do 0.3 and 0.07 make together?",
+  "obs": [
+   "10 of the 100 squares is 0.1 of the whole.",
+   "1 of the 100 squares is 0.01 of the whole."
+  ],
+  "formula": "10 of the 100 squares is 0.1 of the whole.",
+  "controls": [
+   "Number of 0.1s",
+   "Number of 0.01s"
+  ],
+  "missions": [
+   [
+    "Make 0.37",
+    "Make three 0.1s and seven 0.01s."
+   ],
+   [
+    "0.7 vs. 0.07",
+    "Make zero 0.1s and seven 0.01s."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Decimals on a 100 Grid"
+  ]
+ },
+ {
+  "id": "elem4-x-fraction-parts",
+  "title": "Fractions Less Than One Whole",
+  "desc": "The denominator is the number of equal parts the whole is split into. If the numerator is less than the denominator, the fraction is less than one whole.",
+  "q": "On a strip split into 7 equal parts, what fraction of the whole are 5 parts?",
+  "obs": [
+   "The denominator is the number of equal parts the whole is split into.",
+   "If the numerator is less than the denominator, the fraction is less than one whole."
+  ],
+  "formula": "The denominator is the number of equal parts the whole is split into.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Show 5/7",
+    "Set first numerator 5 / first denominator 7 / second numerator 0 / second denominator 1."
+   ],
+   [
+    "Show one whole",
+    "Set first numerator 7 / first denominator 7 / second numerator 0 / second denominator 1."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Fractions Less Than One Whole"
+  ]
+ },
+ {
+  "id": "elem4-x-improper-mixed",
+  "title": "Reading Improper Fractions as Mixed Numbers",
+  "desc": "Divide the numerator by the denominator to find the number of wholes and the part left over. 11/4 is 2 wholes and 3/4 together.",
+  "q": "How many wholes are in 11/4?",
+  "obs": [
+   "Divide the numerator by the denominator to find the number of wholes and the part left over.",
+   "11/4 is 2 wholes and 3/4 together."
+  ],
+  "formula": "Divide the numerator by the denominator to find the number of wholes and the part left over.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Read 2 and 3/4",
+    "Set first numerator 11 / first denominator 4 / second numerator 0 / second denominator 1."
+   ],
+   [
+    "Read 3 wholes",
+    "Set first numerator 12 / first denominator 4 / second numerator 0 / second denominator 1."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Reading Improper Fractions as Mixed Numbers"
+  ]
+ },
+ {
+  "id": "elem4-x-same-den-add",
+  "title": "Add Fractions with Same-Size Pieces",
+  "desc": "The same denominator means the pieces are the same size. You only add the number of same-size pieces, so the denominator stays the same.",
+  "q": "When you join 2/7 and 3/7, does the piece size change too?",
+  "obs": [
+   "The same denominator means the pieces are the same size.",
+   "You only add the number of same-size pieces, so the denominator stays the same."
+  ],
+  "formula": "The same denominator means the pieces are the same size.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Join five pieces",
+    "Set first numerator 2 / first denominator 7 / second numerator 3 / second denominator 7."
+   ],
+   [
+    "Join to make one whole",
+    "Set first numerator 4 / first denominator 7 / second numerator 3 / second denominator 7."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Add Fractions with Same-Size Pieces"
+  ]
+ },
+ {
+  "id": "elem4-x-fraction-cross-one",
+  "title": "Add Fractions to Go Past 1 Whole",
+  "desc": "If the number of pieces is more than the denominator, the sum is more than one whole. Collecting as many pieces as the denominator makes one whole.",
+  "q": "Do 5/6 and 4/6 together go past one whole?",
+  "obs": [
+   "If the number of pieces is more than the denominator, the sum is more than one whole.",
+   "Collecting as many pieces as the denominator makes one whole."
+  ],
+  "formula": "If the number of pieces is more than the denominator, the sum is more than one whole.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Make 9/6",
+    "Set first numerator 5 / first denominator 6 / second numerator 4 / second denominator 6."
+   ],
+   [
+    "Make two wholes",
+    "Set first numerator 6 / first denominator 6 / second numerator 6 / second denominator 6."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Add Fractions to Go Past 1 Whole"
+  ]
+ },
+ {
+  "id": "elem4-x-same-den-sub",
+  "title": "The Difference of Fractions Is the Pieces Left",
+  "desc": "With same-size pieces, subtract the numerators. The size of the remaining pieces does not change, so the denominator stays the same.",
+  "q": "If you take 3/8 away from 7/8, how many pieces are left?",
+  "obs": [
+   "With same-size pieces, subtract the numerators.",
+   "The size of the remaining pieces does not change, so the denominator stays the same."
+  ],
+  "formula": "With same-size pieces, subtract the numerators.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Leave four pieces",
+    "Set first numerator 7 / first denominator 8 / second numerator 3 / second denominator 8."
+   ],
+   [
+    "Take them all away",
+    "Set first numerator 4 / first denominator 8 / second numerator 4 / second denominator 8."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "The Difference of Fractions Is the Pieces Left"
+  ]
+ },
+ {
+  "id": "elem4-x-same-den-compare",
+  "title": "Comparing Fractions with the Same Denominator",
+  "desc": "With the same denominator, each piece is the same size. The fraction with more shaded pieces is bigger.",
+  "q": "When the denominators are the same, which part should you compare?",
+  "obs": [
+   "With the same denominator, each piece is the same size.",
+   "The fraction with more shaded pieces is bigger."
+  ],
+  "formula": "With the same denominator, each piece is the same size.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "4/9 and 7/9",
+    "Set first numerator 4 / first denominator 9 / second numerator 7 / second denominator 9."
+   ],
+   [
+    "Find equal sizes",
+    "Set first numerator 7 / first denominator 9 / second numerator 7 / second denominator 9."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Comparing Fractions with the Same Denominator"
+  ]
+ },
+ {
+  "id": "elem4-x-unit-fraction-compare",
+  "title": "Why Unit Fractions Grow Backward",
+  "desc": "For the same whole, splitting it into more parts makes each piece smaller. Fractions with numerator 1 get smaller as the denominator gets bigger.",
+  "q": "If you split the whole into more parts, what happens to the size of one piece?",
+  "obs": [
+   "For the same whole, splitting it into more parts makes each piece smaller.",
+   "Fractions with numerator 1 get smaller as the denominator gets bigger."
+  ],
+  "formula": "For the same whole, splitting it into more parts makes each piece smaller.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "1/3 and 1/6",
+    "Set first numerator 1 / first denominator 3 / second numerator 1 / second denominator 6."
+   ],
+   [
+    "Compare in reverse order",
+    "Set first numerator 1 / first denominator 6 / second numerator 1 / second denominator 3."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Why Unit Fractions Grow Backward"
+  ]
+ },
+ {
+  "id": "elem4-x-fraction-one-compare",
+  "title": "Comparing Fractions to 1",
+  "desc": "If the numerator equals the denominator, the fraction is 1. If the numerator is bigger than the denominator, the fraction is greater than 1.",
+  "q": "Can you tell if a fraction is greater than 1 just from its numerator and denominator?",
+  "obs": [
+   "If the numerator equals the denominator, the fraction is 1.",
+   "If the numerator is bigger than the denominator, the fraction is greater than 1."
+  ],
+  "formula": "If the numerator equals the denominator, the fraction is 1.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "A fraction greater than 1",
+    "Set first numerator 7 / first denominator 6 / second numerator 1 / second denominator 1."
+   ],
+   [
+    "A fraction equal to 1",
+    "Set first numerator 6 / first denominator 6 / second numerator 1 / second denominator 1."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Comparing Fractions to 1"
+  ]
+ },
+ {
+  "id": "elem4-s-decimal-thousandths",
+  "title": "Reading Place Value to the Thousandths",
+  "desc": "Starting from the tenths place, the digits show how many 0.1s, 0.01s and 0.001s there are. If you remove a middle 0 and shift the other digits, the decimal's value changes.",
+  "q": "In 0.203, what does the 0 place mean?",
+  "obs": [
+   "Starting from the tenths place, the digits show how many 0.1s, 0.01s and 0.001s there are.",
+   "If you remove a middle 0 and shift the other digits, the decimal's value changes."
+  ],
+  "formula": "Starting from the tenths place, the digits show how many 0.1s, 0.01s and 0.001s there are.",
+  "controls": [
+   "Tenths place",
+   "Hundredths place",
+   "Thousandths place"
+  ],
+  "missions": [
+   [
+    "Make 0.203",
+    "Set tenths 2 / hundredths 0 / thousandths 3."
+   ],
+   [
+    "Compare with 0.230",
+    "Set tenths 2 / hundredths 3 / thousandths 0."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Reading Place Value to the Thousandths"
+  ]
+ },
+ {
+  "id": "elem4-s-decimal-compare",
+  "title": "Decimals: Place Value Beats Digit Count",
+  "desc": "Compare decimals place by place, starting with the whole-number part. Adding 0 to the right end of a decimal does not change its value.",
+  "q": "Between 1.2 and 1.19, is the number with more digits always bigger?",
+  "obs": [
+   "Compare decimals place by place, starting with the whole-number part.",
+   "Adding 0 to the right end of a decimal does not change its value."
+  ],
+  "formula": "Compare decimals place by place, starting with the whole-number part.",
+  "controls": [
+   "First decimal",
+   "Second decimal"
+  ],
+  "missions": [
+   [
+    "Compare 1.2 and 1.19",
+    "Set first decimal 1.2 / second decimal 1.19."
+   ],
+   [
+    "Compare 1.2 and 1.02",
+    "Set first decimal 1.2 / second decimal 1.02."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Decimals: Place Value Beats Digit Count"
+  ]
+ },
+ {
+  "id": "elem4-s-decimal-add-carry",
+  "title": "Adding Decimals by Lining Up Places",
+  "desc": "Line up the decimal points so you add the same place values. Ten 0.01s make 0.1, and ten 0.1s make 1.",
+  "q": "When adding 0.8 and 0.35, which places should be added together?",
+  "obs": [
+   "Line up the decimal points so you add the same place values.",
+   "Ten 0.01s make 0.1, and ten 0.1s make 1."
+  ],
+  "formula": "Line up the decimal points so you add the same place values.",
+  "controls": [
+   "First decimal",
+   "Second decimal"
+  ],
+  "missions": [
+   [
+    "Add 0.8 and 0.35",
+    "Set first decimal 0.8 / second decimal 0.35."
+   ],
+   [
+    "Regroup in several places",
+    "Set first decimal 1.27 / second decimal 0.86."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Adding Decimals by Lining Up Places"
+  ]
+ },
+ {
+  "id": "elem4-s-decimal-sub-borrow",
+  "title": "Regrouping in Decimal Subtraction",
+  "desc": "Write a decimal point and 0s after a whole number so you can subtract place by place. Trade 1 in a higher place for 10 in the next lower place to regroup.",
+  "q": "To subtract 0.85 from 2, which place do you need to break apart?",
+  "obs": [
+   "Write a decimal point and 0s after a whole number so you can subtract place by place.",
+   "Trade 1 in a higher place for 10 in the next lower place to regroup."
+  ],
+  "formula": "Write a decimal point and 0s after a whole number so you can subtract place by place.",
+  "controls": [
+   "Starting decimal",
+   "Decimal to subtract"
+  ],
+  "missions": [
+   [
+    "Subtract 0.85 from 2",
+    "Set starting decimal 2 / decimal to subtract 0.85."
+   ],
+   [
+    "Subtract 0.47 from 1.2",
+    "Set starting decimal 1.2 / decimal to subtract 0.47."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Fractions and Decimals",
+   "Regrouping in Decimal Subtraction"
+  ]
+ },
+ {
+  "id": "elem4-x-bar-survey",
+  "title": "Compare Votes with a Bar Graph",
+  "desc": "The height of each bar shows how many chose it. With the same scale, you can compare amounts by bar length.",
+  "q": "Which choice does the longest bar stand for?",
+  "obs": [
+   "The height of each bar shows how many chose it.",
+   "With the same scale, you can compare amounts by bar length."
+  ],
+  "formula": "The height of each bar shows how many chose it.",
+  "controls": [
+   "Apple votes",
+   "Pear votes",
+   "Grape votes"
+  ],
+  "missions": [
+   [
+    "Read the differences",
+    "Set apple votes 8 / pear votes 5 / grape votes 3."
+   ],
+   [
+    "Make two choices equal",
+    "Set apple votes 8 / pear votes 8 / grape votes 3."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Data and Chance",
+   "Compare Votes with a Bar Graph"
+  ]
+ },
+ {
+  "id": "elem4-x-line-change",
+  "title": "Reading Increases on a Line Graph",
+  "desc": "The height of each point shows the value at that step. When the line goes up, the value increases; when it goes down, the value decreases.",
+  "q": "Find where the values go up and where they go down.",
+  "obs": [
+   "The height of each point shows the value at that step.",
+   "When the line goes up, the value increases; when it goes down, the value decreases."
+  ],
+  "formula": "The height of each point shows the value at that step.",
+  "controls": [
+   "Day 1 record",
+   "Day 2 record",
+   "Day 3 record"
+  ],
+  "missions": [
+   [
+    "Up, then down",
+    "Set day 1 record 4 / day 2 record 9 / day 3 record 7."
+   ],
+   [
+    "Keep going up",
+    "Set day 1 record 4 / day 2 record 7 / day 3 record 10."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 4",
+   "Data and Chance",
+   "Reading Increases on a Line Graph"
+  ]
+ }
+]

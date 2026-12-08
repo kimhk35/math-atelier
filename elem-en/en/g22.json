@@ -1,0 +1,1395 @@
+[
+ {
+  "id": "elem2-place",
+  "title": "Tens and Ones — Reading Numbers in Bundles",
+  "desc": "Make two-digit numbers with bundles of 10 and single ones.",
+  "q": "How much are 4 bundles of ten and 2 ones?",
+  "obs": [
+   "One bundle of ten holds 10 ones.",
+   "A two-digit number is the number of tens bundles times 10, plus the ones."
+  ],
+  "formula": "One bundle of ten holds 10 ones.",
+  "controls": [
+   "Tens bundles",
+   "Ones"
+  ],
+  "missions": [
+   [
+    "Make 42",
+    "Make 4 bundles of ten and 2 ones."
+   ],
+   [
+    "A number with no ones",
+    "Make 7 bundles of ten and 0 ones."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Tens and ones"
+  ]
+ },
+ {
+  "id": "elem2-groups",
+  "title": "Equal Groups — Making Multiplication",
+  "desc": "Put the same number of dots in each group and count them all.",
+  "q": "How many are 3 groups of 4?",
+  "obs": [
+   "Adding the number in one group as many times as there are groups is multiplication.",
+   "Each box in the picture is one group."
+  ],
+  "formula": "Adding the number in one group as many times as there are groups is multiplication.",
+  "controls": [
+   "Dots in one group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "3 groups of 4",
+    "Make 3 groups with 4 in each group."
+   ],
+   [
+    "5 groups of 6",
+    "Make 5 groups with 6 in each group."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Equal groups"
+  ]
+ },
+ {
+  "id": "elem2-x-hundreds",
+  "title": "Bundling by 100 to Make Three-Digit Numbers",
+  "desc": "One bundle of a hundred equals how many bundles of ten? Change the numbers and explore the picture and the calculation together.",
+  "q": "One bundle of a hundred equals how many bundles of ten?",
+  "obs": [
+   "One bundle of a hundred equals 10 bundles of ten.",
+   "Put hundreds, tens and ones together to make a three-digit number."
+  ],
+  "formula": "One bundle of a hundred equals 10 bundles of ten.",
+  "controls": [
+   "Hundreds",
+   "Tens",
+   "Ones"
+  ],
+  "missions": [
+   [
+    "Make 234",
+    "Set Hundreds 2 / Tens 3 / Ones 4 and explain the picture."
+   ],
+   [
+    "Add one more hundred",
+    "Set Hundreds 3 / Tens 3 / Ones 4 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Bundling by 100 to make three-digit numbers"
+  ]
+ },
+ {
+  "id": "elem2-x-empty-place",
+  "title": "Zero When a Place Is Empty",
+  "desc": "If we drop the 0 from 305 and write 35, is it the same number? Change the numbers and explore the picture and the calculation together.",
+  "q": "If we drop the 0 from 305 and write 35, is it the same number?",
+  "obs": [
+   "A 0 means there are no bundles in that place.",
+   "If you remove a place-holding 0, you get a different number."
+  ],
+  "formula": "A 0 means there are no bundles in that place.",
+  "controls": [
+   "Hundreds",
+   "Tens",
+   "Ones"
+  ],
+  "missions": [
+   [
+    "A number with no tens",
+    "Set Hundreds 3 / Tens 0 / Ones 5 and explain the picture."
+   ],
+   [
+    "A number with no ones",
+    "Set Hundreds 3 / Tens 5 / Ones 0 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Zero when a place is empty"
+  ]
+ },
+ {
+  "id": "elem2-x-place-swap",
+  "title": "Swapping the Places of Digits",
+  "desc": "If you put the same three digits in different places, how does the value change? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you put the same three digits in different places, how does the value change?",
+  "obs": [
+   "A 1 in the hundreds place means 100.",
+   "Add the value of each place to find the number you made."
+  ],
+  "formula": "A 1 in the hundreds place means 100.",
+  "controls": [
+   "Hundreds",
+   "Tens",
+   "Ones"
+  ],
+  "missions": [
+   [
+    "Make 247",
+    "Set Hundreds 2 / Tens 4 / Ones 7 and explain the picture."
+   ],
+   [
+    "Make 742",
+    "Set Hundreds 7 / Tens 4 / Ones 2 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Swapping the places of digits"
+  ]
+ },
+ {
+  "id": "elem2-x-hundred-neighbors",
+  "title": "Adding Tens to Pass 100",
+  "desc": "When you add 10 to 95, which places change? Change the numbers and explore the picture and the calculation together.",
+  "q": "When you add 10 to 95, which places change?",
+  "obs": [
+   "Adding 10 makes the whole number one bundle of ten bigger.",
+   "Whole numbers bigger than 99 are written as three-digit numbers."
+  ],
+  "formula": "Adding 10 makes the whole number one bundle of ten bigger.",
+  "controls": [
+   "Starting number",
+   "Number to add"
+  ],
+  "missions": [
+   [
+    "Add 10 to 95",
+    "Set Starting number 95 / Number to add 10 and explain the picture."
+   ],
+   [
+    "Add 1 to 99",
+    "Set Starting number 99 / Number to add 1 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Adding tens to pass 100"
+  ]
+ },
+ {
+  "id": "elem2-x-add-tens",
+  "title": "Adding Tens to a Two-Digit Number",
+  "desc": "When you add 20 to 34, does the ones place change too? Change the numbers and explore the picture and the calculation together.",
+  "q": "When you add 20 to 34, does the ones place change too?",
+  "obs": [
+   "Adding tens means adding bundles of ten.",
+   "If there is no regrouping, the number of ones stays the same."
+  ],
+  "formula": "Adding tens means adding bundles of ten.",
+  "controls": [
+   "Starting number",
+   "Tens to add"
+  ],
+  "missions": [
+   [
+    "Add 2 bundles of ten",
+    "Set Starting number 34 / Tens to add 20 and explain the picture."
+   ],
+   [
+    "Add 4 bundles of ten",
+    "Set Starting number 34 / Tens to add 40 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Adding tens to a two-digit number"
+  ]
+ },
+ {
+  "id": "elem2-x-carry",
+  "title": "Ten Ones Make a Carry",
+  "desc": "If the ones add up to more than 10, how do we bundle them? Change the numbers and explore the picture and the calculation together.",
+  "q": "If the ones add up to more than 10, how do we bundle them?",
+  "obs": [
+   "10 ones can be traded for one bundle of ten.",
+   "Carrying does not add more things; it just changes how they are bundled."
+  ],
+  "formula": "10 ones can be traded for one bundle of ten.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "15 ones",
+    "Set First number 27 / Second number 18 and explain the picture."
+   ],
+   [
+    "10 ones",
+    "Set First number 26 / Second number 14 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Ten ones make a carry"
+  ]
+ },
+ {
+  "id": "elem2-x-borrow",
+  "title": "Unbundling a Ten to Subtract",
+  "desc": "If there are not enough ones, how can we use a bundle of ten? Change the numbers and explore the picture and the calculation together.",
+  "q": "If there are not enough ones, how can we use a bundle of ten?",
+  "obs": [
+   "One bundle of ten can be traded for 10 ones.",
+   "Unbundling does not change the starting total."
+  ],
+  "formula": "One bundle of ten can be traded for 10 ones.",
+  "controls": [
+   "Starting number",
+   "Number to subtract"
+  ],
+  "missions": [
+   [
+    "52 minus 27",
+    "Set Starting number 52 / Number to subtract 27 and explain the picture."
+   ],
+   [
+    "61 minus 34",
+    "Set Starting number 61 / Number to subtract 34 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Unbundling a ten to subtract"
+  ]
+ },
+ {
+  "id": "elem2-x-sub-tens",
+  "title": "What Is Left After Subtracting Tens",
+  "desc": "If you take 30 from 84, how many ones are left? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you take 30 from 84, how many ones are left?",
+  "obs": [
+   "Subtracting tens means taking away bundles of ten.",
+   "If nothing is taken from the ones place, the ones stay the same."
+  ],
+  "formula": "Subtracting tens means taking away bundles of ten.",
+  "controls": [
+   "Starting number",
+   "Tens to subtract"
+  ],
+  "missions": [
+   [
+    "Take away 3 bundles of ten",
+    "Set Starting number 84 / Tens to subtract 30 and explain the picture."
+   ],
+   [
+    "Take away 5 bundles of ten",
+    "Set Starting number 84 / Tens to subtract 50 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "What is left after subtracting tens"
+  ]
+ },
+ {
+  "id": "elem2-x-inverse",
+  "title": "Finding the Missing Part with Addition and Subtraction",
+  "desc": "If you subtract the part you know from the whole, what can you find? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you subtract the part you know from the whole, what can you find?",
+  "obs": [
+   "Adding the two parts gives the whole.",
+   "Subtracting one part from the whole gives the other part."
+  ],
+  "formula": "Adding the two parts gives the whole.",
+  "controls": [
+   "Known part",
+   "Whole"
+  ],
+  "missions": [
+   [
+    "The other part of 63",
+    "Set Known part 26 / Whole 63 and explain the picture."
+   ],
+   [
+    "The other part of 80",
+    "Set Known part 35 / Whole 80 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Finding the missing part with addition and subtraction"
+  ]
+ },
+ {
+  "id": "elem2-x-constant-difference",
+  "title": "Increase Both Numbers and the Difference Is...",
+  "desc": "If you increase two numbers by the same amount, does the difference change? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you increase two numbers by the same amount, does the difference change?",
+  "obs": [
+   "If both numbers grow by the same amount, the difference stays the same.",
+   "You can think of the difference as the distance between two numbers."
+  ],
+  "formula": "If both numbers grow by the same amount, the difference stays the same.",
+  "controls": [
+   "Bigger number",
+   "Smaller number"
+  ],
+  "missions": [
+   [
+    "Difference of 65 and 28",
+    "Set Bigger number 65 / Smaller number 28 and explain the picture."
+   ],
+   [
+    "Add 5 to both",
+    "Set Bigger number 70 / Smaller number 33 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Increase both numbers and the difference is..."
+  ]
+ },
+ {
+  "id": "elem2-x-add-balance",
+  "title": "Turning an Addition into Easier Numbers",
+  "desc": "If you move 1 over to 29, how much smaller must the other number get? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you move 1 over to 29, how much smaller must the other number get?",
+  "obs": [
+   "If you add to one number and take the same amount from the other, the sum stays the same.",
+   "Changing to a number close to a ten makes the calculation easier to see."
+  ],
+  "formula": "If you add to one number and take the same amount from the other, the sum stays the same.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "29 and 16",
+    "Set First number 29 / Second number 16 and explain the picture."
+   ],
+   [
+    "30 and 15",
+    "Set First number 30 / Second number 15 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Turning an addition into easier numbers"
+  ]
+ },
+ {
+  "id": "elem2-x-multiply-array",
+  "title": "Multiplication Arrays — Rows and Columns",
+  "desc": "If you add more rows with the same number in each, how does the total grow? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you add more rows with the same number in each, how does the total grow?",
+  "obs": [
+   "The number in one row times the number of rows is the total.",
+   "Adding one row adds as many as are in one row."
+  ],
+  "formula": "The number in one row times the number of rows is the total.",
+  "controls": [
+   "Number in a row",
+   "Number of rows"
+  ],
+  "missions": [
+   [
+    "3 rows of 4",
+    "Set Number in a row 4 / Number of rows 3 and explain the picture."
+   ],
+   [
+    "4 rows of 4",
+    "Set Number in a row 4 / Number of rows 4 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Multiplication arrays"
+  ]
+ },
+ {
+  "id": "elem2-x-multiply-swap",
+  "title": "Turning an Array to Swap the Order of Multiplication",
+  "desc": "If you count by columns instead of rows, is the total the same? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you count by columns instead of rows, is the total the same?",
+  "obs": [
+   "Swapping the order of the two numbers being multiplied gives the same product.",
+   "You can look at the same array across or down."
+  ],
+  "formula": "Swapping the order of the two numbers being multiplied gives the same product.",
+  "controls": [
+   "Number in a row",
+   "Number of rows"
+  ],
+  "missions": [
+   [
+    "7 rows of 3",
+    "Set Number in a row 3 / Number of rows 7 and explain the picture."
+   ],
+   [
+    "3 rows of 7",
+    "Set Number in a row 7 / Number of rows 3 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Turning an array to swap the order of multiplication"
+  ]
+ },
+ {
+  "id": "elem2-x-multiply-one",
+  "title": "1 Times a Number Is the Same Number",
+  "desc": "If there is only one group, what is the total? Change the numbers and explore the picture and the calculation together.",
+  "q": "If there is only one group, what is the total?",
+  "obs": [
+   "Any number times 1 is that number.",
+   "Two groups means one group gathered twice."
+  ],
+  "formula": "Any number times 1 is that number.",
+  "controls": [
+   "Number in a group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "1 times 6",
+    "Set Number in a group 6 / Number of groups 1 and explain the picture."
+   ],
+   [
+    "2 times 6",
+    "Set Number in a group 6 / Number of groups 2 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "1 times a number is the same number"
+  ]
+ },
+ {
+  "id": "elem2-x-multiply-zero",
+  "title": "Groups of 0 — How Many in All?",
+  "desc": "If you gather many empty groups, do you get any things? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you gather many empty groups, do you get any things?",
+  "obs": [
+   "0 times any whole number is 0.",
+   "Even with many groups, if each group is empty, there is nothing."
+  ],
+  "formula": "0 times any whole number is 0.",
+  "controls": [
+   "Number in a group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "5 empty groups",
+    "Set Number in a group 0 / Number of groups 5 and explain the picture."
+   ],
+   [
+    "5 groups of 1",
+    "Set Number in a group 1 / Number of groups 5 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Groups of 0 — how many in all?"
+  ]
+ },
+ {
+  "id": "elem2-x-two-table",
+  "title": "The 2 Times Table — Arrays Growing by Two",
+  "desc": "When you add one more group, how much does the total grow? Change the numbers and explore the picture and the calculation together.",
+  "q": "When you add one more group, how much does the total grow?",
+  "obs": [
+   "In the 2 times table, the product grows by 2 with each new group.",
+   "It is the same rule as adding one more pair each time."
+  ],
+  "formula": "In the 2 times table, the product grows by 2 with each new group.",
+  "controls": [
+   "Number in a group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "4 pairs",
+    "Set Number in a group 2 / Number of groups 4 and explain the picture."
+   ],
+   [
+    "7 pairs",
+    "Set Number in a group 2 / Number of groups 7 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "2 times table"
+  ]
+ },
+ {
+  "id": "elem2-x-five-table",
+  "title": "The 5 Times Table — Multiplying in Groups of 5",
+  "desc": "Which digits take turns in the ones place of the 5 times table? Change the numbers and explore the picture and the calculation together.",
+  "q": "Which digits take turns in the ones place of the 5 times table?",
+  "obs": [
+   "When products grow by 5, the ones digit takes turns between 5 and 0.",
+   "Every two groups add 10 more."
+  ],
+  "formula": "When products grow by 5, the ones digit takes turns between 5 and 0.",
+  "controls": [
+   "Number in a group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "An odd number of groups",
+    "Set Number in a group 5 / Number of groups 3 and explain the picture."
+   ],
+   [
+    "An even number of groups",
+    "Set Number in a group 5 / Number of groups 4 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "5 times table"
+  ]
+ },
+ {
+  "id": "elem2-x-nine-table",
+  "title": "The 9 Times Table — One Less Than 10",
+  "desc": "If you take one away from each group of 10, how many are there? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you take one away from each group of 10, how many are there?",
+  "obs": [
+   "Groups of 9 have as many fewer than groups of 10 as there are groups.",
+   "You can compare a multiplication with a nearby, easier one."
+  ],
+  "formula": "Groups of 9 have as many fewer than groups of 10 as there are groups.",
+  "controls": [
+   "Number in a group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "6 groups of 10",
+    "Set Number in a group 10 / Number of groups 6 and explain the picture."
+   ],
+   [
+    "6 groups of 9",
+    "Set Number in a group 9 / Number of groups 6 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "9 times table"
+  ]
+ },
+ {
+  "id": "elem2-x-split-product",
+  "title": "Splitting the Groups in a Multiplication",
+  "desc": "Can 7 groups be split into 5 groups and 2 groups? Change the numbers and explore the picture and the calculation together.",
+  "q": "Can 7 groups be split into 5 groups and 2 groups?",
+  "obs": [
+   "Groups of the same size can be split up and counted a few groups at a time.",
+   "Adding the things in the two parts gives the original total."
+  ],
+  "formula": "Groups of the same size can be split up and counted a few groups at a time.",
+  "controls": [
+   "Number in a group",
+   "Number of groups"
+  ],
+  "missions": [
+   [
+    "Look at 5 groups",
+    "Set Number in a group 4 / Number of groups 5 and explain the picture."
+   ],
+   [
+    "Grow to 7 groups",
+    "Set Number in a group 4 / Number of groups 7 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Splitting the groups in a multiplication"
+  ]
+ },
+ {
+  "id": "elem2-x-odd-even",
+  "title": "Numbers With and Without a Leftover",
+  "desc": "When you make pairs, which numbers have one left over? Change the numbers and explore the picture and the calculation together.",
+  "q": "When you make pairs, which numbers have one left over?",
+  "obs": [
+   "A number with nothing left over when you make pairs is even.",
+   "A number with one left over when you make pairs is odd."
+  ],
+  "formula": "A number with nothing left over when you make pairs is even.",
+  "controls": [
+   "Number of things"
+  ],
+  "missions": [
+   [
+    "Nothing left over",
+    "Set Number of things 12 and explain the picture."
+   ],
+   [
+    "One left over",
+    "Set Number of things 13 and explain the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Numbers with and without a leftover"
+  ]
+ },
+ {
+  "id": "elem2-s-coin-compose",
+  "title": "Number of Coins and Amount of Money Can Differ",
+  "desc": "Can you make the same amount with a different number of coins? Change the values and find what stays true in the picture.",
+  "q": "Can you make the same amount with a different number of coins?",
+  "obs": [
+   "To find the amount, multiply each coin's value by how many coins, then add.",
+   "Two 500-won coins and ten 100-won coins are both 1000 won."
+  ],
+  "formula": "To find the amount, multiply each coin's value by how many coins, then add.",
+  "controls": [
+   "500-won coins",
+   "100-won coins",
+   "50-won coins",
+   "10-won coins"
+  ],
+  "missions": [
+   [
+    "1000 won with 500-won coins",
+    "Set 500-won coins 2 / 100-won coins 0 / 50-won coins 0 / 10-won coins 0 and explain why."
+   ],
+   [
+    "Switch to 100-won coins",
+    "Set 500-won coins 0 / 100-won coins 10 / 50-won coins 0 / 10-won coins 0 and explain why."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Number of coins and amount of money can differ"
+  ]
+ },
+ {
+  "id": "elem2-s-money-change",
+  "title": "Finding Change from the Price and the Money Paid",
+  "desc": "If you pay more money for the same item, what happens to the change? Change the values and find what stays true in the picture.",
+  "q": "If you pay more money for the same item, what happens to the change?",
+  "obs": [
+   "Change is the money paid minus the price.",
+   "The price plus the change must equal the money paid."
+  ],
+  "formula": "Change is the money paid minus the price.",
+  "controls": [
+   "Price (won)",
+   "Money paid (won)"
+  ],
+  "missions": [
+   [
+    "Pay 1000 won",
+    "Set Price (won) 650 / Money paid (won) 1000 and explain why."
+   ],
+   [
+    "Pay 2000 won for the same item",
+    "Set Price (won) 650 / Money paid (won) 2000 and explain why."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Numbers and Operations",
+   "Finding change from the price and the money paid"
+  ]
+ },
+ {
+  "id": "elem2-x-skip-tens",
+  "title": "Skip Counting by 10 Keeps the Ones",
+  "desc": "If you skip count by 10 from 4, what happens to the ones place? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you skip count by 10 from 4, what happens to the ones place?",
+  "obs": [
+   "Adding 10 each time keeps the ones place the same.",
+   "The number of tens bundles grows by one each time."
+  ],
+  "formula": "Adding 10 each time keeps the ones place the same.",
+  "controls": [
+   "Starting number",
+   "Step size",
+   "How many numbers to show"
+  ],
+  "missions": [
+   [
+    "By 10s from 4",
+    "Set Starting number 4 / Step size 10 / How many numbers to show 6 and explain the picture."
+   ],
+   [
+    "By 10s from 7",
+    "Set Starting number 7 / Step size 10 / How many numbers to show 6 and explain the picture."
+   ]
+  ],
+  "lesson": "Finding Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Finding Patterns",
+   "Skip counting by 10 keeps the ones"
+  ]
+ },
+ {
+  "id": "elem2-x-skip-hundreds",
+  "title": "Skip Counting by 100",
+  "desc": "If you keep adding 100 starting from 25, which place changes? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you keep adding 100 starting from 25, which place changes?",
+  "obs": [
+   "Growing by 100 increases the number of hundreds bundles.",
+   "Adding a hundred leaves the tens and ones the same."
+  ],
+  "formula": "Growing by 100 increases the number of hundreds bundles.",
+  "controls": [
+   "Starting number",
+   "Step size",
+   "How many numbers to show"
+  ],
+  "missions": [
+   [
+    "By 100s from 25",
+    "Set Starting number 25 / Step size 100 / How many numbers to show 5 and explain the picture."
+   ],
+   [
+    "By 100s from 80",
+    "Set Starting number 80 / Step size 100 / How many numbers to show 5 and explain the picture."
+   ]
+  ],
+  "lesson": "Finding Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Finding Patterns",
+   "Skip counting by 100"
+  ]
+ },
+ {
+  "id": "elem2-x-pattern-length",
+  "title": "Unit Size and Total Number of Shapes",
+  "desc": "With the same number of repeats, what happens to the total when the unit gets bigger? Change the numbers and explore the picture and the calculation together.",
+  "q": "With the same number of repeats, what happens to the total when the unit gets bigger?",
+  "obs": [
+   "The total number of shapes depends on the unit size and the number of repeats.",
+   "With the same number of repeats, a bigger unit gives more shapes in all."
+  ],
+  "formula": "The total number of shapes depends on the unit size and the number of repeats.",
+  "controls": [
+   "Shapes in one unit",
+   "Number of repeats"
+  ],
+  "missions": [
+   [
+    "2 shapes, 4 times",
+    "Set Shapes in one unit 2 / Number of repeats 4 and explain the picture."
+   ],
+   [
+    "4 shapes, 4 times",
+    "Set Shapes in one unit 4 / Number of repeats 4 and explain the picture."
+   ]
+  ],
+  "lesson": "Finding Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Finding Patterns",
+   "Unit size and total number of shapes"
+  ]
+ },
+ {
+  "id": "elem2-x-rectangle-sides",
+  "title": "Opposite Sides of a Rectangle",
+  "desc": "If you make the width longer, does the opposite side change too? Change the numbers and explore the picture and the calculation together.",
+  "q": "If you make the width longer, does the opposite side change too?",
+  "obs": [
+   "In a rectangle, opposite sides are the same length.",
+   "Even if you change the width and height, the four corners stay right angles."
+  ],
+  "formula": "In a rectangle, opposite sides are the same length.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "A wide rectangle",
+    "Set Width 6 / Height 3 and explain the picture."
+   ],
+   [
+    "A tall rectangle",
+    "Set Width 3 / Height 6 and explain the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Plane Shapes",
+   "Opposite sides of a rectangle"
+  ]
+ },
+ {
+  "id": "elem2-x-square-family",
+  "title": "A Rectangle Whose Four Sides Become Equal",
+  "desc": "If the width and height are the same, what kind of four-sided shape do you get? Change the numbers and explore the picture and the calculation together.",
+  "q": "If the width and height are the same, what kind of four-sided shape do you get?",
+  "obs": [
+   "A rectangle with four right angles whose width and height are equal is a square.",
+   "All four sides of a square are the same length."
+  ],
+  "formula": "A rectangle with four right angles whose width and height are equal is a square.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Two different side lengths",
+    "Set Width 5 / Height 3 and explain the picture."
+   ],
+   [
+    "Make all four sides equal",
+    "Set Width 5 / Height 5 and explain the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Plane Shapes",
+   "A rectangle whose four sides become equal"
+  ]
+ },
+ {
+  "id": "elem2-x-polygon-count",
+  "title": "Counting Sides and Vertices of Polygons",
+  "desc": "If there is one more side, is there also one more vertex? Change the numbers and explore the picture and the calculation together.",
+  "q": "If there is one more side, is there also one more vertex?",
+  "obs": [
+   "Count the sides of a shape closed in by straight line segments one at a time.",
+   "The polygons in the picture have the same number of sides as vertices."
+  ],
+  "formula": "Count the sides of a shape closed in by straight line segments one at a time.",
+  "controls": [
+   "Number of sides",
+   "Turn angle"
+  ],
+  "missions": [
+   [
+    "A five-sided shape",
+    "Set Number of sides 5 / Turn angle 0 and explain the picture."
+   ],
+   [
+    "A six-sided shape",
+    "Set Number of sides 6 / Turn angle 0 and explain the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Plane Shapes",
+   "Counting sides and vertices of polygons"
+  ]
+ },
+ {
+  "id": "elem2-ruler",
+  "title": "Measuring with a Ruler — Even from a Different Start",
+  "desc": "Change the starting mark and the object's length, then read the end mark.",
+  "q": "How long is it from 3 cm to 8 cm?",
+  "obs": [
+   "The length is the end mark minus the starting mark.",
+   "If you move an object without changing its length, the difference between its ends stays the same."
+  ],
+  "formula": "The length is the end mark minus the starting mark.",
+  "controls": [
+   "Starting mark (cm)",
+   "Object length (cm)"
+  ],
+  "missions": [
+   [
+    "Measure 5 cm",
+    "Place it with the start at 3 cm and a length of 5 cm."
+   ],
+   [
+    "Same length, different place",
+    "Place it with the start at 8 cm and a length of 5 cm."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measuring with a ruler"
+  ]
+ },
+ {
+  "id": "elem2-clock",
+  "title": "Reading a Clock — The Hour Hand Moves Too",
+  "desc": "Change the minutes and watch where the long hand and short hand go together.",
+  "q": "At 3:30, where is the short hand?",
+  "obs": [
+   "When the long hand moves one number, 5 minutes pass.",
+   "At 30 minutes, the short hand has also moved halfway to the next hour."
+  ],
+  "formula": "When the long hand moves one number, 5 minutes pass.",
+  "controls": [
+   "Hour",
+   "Minute"
+  ],
+  "missions": [
+   [
+    "3:30",
+    "Set the clock to 3:30."
+   ],
+   [
+    "8:45",
+    "Set the clock to 8:45."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Reading a clock"
+  ]
+ },
+ {
+  "id": "elem2-x-clock-hour",
+  "title": "O'Clock — When the Long Hand Points to 12",
+  "desc": "At o'clock, where do the long hand and short hand point? Change the numbers and explore the picture and the calculation together.",
+  "q": "At o'clock, where do the long hand and short hand point?",
+  "obs": [
+   "At o'clock, the long hand points to 12.",
+   "The number the short hand points to tells the hour."
+  ],
+  "formula": "At o'clock, the long hand points to 12.",
+  "controls": [
+   "Hour",
+   "Minute"
+  ],
+  "missions": [
+   [
+    "Read 6 o'clock",
+    "Set Hour 6 / Minute 0 and explain the picture."
+   ],
+   [
+    "Read 11 o'clock",
+    "Set Hour 11 / Minute 0 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "O'clock"
+  ]
+ },
+ {
+  "id": "elem2-x-clock-half",
+  "title": "Half Past — The Hour Hand Between Two Numbers",
+  "desc": "At 4:30, why doesn't the short hand point exactly at 4? Change the numbers and explore the picture and the calculation together.",
+  "q": "At 4:30, why doesn't the short hand point exactly at 4?",
+  "obs": [
+   "30 minutes is half of 1 hour.",
+   "The short hand moves halfway between this hour and the next."
+  ],
+  "formula": "30 minutes is half of 1 hour.",
+  "controls": [
+   "Hour",
+   "Minute"
+  ],
+  "missions": [
+   [
+    "4:30",
+    "Set Hour 4 / Minute 30 and explain the picture."
+   ],
+   [
+    "9:30",
+    "Set Hour 9 / Minute 30 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "Half past"
+  ]
+ },
+ {
+  "id": "elem2-x-clock-five",
+  "title": "One Step of the Long Hand Is 5 Minutes",
+  "desc": "How many minutes pass when the long hand moves past one number? Change the numbers and explore the picture and the calculation together.",
+  "q": "How many minutes pass when the long hand moves past one number?",
+  "obs": [
+   "Each time the long hand passes one number, 5 minutes go by.",
+   "Multiply the number by 5 to read the minutes at that spot."
+  ],
+  "formula": "Each time the long hand passes one number, 5 minutes go by.",
+  "controls": [
+   "Hour",
+   "Minute"
+  ],
+  "missions": [
+   [
+    "The 15-minute spot",
+    "Set Hour 4 / Minute 15 and explain the picture."
+   ],
+   [
+    "The 40-minute spot",
+    "Set Hour 4 / Minute 40 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "One step of the long hand is 5 minutes"
+  ]
+ },
+ {
+  "id": "elem2-x-elapsed-hour",
+  "title": "1 Hour Is 60 Minutes",
+  "desc": "If 60 minutes pass after 3:20, what happens to the minutes? Change the numbers and explore the picture and the calculation together.",
+  "q": "If 60 minutes pass after 3:20, what happens to the minutes?",
+  "obs": [
+   "After 60 minutes, the hour goes up by 1 and the minutes stay the same.",
+   "A time of day tells when; elapsed time tells how long."
+  ],
+  "formula": "After 60 minutes, the hour goes up by 1 and the minutes stay the same.",
+  "controls": [
+   "Start hour",
+   "Start minute",
+   "Minutes passed"
+  ],
+  "missions": [
+   [
+    "1 hour later",
+    "Set Start hour 3 / Start minute 20 / Minutes passed 60 and explain the picture."
+   ],
+   [
+    "2 hours later",
+    "Set Start hour 3 / Start minute 20 / Minutes passed 120 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "1 hour is 60 minutes"
+  ]
+ },
+ {
+  "id": "elem2-x-elapsed-boundary",
+  "title": "When the Minutes Go Past 60",
+  "desc": "Is 30 minutes after 2:45 really 2:75? Change the numbers and explore the picture and the calculation together.",
+  "q": "Is 30 minutes after 2:45 really 2:75?",
+  "obs": [
+   "When 60 minutes add up, the hour goes up by one.",
+   "Write the leftover minutes after the next hour to show the time."
+  ],
+  "formula": "When 60 minutes add up, the hour goes up by one.",
+  "controls": [
+   "Start hour",
+   "Start minute",
+   "Minutes passed"
+  ],
+  "missions": [
+   [
+    "15 minutes to the hour",
+    "Set Start hour 2 / Start minute 45 / Minutes passed 15 and explain the picture."
+   ],
+   [
+    "15 minutes past the hour",
+    "Set Start hour 2 / Start minute 45 / Minutes passed 30 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "When the minutes go past 60"
+  ]
+ },
+ {
+  "id": "elem2-x-meter-cm",
+  "title": "Reading the Same Length in m and cm",
+  "desc": "How many cm is 1 m 25 cm in all? Change the numbers and explore the picture and the calculation together.",
+  "q": "How many cm is 1 m 25 cm in all?",
+  "obs": [
+   "1 m is 100 cm.",
+   "Change the m part into cm, then add the remaining cm."
+  ],
+  "formula": "1 m is 100 cm.",
+  "controls": [
+   "m part",
+   "cm part"
+  ],
+  "missions": [
+   [
+    "1 m 25 cm",
+    "Set m part 1 / cm part 25 and explain the picture."
+   ],
+   [
+    "2 m 5 cm",
+    "Set m part 2 / cm part 5 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "Reading the same length in m and cm"
+  ]
+ },
+ {
+  "id": "elem2-x-length-double",
+  "title": "Finding a Bar Twice as Long",
+  "desc": "Can two copies of one bar joined together be as long as another bar? Change the numbers and explore the picture and the calculation together.",
+  "q": "Can two copies of one bar joined together be as long as another bar?",
+  "obs": [
+   "Twice the length is the length of two of the same bar joined end to end.",
+   "When both lengths use the same unit, you can compare how many times longer one is."
+  ],
+  "formula": "Twice the length is the length of two of the same bar joined end to end.",
+  "controls": [
+   "Green bar length",
+   "Orange bar length"
+  ],
+  "missions": [
+   [
+    "Compare 4 and 8",
+    "Set Green bar length 4 / Orange bar length 8 and explain the picture."
+   ],
+   [
+    "Compare 6 and 12",
+    "Set Green bar length 6 / Orange bar length 12 and explain the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Measurement",
+   "Finding a bar twice as long"
+  ]
+ },
+ {
+  "id": "elem2-x-table-totals",
+  "title": "The Total of Sorted Data",
+  "desc": "How many are there if you add up all three kinds of things? Change the numbers and explore the picture and the calculation together.",
+  "q": "How many are there if you add up all three kinds of things?",
+  "obs": [
+   "Adding the count of each sorted category gives the total of the data.",
+   "Choosing a clear sorting rule helps you avoid missing or double-counting things."
+  ],
+  "formula": "Adding the count of each sorted category gives the total of the data.",
+  "controls": [
+   "First category count",
+   "Second category count",
+   "Third category count"
+  ],
+  "missions": [
+   [
+    "15 in all",
+    "Set First category count 4 / Second category count 6 / Third category count 5 and explain the picture."
+   ],
+   [
+    "Another way to sort, still 15 in all",
+    "Set First category count 7 / Second category count 3 / Third category count 5 and explain the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Data and Chance",
+   "The total of sorted data"
+  ]
+ },
+ {
+  "id": "elem2-x-bar-compare",
+  "title": "Comparing More and Fewer with a Graph",
+  "desc": "What does a longer bar mean? Change the numbers and explore the picture and the calculation together.",
+  "q": "What does a longer bar mean?",
+  "obs": [
+   "On the same scale, a longer bar means a bigger count.",
+   "The difference in bar lengths shows the difference in counts."
+  ],
+  "formula": "On the same scale, a longer bar means a bigger count.",
+  "controls": [
+   "First category count",
+   "Second category count",
+   "Third category count"
+  ],
+  "missions": [
+   [
+    "First and second differ by 4",
+    "Set First category count 9 / Second category count 5 / Third category count 3 and explain the picture."
+   ],
+   [
+    "First and second differ by 1",
+    "Set First category count 6 / Second category count 5 / Third category count 3 and explain the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Data and Chance",
+   "Comparing more and fewer with a graph"
+  ]
+ },
+ {
+  "id": "elem2-x-equal-collection",
+  "title": "Evening Out Three Categories",
+  "desc": "Can you make all three categories equal while keeping the total the same? Change the numbers and explore the picture and the calculation together.",
+  "q": "Can you make all three categories equal while keeping the total the same?",
+  "obs": [
+   "Moving things between categories can keep the total the same.",
+   "When the counts are evened out, all three categories show the same number of pictures."
+  ],
+  "formula": "Moving things between categories can keep the total the same.",
+  "controls": [
+   "First category count",
+   "Second category count",
+   "Third category count"
+  ],
+  "missions": [
+   [
+    "Three different categories",
+    "Set First category count 2 / Second category count 5 / Third category count 8 and explain the picture."
+   ],
+   [
+    "Even, 5 each",
+    "Set First category count 5 / Second category count 5 / Third category count 5 and explain the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 2",
+   "Data and Chance",
+   "Evening out three categories"
+  ]
+ }
+]

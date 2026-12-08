@@ -1,0 +1,1323 @@
+[
+ {
+  "id": "elem1-count",
+  "title": "Counting — one per box",
+  "desc": "Match each object to a box, one at a time, and count from 0 to 10.",
+  "q": "How many boxes are empty?",
+  "obs": [
+   "Out of ten boxes, the number of colored boxes equals the number of objects.",
+   "When you add one object, there is one fewer empty box."
+  ],
+  "formula": "Out of ten boxes, the number of colored boxes equals the number of objects.",
+  "controls": [
+   "Number of objects"
+  ],
+  "missions": [
+   [
+    "Make 7",
+    "Set the number of objects to 7."
+   ],
+   [
+    "No empty boxes",
+    "Fill all ten boxes."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Counting"
+  ]
+ },
+ {
+  "id": "elem1-ten",
+  "title": "Making 10 — split into two colors",
+  "desc": "Split 10 into two numbers and see how one side changes when the other does.",
+  "q": "If there are 3 green, how many are orange?",
+  "obs": [
+   "Green and orange together always make 10.",
+   "When green goes up by one, orange goes down by one."
+  ],
+  "formula": "Green and orange together always make 10.",
+  "controls": [
+   "Number of green objects"
+  ],
+  "missions": [
+   [
+    "3 and 7",
+    "Make 3 green and 7 orange."
+   ],
+   [
+    "Split evenly",
+    "Make the two colors equal."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Making 10"
+  ]
+ },
+ {
+  "id": "elem1-add",
+  "title": "Number line addition — jumping forward",
+  "desc": "Start at a number and jump to the right to find the sum.",
+  "q": "If you start at 5 and move 4 steps forward, where do you land?",
+  "obs": [
+   "Each step to the right makes the number 1 bigger.",
+   "The landing number is the start number plus the number of steps."
+  ],
+  "formula": "Each step to the right makes the number 1 bigger.",
+  "controls": [
+   "Start number",
+   "Steps forward"
+  ],
+  "missions": [
+   [
+    "Land on 9",
+    "Start at 5 and move 4 steps."
+   ],
+   [
+    "Go past 10",
+    "Start at 8 and move 5 steps."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Number line addition"
+  ]
+ },
+ {
+  "id": "elem1-x-zero",
+  "title": "What zero means — when there is nothing",
+  "desc": "What number shows that there are no objects at all? Change the numbers and explore the picture and the math together.",
+  "q": "What number shows that there are no objects at all?",
+  "obs": [
+   "0 means there are no objects at all.",
+   "If you take one away from one, you have 0 left."
+  ],
+  "formula": "0 means there are no objects at all.",
+  "controls": [
+   "Number of objects",
+   "Spaces per row"
+  ],
+  "missions": [
+   [
+    "Make an empty row",
+    "Set number of objects to 0 and spaces per row to 5, then describe the picture."
+   ],
+   [
+    "One more than 0",
+    "Set number of objects to 1 and spaces per row to 5, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "What zero means"
+  ]
+ },
+ {
+  "id": "elem1-x-rearrange",
+  "title": "Same number, different rows",
+  "desc": "If you change how many fit in a row, does the total number of objects change? Change the numbers and explore the picture and the math together.",
+  "q": "If you change how many fit in a row, does the total number of objects change?",
+  "obs": [
+   "If you don't leave any out or add any, the number stays the same no matter how they are arranged.",
+   "Add up the count in each row to find the total."
+  ],
+  "formula": "If you don't leave any out or add any, the number stays the same no matter how they are arranged.",
+  "controls": [
+   "Number of objects",
+   "Spaces per row"
+  ],
+  "missions": [
+   [
+    "Two rows",
+    "Set number of objects to 12 and spaces per row to 6, then describe the picture."
+   ],
+   [
+    "Change to four rows",
+    "Set number of objects to 12 and spaces per row to 3, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Same number, different rows"
+  ]
+ },
+ {
+  "id": "elem1-x-five-anchor",
+  "title": "Counting fast with fives",
+  "desc": "If each row holds 5, how can you count the rest? Change the numbers and explore the picture and the math together.",
+  "q": "If each row holds 5, how can you count the rest?",
+  "obs": [
+   "Look at the row of 5 first, then count the ones left over.",
+   "Add the full rows and the partly filled row to count them all."
+  ],
+  "formula": "Look at the row of 5 first, then count the ones left over.",
+  "controls": [
+   "Number of objects",
+   "Spaces per row"
+  ],
+  "missions": [
+   [
+    "See 5 and 3",
+    "Set number of objects to 8 and spaces per row to 5, then describe the picture."
+   ],
+   [
+    "See 5, 5 and 2",
+    "Set number of objects to 12 and spaces per row to 5, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Counting fast with fives"
+  ]
+ },
+ {
+  "id": "elem1-x-ordinal",
+  "title": "How many vs. which place",
+  "desc": "Out of ten objects, does \"the third one\" mean the same as \"three objects\"? Change the numbers and explore the picture and the math together.",
+  "q": "Out of ten objects, does \"the third one\" mean the same as \"three objects\"?",
+  "obs": [
+   "\"How many\" tells the total number of objects.",
+   "\"Which place\" tells the position counted from a chosen direction."
+  ],
+  "formula": "\"How many\" tells the total number of objects.",
+  "controls": [
+   "Total objects",
+   "Place from the left"
+  ],
+  "missions": [
+   [
+    "Third place",
+    "Set total objects to 10 and place from the left to 3, then describe the picture."
+   ],
+   [
+    "Eighth place",
+    "Set total objects to 10 and place from the left to 8, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "How many vs. which place"
+  ]
+ },
+ {
+  "id": "elem1-x-compare-pairs",
+  "title": "Pair them up to find which has more",
+  "desc": "If you pair up two groups one by one, which side has some left over? Change the numbers and explore the picture and the math together.",
+  "q": "If you pair up two groups one by one, which side has some left over?",
+  "obs": [
+   "When you pair objects one by one, the side with leftovers has more.",
+   "If nothing is left over, the two numbers are equal."
+  ],
+  "formula": "When you pair objects one by one, the side with leftovers has more.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "More green",
+    "Set first number to 7 and second number to 4, then describe the picture."
+   ],
+   [
+    "More orange",
+    "Set first number to 4 and second number to 7, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Pair them up to find which has more"
+  ]
+ },
+ {
+  "id": "elem1-x-same-count",
+  "title": "What equal means — matching both sides",
+  "desc": "Can two groups look different but have the same number of objects? Change the numbers and explore the picture and the math together.",
+  "q": "Can two groups look different but have the same number of objects?",
+  "obs": [
+   "Equal means the two amounts being compared are the same.",
+   "When two numbers are equal, neither side has objects left over."
+  ],
+  "formula": "Equal means the two amounts being compared are the same.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Equal small numbers",
+    "Set first number to 3 and second number to 3, then describe the picture."
+   ],
+   [
+    "Equal big numbers",
+    "Set first number to 9 and second number to 9, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "What equal means"
+  ]
+ },
+ {
+  "id": "elem1-x-neighbor",
+  "title": "One more and one less",
+  "desc": "If two numbers differ by 1, where are they in counting order? Change the numbers and explore the picture and the math together.",
+  "q": "If two numbers differ by 1, where are they in counting order?",
+  "obs": [
+   "One more is the very next number when you count.",
+   "One less is the number just before when you count."
+  ],
+  "formula": "One more is the very next number when you count.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "The number after 6",
+    "Set first number to 6 and second number to 7, then describe the picture."
+   ],
+   [
+    "The number before 10",
+    "Set first number to 10 and second number to 9, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "One more and one less"
+  ]
+ },
+ {
+  "id": "elem1-x-add-order",
+  "title": "Switching the order in addition",
+  "desc": "If you switch the order of two groups, does the sum change? Change the numbers and explore the picture and the math together.",
+  "q": "If you switch the order of two groups, does the sum change?",
+  "obs": [
+   "Switching the order of two numbers you add does not change the sum.",
+   "The total number of objects does not depend on which group comes first."
+  ],
+  "formula": "Switching the order of two numbers you add does not change the sum.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "3 plus 5",
+    "Set first number to 3 and second number to 5, then describe the picture."
+   ],
+   [
+    "5 plus 3",
+    "Set first number to 5 and second number to 3, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Switching the order in addition"
+  ]
+ },
+ {
+  "id": "elem1-x-add-zero",
+  "title": "What happens when you add 0?",
+  "desc": "If you add nothing, what happens to the starting number? Change the numbers and explore the picture and the math together.",
+  "q": "If you add nothing, what happens to the starting number?",
+  "obs": [
+   "Adding 0 leaves the starting number the same.",
+   "Starting at 0 and adding a number gives that number."
+  ],
+  "formula": "Adding 0 leaves the starting number the same.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "7 plus 0",
+    "Set first number to 7 and second number to 0, then describe the picture."
+   ],
+   [
+    "0 plus 7",
+    "Set first number to 0 and second number to 7, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "What happens when you add 0?"
+  ]
+ },
+ {
+  "id": "elem1-x-doubles",
+  "title": "Adding doubles",
+  "desc": "If two groups have the same number of objects, how can you count them? Change the numbers and explore the picture and the math together.",
+  "q": "If two groups have the same number of objects, how can you count them?",
+  "obs": [
+   "Putting together two equal groups means adding the same number twice.",
+   "If you add one to each group, the sum gets 2 bigger."
+  ],
+  "formula": "Putting together two equal groups means adding the same number twice.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Put 4 and 4 together",
+    "Set first number to 4 and second number to 4, then describe the picture."
+   ],
+   [
+    "Put 5 and 5 together",
+    "Set first number to 5 and second number to 5, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Adding doubles"
+  ]
+ },
+ {
+  "id": "elem1-x-near-doubles",
+  "title": "Near doubles",
+  "desc": "How much bigger is 4 + 5 than 4 + 4? Change the numbers and explore the picture and the math together.",
+  "q": "How much bigger is 4 + 5 than 4 + 4?",
+  "obs": [
+   "If only one number goes up by 1, the sum goes up by 1.",
+   "Knowing a double makes it easy to find the sum of neighboring numbers."
+  ],
+  "formula": "If only one number goes up by 1, the sum goes up by 1.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "A double",
+    "Set first number to 4 and second number to 4, then describe the picture."
+   ],
+   [
+    "One side one bigger",
+    "Set first number to 4 and second number to 5, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Near doubles"
+  ]
+ },
+ {
+  "id": "elem1-x-make-nine",
+  "title": "Splitting 9 into two parts",
+  "desc": "When the whole is 9 and one part grows, what happens to the other part? Change the numbers and explore the picture and the math together.",
+  "q": "When the whole is 9 and one part grows, what happens to the other part?",
+  "obs": [
+   "The two parts together make the given whole.",
+   "If the whole stays the same, when one part goes up by 1, the other goes down by 1."
+  ],
+  "formula": "The two parts together make the given whole.",
+  "controls": [
+   "Green part",
+   "Whole"
+  ],
+  "missions": [
+   [
+    "4 and the rest",
+    "Set green part to 4 and whole to 9, then describe the picture."
+   ],
+   [
+    "6 and the rest",
+    "Set green part to 6 and whole to 9, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Splitting 9 into two parts"
+  ]
+ },
+ {
+  "id": "elem1-x-make-seven",
+  "title": "Many ways to split 7",
+  "desc": "Is there only one way to split 7 into two parts? Change the numbers and explore the picture and the math together.",
+  "q": "Is there only one way to split 7 into two parts?",
+  "obs": [
+   "The same whole can be split into two parts in different ways.",
+   "If one part is 0, the other part equals the whole."
+  ],
+  "formula": "The same whole can be split into two parts in different ways.",
+  "controls": [
+   "Green part",
+   "Whole"
+  ],
+  "missions": [
+   [
+    "Include an empty part",
+    "Set green part to 0 and whole to 7, then describe the picture."
+   ],
+   [
+    "Both parts filled",
+    "Set green part to 3 and whole to 7, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Many ways to split 7"
+  ]
+ },
+ {
+  "id": "elem1-x-sub-remove",
+  "title": "What's left after taking away",
+  "desc": "If you take away more, what happens to what's left? Change the numbers and explore the picture and the math together.",
+  "q": "If you take away more, what happens to what's left?",
+  "obs": [
+   "Start number minus the number taken away gives what's left.",
+   "With the same start, taking away more leaves less."
+  ],
+  "formula": "Start number minus the number taken away gives what's left.",
+  "controls": [
+   "Starting objects",
+   "Number to take away"
+  ],
+  "missions": [
+   [
+    "Take away 3",
+    "Set starting objects to 10 and number to take away to 3, then describe the picture."
+   ],
+   [
+    "Take away 6",
+    "Set starting objects to 10 and number to take away to 6, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "What's left after taking away"
+  ]
+ },
+ {
+  "id": "elem1-x-sub-zero",
+  "title": "Taking away 0 and taking away all",
+  "desc": "How is taking away nothing different from taking away everything? Change the numbers and explore the picture and the math together.",
+  "q": "How is taking away nothing different from taking away everything?",
+  "obs": [
+   "Taking away 0 leaves the starting number the same.",
+   "Taking away the whole starting number leaves 0."
+  ],
+  "formula": "Taking away 0 leaves the starting number the same.",
+  "controls": [
+   "Starting objects",
+   "Number to take away"
+  ],
+  "missions": [
+   [
+    "Take away nothing",
+    "Set starting objects to 8 and number to take away to 0, then describe the picture."
+   ],
+   [
+    "Take away all",
+    "Set starting objects to 8 and number to take away to 8, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Taking away 0 and taking away all"
+  ]
+ },
+ {
+  "id": "elem1-x-difference",
+  "title": "How many more? — finding the difference",
+  "desc": "After pairing up two groups, how many are left over? Change the numbers and explore the picture and the math together.",
+  "q": "After pairing up two groups, how many are left over?",
+  "obs": [
+   "Subtract the smaller number from the bigger one to find the difference.",
+   "The difference tells with a number how much more or less there is."
+  ],
+  "formula": "Subtract the smaller number from the bigger one to find the difference.",
+  "controls": [
+   "Bigger number",
+   "Smaller number"
+  ],
+  "missions": [
+   [
+    "Difference of 12 and 5",
+    "Set bigger number to 12 and smaller number to 5, then describe the picture."
+   ],
+   [
+    "Difference of 12 and 8",
+    "Set bigger number to 12 and smaller number to 8, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "How many more?"
+  ]
+ },
+ {
+  "id": "elem1-x-missing-addend",
+  "title": "Missing addend — how many more do you need?",
+  "desc": "How many more do you need to reach the target number? Change the numbers and explore the picture and the math together.",
+  "q": "How many more do you need to reach the target number?",
+  "obs": [
+   "Target number minus what you have is how many more you need.",
+   "What you have plus what you need makes the whole."
+  ],
+  "formula": "Target number minus what you have is how many more you need.",
+  "controls": [
+   "Number you have",
+   "Whole to make"
+  ],
+  "missions": [
+   [
+    "Fill up to 10",
+    "Set number you have to 4 and whole to make to 10, then describe the picture."
+   ],
+   [
+    "Fill up to 15",
+    "Set number you have to 9 and whole to make to 15, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Missing addend"
+  ]
+ },
+ {
+  "id": "elem1-x-teen-structure",
+  "title": "11 to 19 as ten and ones",
+  "desc": "14 is 10 and how many more? Change the numbers and explore the picture and the math together.",
+  "q": "14 is 10 and how many more?",
+  "obs": [
+   "Numbers from 11 to 19 can be split into a ten and some ones.",
+   "One more one makes the number 1 bigger."
+  ],
+  "formula": "Numbers from 11 to 19 can be split into a ten and some ones.",
+  "controls": [
+   "Hundreds place",
+   "Tens place",
+   "Ones place"
+  ],
+  "missions": [
+   [
+    "10 and 4",
+    "Set hundreds to 0, tens to 1 and ones to 4, then describe the picture."
+   ],
+   [
+    "10 and 9",
+    "Set hundreds to 0, tens to 1 and ones to 9, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "11 to 19 as ten and ones"
+  ]
+ },
+ {
+  "id": "elem1-x-tens-count",
+  "title": "Seeing two-digit numbers in tens",
+  "desc": "If you add one more bundle of 10, how much does the total grow? Change the numbers and explore the picture and the math together.",
+  "q": "If you add one more bundle of 10, how much does the total grow?",
+  "obs": [
+   "One bundle of ten is 10 ones.",
+   "A number made only of tens has 0 in the ones place."
+  ],
+  "formula": "One bundle of ten is 10 ones.",
+  "controls": [
+   "Hundreds place",
+   "Tens place",
+   "Ones place"
+  ],
+  "missions": [
+   [
+    "3 bundles of ten",
+    "Set hundreds to 0, tens to 3 and ones to 0, then describe the picture."
+   ],
+   [
+    "7 bundles of ten",
+    "Set hundreds to 0, tens to 7 and ones to 0, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Seeing two-digit numbers in tens"
+  ]
+ },
+ {
+  "id": "elem1-x-two-digit-read",
+  "title": "Reading tens and ones",
+  "desc": "26 and 62 use the same digits, so why are they different numbers? Change the numbers and explore the picture and the math together.",
+  "q": "26 and 62 use the same digits, so why are they different numbers?",
+  "obs": [
+   "The tens digit tells how many bundles of 10 there are.",
+   "The same digit shows a different amount depending on its place."
+  ],
+  "formula": "The tens digit tells how many bundles of 10 there are.",
+  "controls": [
+   "Hundreds place",
+   "Tens place",
+   "Ones place"
+  ],
+  "missions": [
+   [
+    "Make 26",
+    "Set hundreds to 0, tens to 2 and ones to 6, then describe the picture."
+   ],
+   [
+    "Make 62",
+    "Set hundreds to 0, tens to 6 and ones to 2, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Reading tens and ones"
+  ]
+ },
+ {
+  "id": "elem1-x-cross-ten",
+  "title": "Adding past 10",
+  "desc": "When you add 5 to 8, how far do you go first to reach 10? Change the numbers and explore the picture and the math together.",
+  "q": "When you add 5 to 8, how far do you go first to reach 10?",
+  "obs": [
+   "You can make 10 first and then add the rest.",
+   "Adding past 10 still means putting everything together."
+  ],
+  "formula": "You can make 10 first and then add the rest.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "Put 8 and 5 together",
+    "Set first number to 8 and second number to 5, then describe the picture."
+   ],
+   [
+    "Put 9 and 4 together",
+    "Set first number to 9 and second number to 4, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Adding past 10"
+  ]
+ },
+ {
+  "id": "elem1-x-back-ten",
+  "title": "Subtracting back past 10",
+  "desc": "When you take 5 from 13, do you pass 10 first? Change the numbers and explore the picture and the math together.",
+  "q": "When you take 5 from 13, do you pass 10 first?",
+  "obs": [
+   "You can think of the starting number as a ten and some ones.",
+   "If you take away more than the ones, the answer can drop below 10."
+  ],
+  "formula": "You can think of the starting number as a ten and some ones.",
+  "controls": [
+   "Start number",
+   "Number to subtract"
+  ],
+  "missions": [
+   [
+    "13 minus 5",
+    "Set start number to 13 and number to subtract to 5, then describe the picture."
+   ],
+   [
+    "16 minus 8",
+    "Set start number to 16 and number to subtract to 8, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Subtracting back past 10"
+  ]
+ },
+ {
+  "id": "elem1-x-constant-sum",
+  "title": "Same sum, different parts",
+  "desc": "If you move one from one side to the other, does the total stay the same? Change the numbers and explore the picture and the math together.",
+  "q": "If you move one from one side to the other, does the total stay the same?",
+  "obs": [
+   "Take one from one side and add one to the other, and the sum stays the same.",
+   "Many addition facts can make the same sum."
+  ],
+  "formula": "Take one from one side and add one to the other, and the sum stays the same.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "3 and 7",
+    "Set first number to 3 and second number to 7, then describe the picture."
+   ],
+   [
+    "4 and 6",
+    "Set first number to 4 and second number to 6, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "Same sum, different parts"
+  ]
+ },
+ {
+  "id": "elem1-x-one-more-add",
+  "title": "When the number you add grows by 1",
+  "desc": "If only the number you add goes up by 1, what happens to the sum? Change the numbers and explore the picture and the math together.",
+  "q": "If only the number you add goes up by 1, what happens to the sum?",
+  "obs": [
+   "When the number you add goes up by 1, the sum goes up by 1.",
+   "With the same starting number, adding a bigger number gives a bigger sum."
+  ],
+  "formula": "When the number you add goes up by 1, the sum goes up by 1.",
+  "controls": [
+   "First number",
+   "Second number"
+  ],
+  "missions": [
+   [
+    "5 plus 2",
+    "Set first number to 5 and second number to 2, then describe the picture."
+   ],
+   [
+    "5 plus 3",
+    "Set first number to 5 and second number to 3, then describe the picture."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Numbers and Operations",
+   "When the number you add grows by 1"
+  ]
+ },
+ {
+  "id": "elem1-pattern",
+  "title": "Repeating patterns — find the next shape",
+  "desc": "Explore patterns where one group of shapes repeats.",
+  "q": "Where does the same group start again?",
+  "obs": [
+   "Each dotted box is one repeating group.",
+   "When a group ends, the pattern starts again from the first shape."
+  ],
+  "formula": "Each dotted box is one repeating group.",
+  "controls": [
+   "Shapes per group",
+   "Number of repeats"
+  ],
+  "missions": [
+   [
+    "Two-shape pattern",
+    "Repeat a group of 2 shapes 5 times."
+   ],
+   [
+    "Three-shape pattern",
+    "Repeat a group of 3 shapes 4 times."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Repeating patterns"
+  ]
+ },
+ {
+  "id": "elem1-x-pattern-unit",
+  "title": "Finding the smallest repeating group",
+  "desc": "Can you find the pattern's group by looking for where it goes back to the start? Change the numbers and explore the picture and the math together.",
+  "q": "Can you find the pattern's group by looking for where it goes back to the start?",
+  "obs": [
+   "The same order of shapes repeats.",
+   "Finding where each group ends makes it easier to guess the next shape."
+  ],
+  "formula": "The same order of shapes repeats.",
+  "controls": [
+   "Shapes per group",
+   "Number of repeats"
+  ],
+  "missions": [
+   [
+    "Two shapes per group",
+    "Set shapes per group to 2 and number of repeats to 4, then describe the picture."
+   ],
+   [
+    "Four shapes per group",
+    "Set shapes per group to 4 and number of repeats to 3, then describe the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Patterns",
+   "Finding the smallest repeating group"
+  ]
+ },
+ {
+  "id": "elem1-x-pattern-repeat",
+  "title": "Adding one more group",
+  "desc": "If you add the group one more time, how many more shapes are there? Change the numbers and explore the picture and the math together.",
+  "q": "If you add the group one more time, how many more shapes are there?",
+  "obs": [
+   "The total grows by the number of shapes in one group.",
+   "Changing the number of repeats does not change the order inside a group."
+  ],
+  "formula": "The total grows by the number of shapes in one group.",
+  "controls": [
+   "Shapes per group",
+   "Number of repeats"
+  ],
+  "missions": [
+   [
+    "Make three groups",
+    "Set shapes per group to 3 and number of repeats to 3, then describe the picture."
+   ],
+   [
+    "Add one more group",
+    "Set shapes per group to 3 and number of repeats to 4, then describe the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Patterns",
+   "Adding one more group"
+  ]
+ },
+ {
+  "id": "elem1-x-count-twos",
+  "title": "Counting by 2s",
+  "desc": "When you count by 2s, what happens to the numbers in between? Change the numbers and explore the picture and the math together.",
+  "q": "When you count by 2s, what happens to the numbers in between?",
+  "obs": [
+   "Each number is 2 more than the one before.",
+   "Instead of counting every number, you skip one each time."
+  ],
+  "formula": "Each number is 2 more than the one before.",
+  "controls": [
+   "Start number",
+   "Step size",
+   "How many numbers"
+  ],
+  "missions": [
+   [
+    "By 2s from 0",
+    "Set start number to 0, step size to 2 and how many numbers to 6, then describe the picture."
+   ],
+   [
+    "By 2s from 1",
+    "Set start number to 1, step size to 2 and how many numbers to 6, then describe the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Patterns",
+   "Counting by 2s"
+  ]
+ },
+ {
+  "id": "elem1-x-count-fives",
+  "title": "Counting by 5s",
+  "desc": "What rule helps you read groups that grow by 5? Change the numbers and explore the picture and the math together.",
+  "q": "What rule helps you read groups that grow by 5?",
+  "obs": [
+   "Looking at the difference between numbers shows the rule of adding 5 each time.",
+   "Add 5 once more to get the next number."
+  ],
+  "formula": "Looking at the difference between numbers shows the rule of adding 5 each time.",
+  "controls": [
+   "Start number",
+   "Step size",
+   "How many numbers"
+  ],
+  "missions": [
+   [
+    "Start at 0",
+    "Set start number to 0, step size to 5 and how many numbers to 5, then describe the picture."
+   ],
+   [
+    "Start at 5",
+    "Set start number to 5, step size to 5 and how many numbers to 5, then describe the picture."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Patterns",
+   "Counting by 5s"
+  ]
+ },
+ {
+  "id": "elem1-x-triangle-turn",
+  "title": "A turned triangle is still a triangle",
+  "desc": "If you turn a triangle, do the number of corners and sides change? Change the numbers and explore the picture and the math together.",
+  "q": "If you turn a triangle, do the number of corners and sides change?",
+  "obs": [
+   "A triangle is closed in by 3 straight sides.",
+   "Turning it does not change the number of sides or corners."
+  ],
+  "formula": "A triangle is closed in by 3 straight sides.",
+  "controls": [
+   "Number of sides",
+   "Turn angle"
+  ],
+  "missions": [
+   [
+    "Triangle pointing up",
+    "Set number of sides to 3 and turn angle to 0, then describe the picture."
+   ],
+   [
+    "Turned triangle",
+    "Set number of sides to 3 and turn angle to 90, then describe the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Plane Shapes",
+   "A turned triangle is still a triangle"
+  ]
+ },
+ {
+  "id": "elem1-x-square-turn",
+  "title": "Spotting a tilted square",
+  "desc": "If you tilt a square, does the number of sides change? Change the numbers and explore the picture and the math together.",
+  "q": "If you tilt a square, does the number of sides change?",
+  "obs": [
+   "The square in the picture is closed in by 4 straight sides.",
+   "Even when tilted, it is the same shape, just turned."
+  ],
+  "formula": "The square in the picture is closed in by 4 straight sides.",
+  "controls": [
+   "Number of sides",
+   "Turn angle"
+  ],
+  "missions": [
+   [
+    "Starting square",
+    "Set number of sides to 4 and turn angle to 0, then describe the picture."
+   ],
+   [
+    "Tilted square",
+    "Set number of sides to 4 and turn angle to 45, then describe the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Plane Shapes",
+   "Spotting a tilted square"
+  ]
+ },
+ {
+  "id": "elem1-x-shape-sides",
+  "title": "Triangles and squares — count along the sides",
+  "desc": "How many sides can you find when telling shapes apart? Change the numbers and explore the picture and the math together.",
+  "q": "How many sides can you find when telling shapes apart?",
+  "obs": [
+   "A triangle has 3 sides and a square has 4 sides.",
+   "The pointy place where sides meet is called a corner (vertex)."
+  ],
+  "formula": "A triangle has 3 sides and a square has 4 sides.",
+  "controls": [
+   "Number of sides",
+   "Turn angle"
+  ],
+  "missions": [
+   [
+    "Follow three sides",
+    "Set number of sides to 3 and turn angle to 30, then describe the picture."
+   ],
+   [
+    "Follow four sides",
+    "Set number of sides to 4 and turn angle to 30, then describe the picture."
+   ]
+  ],
+  "lesson": "Plane Shapes",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Plane Shapes",
+   "Triangles and squares"
+  ]
+ },
+ {
+  "id": "elem1-x-length-align",
+  "title": "Line up the starts to compare lengths",
+  "desc": "If two bars start at the same place, how can you compare their lengths? Change the numbers and explore the picture and the math together.",
+  "q": "If two bars start at the same place, how can you compare their lengths?",
+  "obs": [
+   "From the same starting point, the bar that ends farther away is longer.",
+   "To compare lengths, use the same unit."
+  ],
+  "formula": "From the same starting point, the bar that ends farther away is longer.",
+  "controls": [
+   "Green bar length",
+   "Orange bar length"
+  ],
+  "missions": [
+   [
+    "Make green longer",
+    "Set green bar length to 8 and orange bar length to 5, then describe the picture."
+   ],
+   [
+    "Make orange longer",
+    "Set green bar length to 5 and orange bar length to 8, then describe the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Measurement",
+   "Line up the starts to compare lengths"
+  ]
+ },
+ {
+  "id": "elem1-x-equal-length",
+  "title": "Look at length, not looks",
+  "desc": "Can two bars of different colors be the same length? Change the numbers and explore the picture and the math together.",
+  "q": "Can two bars of different colors be the same length?",
+  "obs": [
+   "Even with different colors, the length from start to end can be the same.",
+   "If they measure the same number of units, the lengths are equal."
+  ],
+  "formula": "Even with different colors, the length from start to end can be the same.",
+  "controls": [
+   "Green bar length",
+   "Orange bar length"
+  ],
+  "missions": [
+   [
+    "Two equal short bars",
+    "Set green bar length to 3 and orange bar length to 3, then describe the picture."
+   ],
+   [
+    "Two equal long bars",
+    "Set green bar length to 10 and orange bar length to 10, then describe the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Measurement",
+   "Look at length, not looks"
+  ]
+ },
+ {
+  "id": "elem1-x-length-gap",
+  "title": "Finding the difference in length",
+  "desc": "If you take the short bar's length away from the long bar, what is left? Change the numbers and explore the picture and the math together.",
+  "q": "If you take the short bar's length away from the long bar, what is left?",
+  "obs": [
+   "The difference between two lengths is the length of the extra part.",
+   "If both bars grow by the same amount, the difference stays the same."
+  ],
+  "formula": "The difference between two lengths is the length of the extra part.",
+  "controls": [
+   "Green bar length",
+   "Orange bar length"
+  ],
+  "missions": [
+   [
+    "Bars with a difference of 3",
+    "Set green bar length to 7 and orange bar length to 4, then describe the picture."
+   ],
+   [
+    "Make both 2 longer",
+    "Set green bar length to 9 and orange bar length to 6, then describe the picture."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Measurement",
+   "Finding the difference in length"
+  ]
+ },
+ {
+  "id": "elem1-x-sort-count",
+  "title": "Sort into three groups and count",
+  "desc": "When you put the same kinds together, what becomes easier to compare? Change the numbers and explore the picture and the math together.",
+  "q": "When you put the same kinds together, what becomes easier to compare?",
+  "obs": [
+   "You can count each group sorted by the same rule separately.",
+   "Add the counts of all groups to find the total."
+  ],
+  "formula": "You can count each group sorted by the same rule separately.",
+  "controls": [
+   "First item count",
+   "Second item count",
+   "Third item count"
+  ],
+  "missions": [
+   [
+    "First group the biggest",
+    "Set first item count to 8, second to 4 and third to 2, then describe the picture."
+   ],
+   [
+    "Third group the biggest",
+    "Set first item count to 2, second to 4 and third to 8, then describe the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Data and Chance",
+   "Sort into three groups and count"
+  ]
+ },
+ {
+  "id": "elem1-x-sort-tie",
+  "title": "When two groups tie for the most",
+  "desc": "Is there always just one group with the most? Change the numbers and explore the picture and the math together.",
+  "q": "Is there always just one group with the most?",
+  "obs": [
+   "If two groups have the same count, they can tie for the most.",
+   "To decide which has the most or least, compare all three groups."
+  ],
+  "formula": "If two groups have the same count, they can tie for the most.",
+  "controls": [
+   "First item count",
+   "Second item count",
+   "Third item count"
+  ],
+  "missions": [
+   [
+    "Two groups tie for first",
+    "Set first item count to 7, second to 7 and third to 3, then describe the picture."
+   ],
+   [
+    "All three groups equal",
+    "Set first item count to 5, second to 5 and third to 5, then describe the picture."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 1",
+   "Data and Chance",
+   "When two groups tie for the most"
+  ]
+ }
+]

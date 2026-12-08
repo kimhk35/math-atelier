@@ -1,0 +1,1481 @@
+[
+ {
+  "id": "elem6-x-gcd-reduce-ratio",
+  "title": "Common Factors That Simplify a Ratio",
+  "desc": "Dividing both terms of a ratio by the same common factor keeps the ratio value the same. Dividing by the greatest common factor gives a ratio of coprime whole numbers.",
+  "q": "What is the largest number that divides both 18 and 24 in the ratio 18 : 24?",
+  "obs": [
+   "Dividing both terms of a ratio by the same common factor keeps the ratio value the same.",
+   "Dividing by the greatest common factor gives a ratio of coprime whole numbers."
+  ],
+  "formula": "Dividing both terms of a ratio by the same common factor keeps the ratio value the same.",
+  "controls": [
+   "First term",
+   "Second term"
+  ],
+  "missions": [
+   [
+    "Simplify 18 : 24",
+    "Set first term 18 / second term 24."
+   ],
+   [
+    "Simplify 35 : 49",
+    "Set first term 35 / second term 49."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Numbers and Operations",
+   "Common Factors That Simplify a Ratio"
+  ]
+ },
+ {
+  "id": "elem6-x-lcm-common-den",
+  "title": "A Common Unit for Common Denominators",
+  "desc": "A common multiple of two denominators lets you make the denominators the same. The least common multiple is the smallest positive common denominator.",
+  "q": "When comparing fractions with denominators 6 and 8, what is the smallest common denominator?",
+  "obs": [
+   "A common multiple of two denominators lets you make the denominators the same.",
+   "The least common multiple is the smallest positive common denominator."
+  ],
+  "formula": "A common multiple of two denominators lets you make the denominators the same.",
+  "controls": [
+   "First denominator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Common denominator of 6 and 8",
+    "Set first denominator 6 / second denominator 8."
+   ],
+   [
+    "Common denominator of 5 and 10",
+    "Set first denominator 5 / second denominator 10."
+   ]
+  ],
+  "lesson": "Numbers and Operations",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Numbers and Operations",
+   "A Common Unit for Common Denominators"
+  ]
+ },
+ {
+  "id": "elem6-x-proportional-table",
+  "title": "Direct Proportion and the Starting Add-on",
+  "desc": "If the output is the input times a fixed number, the two quantities are directly proportional. If the starting add-on is not 0, it is generally not a direct proportion.",
+  "q": "Which rule makes the output double whenever the input doubles?",
+  "obs": [
+   "If the output is the input times a fixed number, the two quantities are directly proportional.",
+   "If the starting add-on is not 0, it is generally not a direct proportion."
+  ],
+  "formula": "If the output is the input times a fixed number, the two quantities are directly proportional.",
+  "controls": [
+   "Starting add-on",
+   "Multiplier for input",
+   "Number of inputs shown"
+  ],
+  "missions": [
+   [
+    "Direct proportion ×3",
+    "Set starting add-on 0 / multiplier for input 3 / number of inputs shown 5."
+   ],
+   [
+    "×3 then add 2",
+    "Set starting add-on 2 / multiplier for input 3 / number of inputs shown 5."
+   ]
+  ],
+  "lesson": "Patterns",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Patterns",
+   "Direct Proportion and the Starting Add-on"
+  ]
+ },
+ {
+  "id": "elem6-circle",
+  "title": "Area of a Circle — Getting Closer with Triangle Pieces",
+  "desc": "Split a regular polygon inside the circle into equal triangles to get closer and closer to the circle's area.",
+  "q": "What happens to the gap from the circle as you add more pieces?",
+  "obs": [
+   "Moving the triangle pieces inside the circle does not change their total area.",
+   "The approximation uses chords instead of the curve, so it is smaller than the real circle's area."
+  ],
+  "formula": "Moving the triangle pieces inside the circle does not change their total area.",
+  "controls": [
+   "Radius cm",
+   "Number of triangle pieces"
+  ],
+  "missions": [
+   [
+    "Estimate with 16 pieces",
+    "Set radius 3 cm and 16 pieces."
+   ],
+   [
+    "A closer estimate",
+    "Keep radius 3 cm and increase to 32 pieces."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Area of a Circle"
+  ]
+ },
+ {
+  "id": "elem6-x-circumference-radius",
+  "title": "Finding Circumference from the Radius",
+  "desc": "Circumference is the diameter times pi. The diameter is twice the radius, and in this lab pi is approximated as 3.14.",
+  "q": "If the radius doubles, how many times longer is the circumference?",
+  "obs": [
+   "Circumference is the diameter times pi.",
+   "The diameter is twice the radius, and in this lab pi is approximated as 3.14."
+  ],
+  "formula": "Circumference is the diameter times pi.",
+  "controls": [
+   "Radius cm",
+   "Pi × 100"
+  ],
+  "missions": [
+   [
+    "Circumference for radius 3",
+    "Set radius cm 3 / pi × 100 to 314."
+   ],
+   [
+    "Double the radius",
+    "Set radius cm 6 / pi × 100 to 314."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Finding Circumference from the Radius"
+  ]
+ },
+ {
+  "id": "elem6-x-circle-area",
+  "title": "Finding a Circle's Area from the Radius",
+  "desc": "A circle's area is radius × radius × pi. In this lab we compare areas using pi ≈ 3.14.",
+  "q": "What is the area of a circle with radius 4 cm?",
+  "obs": [
+   "A circle's area is radius × radius × pi.",
+   "In this lab we compare areas using pi ≈ 3.14."
+  ],
+  "formula": "A circle's area is radius × radius × pi.",
+  "controls": [
+   "Radius cm",
+   "Pi × 100"
+  ],
+  "missions": [
+   [
+    "Area for radius 4",
+    "Set radius cm 4 / pi × 100 to 314."
+   ],
+   [
+    "Area for radius 5",
+    "Set radius cm 5 / pi × 100 to 314."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Finding a Circle's Area from the Radius"
+  ]
+ },
+ {
+  "id": "elem6-x-radius-diameter",
+  "title": "Telling Radius and Diameter Apart",
+  "desc": "The radius is the distance from the center of a circle to a point on the circle. The diameter passes through the center and is twice the radius.",
+  "q": "How many radii laid end to end make a diameter?",
+  "obs": [
+   "The radius is the distance from the center of a circle to a point on the circle.",
+   "The diameter passes through the center and is twice the radius."
+  ],
+  "formula": "The radius is the distance from the center of a circle to a point on the circle.",
+  "controls": [
+   "Radius cm"
+  ],
+  "missions": [
+   [
+    "Radius 5 and the diameter",
+    "Set radius cm 5."
+   ],
+   [
+    "Radius 8 and the diameter",
+    "Set radius cm 8."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Telling Radius and Diameter Apart"
+  ]
+ },
+ {
+  "id": "elem6-x-circle-square-growth",
+  "title": "Double the Radius, Four Times the Area",
+  "desc": "The radius is multiplied in twice in a circle's area. If the radius doubles, the area becomes four times as large.",
+  "q": "If you double the radius, does the area also double?",
+  "obs": [
+   "The radius is multiplied in twice in a circle's area.",
+   "If the radius doubles, the area becomes four times as large."
+  ],
+  "formula": "The radius is multiplied in twice in a circle's area.",
+  "controls": [
+   "Radius cm",
+   "Pi × 100"
+  ],
+  "missions": [
+   [
+    "Baseline radius 3",
+    "Set radius cm 3 / pi × 100 to 314."
+   ],
+   [
+    "Compare with radius 6",
+    "Set radius cm 6 / pi × 100 to 314."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Double the Radius, Four Times the Area"
+  ]
+ },
+ {
+  "id": "elem6-x-rectangle-scale",
+  "title": "Stretching Width and Height Together",
+  "desc": "Area is the product of the lengths in two directions. If both lengths double, the area becomes four times as large.",
+  "q": "If both sides of a rectangle double, how many times larger is the area?",
+  "obs": [
+   "Area is the product of the lengths in two directions.",
+   "If both lengths double, the area becomes four times as large."
+  ],
+  "formula": "Area is the product of the lengths in two directions.",
+  "controls": [
+   "Width",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Area of 3 by 4",
+    "Set width 3 / height 4."
+   ],
+   [
+    "Area of 6 by 8",
+    "Set width 6 / height 8."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Stretching Width and Height Together"
+  ]
+ },
+ {
+  "id": "elem6-x-triangle-height-ratio",
+  "title": "Height and Area in Proportion",
+  "desc": "With the base fixed, a triangle's area is proportional to its height. If the height triples, base × height also triples.",
+  "q": "If triangles share the same base and the height triples, does the area triple too?",
+  "obs": [
+   "With the base fixed, a triangle's area is proportional to its height.",
+   "If the height triples, base × height also triples."
+  ],
+  "formula": "With the base fixed, a triangle's area is proportional to its height.",
+  "controls": [
+   "Base",
+   "Height"
+  ],
+  "missions": [
+   [
+    "Area with height 2",
+    "Set base 8 / height 2."
+   ],
+   [
+    "Triple the height",
+    "Set base 8 / height 6."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Height and Area in Proportion"
+  ]
+ },
+ {
+  "id": "elem6-x-trapezoid-average-base",
+  "title": "A Trapezoid as the Average of Its Two Bases",
+  "desc": "The sum of the two bases divided by 2 is their average. A trapezoid's area can also be found as the average of the bases times the height.",
+  "q": "What do you get when you multiply the average of the top and bottom bases by the height?",
+  "obs": [
+   "The sum of the two bases divided by 2 is their average.",
+   "A trapezoid's area can also be found as the average of the bases times the height."
+  ],
+  "formula": "The sum of the two bases divided by 2 is their average.",
+  "controls": [
+   "Bottom base",
+   "Height",
+   "Top base"
+  ],
+  "missions": [
+   [
+    "Average base 8",
+    "Set bottom base 10 / height 4 / top base 6."
+   ],
+   [
+    "Both bases are 8",
+    "Set bottom base 8 / height 4 / top base 8."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "A Trapezoid as the Average of Its Two Bases"
+  ]
+ },
+ {
+  "id": "elem6-x-rhombus-scale",
+  "title": "Diagonals and Changing Area",
+  "desc": "A rhombus's area is half the product of its two diagonals. With one diagonal fixed, the area is proportional to the other diagonal.",
+  "q": "If only one diagonal doubles, how many times larger is the rhombus's area?",
+  "obs": [
+   "A rhombus's area is half the product of its two diagonals.",
+   "With one diagonal fixed, the area is proportional to the other diagonal."
+  ],
+  "formula": "A rhombus's area is half the product of its two diagonals.",
+  "controls": [
+   "First diagonal",
+   "Second diagonal"
+  ],
+  "missions": [
+   [
+    "Diagonals 6 and 8",
+    "Set first diagonal 6 / second diagonal 8."
+   ],
+   [
+    "Double the first diagonal",
+    "Set first diagonal 12 / second diagonal 8."
+   ]
+  ],
+  "lesson": "Plane Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Plane Figures",
+   "Diagonals and Changing Area"
+  ]
+ },
+ {
+  "id": "elem6-x-midnight-time",
+  "title": "Time Past Midnight",
+  "desc": "A day has 24 hours. Once you pass 24:00, read the time as the next day.",
+  "q": "What happens to the date when 50 minutes pass after 23:40?",
+  "obs": [
+   "A day has 24 hours.",
+   "Once you pass 24:00, read the time as the next day."
+  ],
+  "formula": "A day has 24 hours.",
+  "controls": [
+   "Hour",
+   "Minute",
+   "Minutes passing"
+  ],
+  "missions": [
+   [
+    "50 minutes past midnight",
+    "Set hour 23 / minute 40 / minutes passing 50."
+   ],
+   [
+    "Just before midnight",
+    "Set hour 23 / minute 40 / minutes passing 15."
+   ]
+  ],
+  "lesson": "Measurement",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Measurement",
+   "Time Past Midnight"
+  ]
+ },
+ {
+  "id": "elem6-fracdivide",
+  "title": "Dividing Fractions — Measuring with Unit Fractions",
+  "desc": "See how many times a unit fraction fits into a given amount.",
+  "q": "How many times does 1/8 fit into 3/4?",
+  "obs": [
+   "Dividing by 1/q means counting how many 1/q pieces fit inside.",
+   "The result is the numerator times q, divided by the original denominator."
+  ],
+  "formula": "Dividing by 1/q means counting how many 1/q pieces fit inside.",
+  "controls": [
+   "Dividend numerator",
+   "Dividend denominator",
+   "Unit fraction denominator"
+  ],
+  "missions": [
+   [
+    "Measure 3/4 with 1/8",
+    "Divide 3/4 by 1/8."
+   ],
+   [
+    "A quotient that isn't whole",
+    "Divide 2/3 by 1/4."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Dividing Fractions"
+  ]
+ },
+ {
+  "id": "elem6-x-divide-unit",
+  "title": "How Many Unit Fractions Fit?",
+  "desc": "Dividing by a fraction asks how many groups of that size you can make. Dividing by 1/q is the same as multiplying by q.",
+  "q": "How many times does 1/8 fit into 3/4?",
+  "obs": [
+   "Dividing by a fraction asks how many groups of that size you can make.",
+   "Dividing by 1/q is the same as multiplying by q."
+  ],
+  "formula": "Dividing by a fraction asks how many groups of that size you can make.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Measure 3/4 with 1/8",
+    "Set first numerator 3 / first denominator 4 / second numerator 1 / second denominator 8."
+   ],
+   [
+    "Measure the same amount with 1/4",
+    "Set first numerator 3 / first denominator 4 / second numerator 1 / second denominator 4."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "How Many Unit Fractions Fit?"
+  ]
+ },
+ {
+  "id": "elem6-x-divide-proper",
+  "title": "Finding the Number of Groups by Dividing Fractions",
+  "desc": "You can flip the numerator and denominator of the divisor and multiply. If a group doesn't fit completely, the quotient can be a fraction too.",
+  "q": "If you split 3/4 into groups of 1/2, is it more than one group?",
+  "obs": [
+   "You can flip the numerator and denominator of the divisor and multiply.",
+   "If a group doesn't fit completely, the quotient can be a fraction too."
+  ],
+  "formula": "You can flip the numerator and denominator of the divisor and multiply.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "One and a half groups",
+    "Set first numerator 3 / first denominator 4 / second numerator 1 / second denominator 2."
+   ],
+   [
+    "Two groups",
+    "Set first numerator 3 / first denominator 4 / second numerator 3 / second denominator 8."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Finding the Number of Groups by Dividing Fractions"
+  ]
+ },
+ {
+  "id": "elem6-x-divide-same",
+  "title": "Dividing a Fraction by an Equal Fraction",
+  "desc": "Equal nonzero amounts fit into each other exactly once. Even if the fractions look different, the quotient is 1 when they are the same size.",
+  "q": "If two fractions are the same size, what is the quotient?",
+  "obs": [
+   "Equal nonzero amounts fit into each other exactly once.",
+   "Even if the fractions look different, the quotient is 1 when they are the same size."
+  ],
+  "formula": "Equal nonzero amounts fit into each other exactly once.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Divide identical fractions",
+    "Set first numerator 4 / first denominator 5 / second numerator 4 / second denominator 5."
+   ],
+   [
+    "Different form, same size",
+    "Set first numerator 2 / first denominator 3 / second numerator 4 / second denominator 6."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Dividing a Fraction by an Equal Fraction"
+  ]
+ },
+ {
+  "id": "elem6-x-divide-less-one",
+  "title": "When the Divisor Is Larger",
+  "desc": "If the dividend is smaller than one group, the quotient is less than 1. When dividing by a positive number, the size of the quotient depends on how the two amounts compare.",
+  "q": "Why is 2/5 ÷ 3/5 less than 1?",
+  "obs": [
+   "If the dividend is smaller than one group, the quotient is less than 1.",
+   "When dividing by a positive number, the size of the quotient depends on how the two amounts compare."
+  ],
+  "formula": "If the dividend is smaller than one group, the quotient is less than 1.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Less than one group",
+    "Set first numerator 2 / first denominator 5 / second numerator 3 / second denominator 5."
+   ],
+   [
+    "Swap the two amounts",
+    "Set first numerator 3 / first denominator 5 / second numerator 2 / second denominator 5."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "When the Divisor Is Larger"
+  ]
+ },
+ {
+  "id": "elem6-x-multiply-shrink",
+  "title": "Multiplying by a Number Less Than 1",
+  "desc": "Multiplying a positive number by a positive number less than 1 makes it smaller. A product of fractions can show a part of the original amount.",
+  "q": "If you multiply 3/4 by 1/5, does it get bigger than the original amount?",
+  "obs": [
+   "Multiplying a positive number by a positive number less than 1 makes it smaller.",
+   "A product of fractions can show a part of the original amount."
+  ],
+  "formula": "Multiplying a positive number by a positive number less than 1 makes it smaller.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "1/5 of 3/4",
+    "Set first numerator 3 / first denominator 4 / second numerator 1 / second denominator 5."
+   ],
+   [
+    "4/5 of 3/4",
+    "Set first numerator 3 / first denominator 4 / second numerator 4 / second denominator 5."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Multiplying by a Number Less Than 1"
+  ]
+ },
+ {
+  "id": "elem6-x-decimal-as-fraction",
+  "title": "Seeing Decimals as Fractions",
+  "desc": "The first decimal place means some number of tenths. A fraction with denominator 10 can be written with one decimal place.",
+  "q": "How are 0.4 and 4/10 related?",
+  "obs": [
+   "The first decimal place means some number of tenths.",
+   "A fraction with denominator 10 can be written with one decimal place."
+  ],
+  "formula": "The first decimal place means some number of tenths.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Show 0.4",
+    "Set first numerator 4 / first denominator 10 / second numerator 0 / second denominator 1."
+   ],
+   [
+    "Show 0.7",
+    "Set first numerator 7 / first denominator 10 / second numerator 0 / second denominator 1."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Seeing Decimals as Fractions"
+  ]
+ },
+ {
+  "id": "elem6-x-fraction-difference-one",
+  "title": "Subtracting a Fraction from 1",
+  "desc": "One whole can be written as a fraction with the same numerator and denominator. The part taken away from 1 and the part left over add up to 1 whole.",
+  "q": "If you take 5/8 away from one whole, how much is left?",
+  "obs": [
+   "One whole can be written as a fraction with the same numerator and denominator.",
+   "The part taken away from 1 and the part left over add up to 1 whole."
+  ],
+  "formula": "One whole can be written as a fraction with the same numerator and denominator.",
+  "controls": [
+   "First numerator",
+   "First denominator",
+   "Second numerator",
+   "Second denominator"
+  ],
+  "missions": [
+   [
+    "Take away 5/8",
+    "Set first numerator 1 / first denominator 1 / second numerator 5 / second denominator 8."
+   ],
+   [
+    "Swap with the leftover part",
+    "Set first numerator 1 / first denominator 1 / second numerator 3 / second denominator 8."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Subtracting a Fraction from 1"
+  ]
+ },
+ {
+  "id": "elem6-s-decimal-divide-whole",
+  "title": "Sharing a Decimal Equally",
+  "desc": "Decimals can be split into equal shares too. Multiplying one share by the divisor brings you back to the starting amount.",
+  "q": "If you share 6.4 equally into 4 parts, how much is each share?",
+  "obs": [
+   "Decimals can be split into equal shares too.",
+   "Multiplying one share by the divisor brings you back to the starting amount."
+  ],
+  "formula": "Decimals can be split into equal shares too.",
+  "controls": [
+   "Decimal to divide",
+   "Number of equal shares"
+  ],
+  "missions": [
+   [
+    "6.4 into four shares",
+    "Set decimal to divide 6.4 / number of equal shares 4."
+   ],
+   [
+    "Double the number of shares",
+    "Set decimal to divide 6.4 / number of equal shares 8."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Sharing a Decimal Equally"
+  ]
+ },
+ {
+  "id": "elem6-s-decimal-divide-decimal",
+  "title": "How Many Decimal-Sized Groups?",
+  "desc": "Dividing by a decimal finds how many groups of that size there are. With the same whole, smaller groups mean more groups.",
+  "q": "How many times does 0.3 fit into 1.2?",
+  "obs": [
+   "Dividing by a decimal finds how many groups of that size there are.",
+   "With the same whole, smaller groups mean more groups."
+  ],
+  "formula": "Dividing by a decimal finds how many groups of that size there are.",
+  "controls": [
+   "Whole decimal",
+   "Decimal per group"
+  ],
+  "missions": [
+   [
+    "Groups of 0.3",
+    "Set whole decimal 1.2 / decimal per group 0.3."
+   ],
+   [
+    "Groups of 0.6",
+    "Set whole decimal 1.2 / decimal per group 0.6."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "How Many Decimal-Sized Groups?"
+  ]
+ },
+ {
+  "id": "elem6-s-decimal-division-scale",
+  "title": "Multiply Both by 10, Same Quotient",
+  "desc": "Multiplying the dividend and divisor by the same positive number keeps the quotient the same. In decimal division, you can change both units together and think of it as whole-number division.",
+  "q": "Is 0.84 ÷ 0.12 the same as 8.4 ÷ 1.2?",
+  "obs": [
+   "Multiplying the dividend and divisor by the same positive number keeps the quotient the same.",
+   "In decimal division, you can change both units together and think of it as whole-number division."
+  ],
+  "formula": "Multiplying the dividend and divisor by the same positive number keeps the quotient the same.",
+  "controls": [
+   "Dividend",
+   "Divisor"
+  ],
+  "missions": [
+   [
+    "Divide 0.84 by 0.12",
+    "Set dividend 0.84 / divisor 0.12."
+   ],
+   [
+    "Both numbers ×10",
+    "Set dividend 8.4 / divisor 1.2."
+   ]
+  ],
+  "lesson": "Fractions and Decimals",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Fractions and Decimals",
+   "Multiply Both by 10, Same Quotient"
+  ]
+ },
+ {
+  "id": "elem6-x-pie-share",
+  "title": "Whole and Parts in a Pie Chart",
+  "desc": "The whole circle stands for all of the data. The bigger a category's share, the bigger its sector in the pie chart.",
+  "q": "Which slice of the circle is the biggest part of the whole?",
+  "obs": [
+   "The whole circle stands for all of the data.",
+   "The bigger a category's share, the bigger its sector in the pie chart."
+  ],
+  "formula": "The whole circle stands for all of the data.",
+  "controls": [
+   "First category",
+   "Second category",
+   "Third category"
+  ],
+  "missions": [
+   [
+    "A 60% category",
+    "Set first category 6 / second category 3 / third category 1."
+   ],
+   [
+    "Two categories half each",
+    "Set first category 5 / second category 5 / third category 0."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Data and Chance",
+   "Whole and Parts in a Pie Chart"
+  ]
+ },
+ {
+  "id": "elem6-x-pie-scale",
+  "title": "Different Totals, Same Pie Chart",
+  "desc": "If each data value and the total grow by the same factor, the shares stay the same. A pie chart shows how the whole is made up rather than the actual counts.",
+  "q": "If every data value doubles, does the pie chart change?",
+  "obs": [
+   "If each data value and the total grow by the same factor, the shares stay the same.",
+   "A pie chart shows how the whole is made up rather than the actual counts."
+  ],
+  "formula": "If each data value and the total grow by the same factor, the shares stay the same.",
+  "controls": [
+   "First value",
+   "Second value",
+   "Third value"
+  ],
+  "missions": [
+   [
+    "Shares out of 10",
+    "Set first value 2 / second value 3 / third value 5."
+   ],
+   [
+    "Double the total",
+    "Set first value 4 / second value 6 / third value 10."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Data and Chance",
+   "Different Totals, Same Pie Chart"
+  ]
+ },
+ {
+  "id": "elem6-x-bar-difference-ratio",
+  "title": "Difference and Times-As-Many Are Different Comparisons",
+  "desc": "The difference between two numbers is found by subtraction. How many times as large is found by dividing by the base number.",
+  "q": "8 and 4 differ by 4 — how many times as large is 8?",
+  "obs": [
+   "The difference between two numbers is found by subtraction.",
+   "How many times as large is found by dividing by the base number."
+  ],
+  "formula": "The difference between two numbers is found by subtraction.",
+  "controls": [
+   "First value",
+   "Second value",
+   "Third value"
+  ],
+  "missions": [
+   [
+    "Difference and twice as much",
+    "Set first value 8 / second value 4 / third value 2."
+   ],
+   [
+    "Same difference, different ratio",
+    "Set first value 12 / second value 8 / third value 4."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Data and Chance",
+   "Difference and Times-As-Many Are Different Comparisons"
+  ]
+ },
+ {
+  "id": "elem6-x-line-steady",
+  "title": "Steady Growth on a Line Graph",
+  "desc": "Equal increases over equal intervals connect with the same slope. When the increase changes, the line bends differently.",
+  "q": "What does the graph look like when a value grows steadily?",
+  "obs": [
+   "Equal increases over equal intervals connect with the same slope.",
+   "When the increase changes, the line bends differently."
+  ],
+  "formula": "Equal increases over equal intervals connect with the same slope.",
+  "controls": [
+   "First point",
+   "Second point",
+   "Third point"
+  ],
+  "missions": [
+   [
+    "Growing by 5",
+    "Set first point 5 / second point 10 / third point 15."
+   ],
+   [
+    "Change the last increase",
+    "Set first point 5 / second point 10 / third point 20."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Data and Chance",
+   "Steady Growth on a Line Graph"
+  ]
+ },
+ {
+  "id": "elem6-x-average-large-value",
+  "title": "When One Value Grows, the Average Moves",
+  "desc": "If one value goes up by 3, the average of 3 values goes up by 1. The average is affected by every value.",
+  "q": "If two values stay the same and only one grows, how much does the average grow?",
+  "obs": [
+   "If one value goes up by 3, the average of 3 values goes up by 1.",
+   "The average is affected by every value."
+  ],
+  "formula": "If one value goes up by 3, the average of 3 values goes up by 1.",
+  "controls": [
+   "First value",
+   "Second value",
+   "Third value"
+  ],
+  "missions": [
+   [
+    "All three values are 6",
+    "Set first value 6 / second value 6 / third value 6."
+   ],
+   [
+    "Only the third value is 9",
+    "Set first value 6 / second value 6 / third value 9."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Data and Chance",
+   "When One Value Grows, the Average Moves"
+  ]
+ },
+ {
+  "id": "elem6-x-probability-ratio",
+  "title": "Comparing Chances as Ratios",
+  "desc": "When drawing same-sized balls fairly, the chance is the number of balls of that color divided by the total. With the same number of that color, a bigger total makes that color less likely.",
+  "q": "Two boxes each have 3 green balls — is the chance the same if the totals differ?",
+  "obs": [
+   "When drawing same-sized balls fairly, the chance is the number of balls of that color divided by the total.",
+   "With the same number of that color, a bigger total makes that color less likely."
+  ],
+  "formula": "When drawing same-sized balls fairly, the chance is the number of balls of that color divided by the total.",
+  "controls": [
+   "Green balls",
+   "Orange balls",
+   "Purple balls"
+  ],
+  "missions": [
+   [
+    "3 green out of 6",
+    "Set green balls 3 / orange balls 2 / purple balls 1."
+   ],
+   [
+    "3 green out of 12",
+    "Set green balls 3 / orange balls 5 / purple balls 4."
+   ]
+  ],
+  "lesson": "Data and Chance",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Data and Chance",
+   "Comparing Chances as Ratios"
+  ]
+ },
+ {
+  "id": "elem6-percent",
+  "title": "Ratios and Percents — The Whole as 100",
+  "desc": "Change the total and the percent to find the matching part.",
+  "q": "What is 25% of 80?",
+  "obs": [
+   "A percent is the part when the whole is thought of as 100.",
+   "The 100-square grid shows the ratio, not the actual number of objects."
+  ],
+  "formula": "A percent is the part when the whole is thought of as 100.",
+  "controls": [
+   "Total",
+   "Percent %"
+  ],
+  "missions": [
+   [
+    "25% of 80",
+    "Make a total of 80 and a percent of 25%."
+   ],
+   [
+    "Double the total",
+    "Make a total of 160 and a percent of 25%."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Percents"
+  ]
+ },
+ {
+  "id": "elem6-x-ratio-percent-part",
+  "title": "Finding a Percent of the Whole",
+  "desc": "A percent is the compared amount when the base amount is taken as 100. Multiply the whole by the percent divided by 100 to find the part.",
+  "q": "What is 25% of 80?",
+  "obs": [
+   "A percent is the compared amount when the base amount is taken as 100.",
+   "Multiply the whole by the percent divided by 100 to find the part."
+  ],
+  "formula": "A percent is the compared amount when the base amount is taken as 100.",
+  "controls": [
+   "Total",
+   "Percent %"
+  ],
+  "missions": [
+   [
+    "25% of 80",
+    "Set total 80 / percent % 25."
+   ],
+   [
+    "50% of 80",
+    "Set total 80 / percent % 50."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Finding a Percent of the Whole"
+  ]
+ },
+ {
+  "id": "elem6-x-percent-whole",
+  "title": "Same Percent, Different Actual Amounts",
+  "desc": "With the same percent, a different whole gives a different part. If the percent stays fixed and the whole doubles, the part doubles too.",
+  "q": "It's still 25%, but the whole doubles — what happens to the part?",
+  "obs": [
+   "With the same percent, a different whole gives a different part.",
+   "If the percent stays fixed and the whole doubles, the part doubles too."
+  ],
+  "formula": "With the same percent, a different whole gives a different part.",
+  "controls": [
+   "Total",
+   "Percent %"
+  ],
+  "missions": [
+   [
+    "25% of 60",
+    "Set total 60 / percent % 25."
+   ],
+   [
+    "Double the whole",
+    "Set total 120 / percent % 25."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Same Percent, Different Actual Amounts"
+  ]
+ },
+ {
+  "id": "elem6-x-equivalent-ratio",
+  "title": "Doubling to Make an Equivalent Ratio",
+  "desc": "Multiplying both terms of a ratio by the same positive number keeps the ratio value the same. Two ratios with the same value can be written as an equation.",
+  "q": "If you double 2 : 3, is it still the same ratio?",
+  "obs": [
+   "Multiplying both terms of a ratio by the same positive number keeps the ratio value the same.",
+   "Two ratios with the same value can be written as an equation."
+  ],
+  "formula": "Multiplying both terms of a ratio by the same positive number keeps the ratio value the same.",
+  "controls": [
+   "First term",
+   "Second term",
+   "Multiplier for both"
+  ],
+  "missions": [
+   [
+    "2 : 3 doubled",
+    "Set first term 2 / second term 3 / multiplier for both 2."
+   ],
+   [
+    "2 : 3 tripled",
+    "Set first term 2 / second term 3 / multiplier for both 3."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Doubling to Make an Equivalent Ratio"
+  ]
+ },
+ {
+  "id": "elem6-x-ratio-base",
+  "title": "Compared Amount and Base Amount",
+  "desc": "A ratio value is the compared amount divided by the base amount. Swapping the compared amount and the base amount usually changes the ratio value.",
+  "q": "In 3 : 5, does the ratio value stay the same if you change the base?",
+  "obs": [
+   "A ratio value is the compared amount divided by the base amount.",
+   "Swapping the compared amount and the base amount usually changes the ratio value."
+  ],
+  "formula": "A ratio value is the compared amount divided by the base amount.",
+  "controls": [
+   "Compared amount",
+   "Base amount"
+  ],
+  "missions": [
+   [
+    "Compare 3 to 5",
+    "Set compared amount 3 / base amount 5."
+   ],
+   [
+    "Compare 5 to 3",
+    "Set compared amount 5 / base amount 3."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Compared Amount and Base Amount"
+  ]
+ },
+ {
+  "id": "elem6-x-drawing-scale",
+  "title": "Finding Real Length from a Scale",
+  "desc": "If the scale is 1 : n, the real length is n times the drawing length. Before comparing the drawing and the real thing, use the same length unit.",
+  "q": "On a 1 : 100 drawing, how many real cm is 3 cm?",
+  "obs": [
+   "If the scale is 1 : n, the real length is n times the drawing length.",
+   "Before comparing the drawing and the real thing, use the same length unit."
+  ],
+  "formula": "If the scale is 1 : n, the real length is n times the drawing length.",
+  "controls": [
+   "Drawing length cm",
+   "Scale second term"
+  ],
+  "missions": [
+   [
+    "3 cm at 1 : 100",
+    "Set drawing length cm 3 / scale second term 100."
+   ],
+   [
+    "3 cm at 1 : 200",
+    "Set drawing length cm 3 / scale second term 200."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Finding Real Length from a Scale"
+  ]
+ },
+ {
+  "id": "elem6-x-discount-percent",
+  "title": "Discount Amount and Remaining Price",
+  "desc": "The discount amount is the original price times the discount rate. The remaining price is the original price minus the discount amount.",
+  "q": "With a 20% discount off the full price, what percent is left to pay?",
+  "obs": [
+   "The discount amount is the original price times the discount rate.",
+   "The remaining price is the original price minus the discount amount."
+  ],
+  "formula": "The discount amount is the original price times the discount rate.",
+  "controls": [
+   "Original price",
+   "Discount rate %"
+  ],
+  "missions": [
+   [
+    "20% discount on 500",
+    "Set original price 500 / discount rate % 20."
+   ],
+   [
+    "40% discount on 500",
+    "Set original price 500 / discount rate % 40."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Discount Amount and Remaining Price"
+  ]
+ },
+ {
+  "id": "elem6-s-proportional-sharing",
+  "title": "Sharing a Whole by a Ratio",
+  "desc": "Adding the two terms of a ratio tells how many units to split the whole into. Multiply the whole by each term divided by the sum of the terms to get each share.",
+  "q": "If you share 60 in the ratio 2 : 3, how much is each share?",
+  "obs": [
+   "Adding the two terms of a ratio tells how many units to split the whole into.",
+   "Multiply the whole by each term divided by the sum of the terms to get each share."
+  ],
+  "formula": "Adding the two terms of a ratio tells how many units to split the whole into.",
+  "controls": [
+   "Whole to share",
+   "First share ratio",
+   "Second share ratio"
+  ],
+  "missions": [
+   [
+    "60 in 2 : 3",
+    "Set whole to share 60 / first share ratio 2 / second share ratio 3."
+   ],
+   [
+    "If the whole doubles",
+    "Set whole to share 120 / first share ratio 2 / second share ratio 3."
+   ]
+  ],
+  "lesson": "Ratios and Rates",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Ratios and Rates",
+   "Sharing a Whole by a Ratio"
+  ]
+ },
+ {
+  "id": "elem6-volume",
+  "title": "Volume of a Cuboid — Unit Cubes",
+  "desc": "Stack 1 cm³ cubes along the length, width and height.",
+  "q": "If one layer has 12 cubes and you stack 3 layers, how many cubes are there?",
+  "obs": [
+   "The number of unit cubes in one layer is length × width.",
+   "Multiply the number in one layer by the height to get the total volume."
+  ],
+  "formula": "The number of unit cubes in one layer is length × width.",
+  "controls": [
+   "Length cm",
+   "Width cm",
+   "Height cm"
+  ],
+  "missions": [
+   [
+    "Stack 36 cm³",
+    "Make length 4 cm, width 3 cm and height 3 cm."
+   ],
+   [
+    "Check one layer",
+    "Keep length 4 cm and width 3 cm and make the height 1 cm."
+   ]
+  ],
+  "lesson": "Solid Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Volume of a Cuboid"
+  ]
+ },
+ {
+  "id": "elem6-x-box-volume",
+  "title": "Cuboid Volume in Three Directions",
+  "desc": "A cuboid's volume is length × width × height. If lengths are in cm, the volume unit is cm³.",
+  "q": "How many unit cubes fit in a box that is 5 long, 3 wide and 4 high?",
+  "obs": [
+   "A cuboid's volume is length × width × height.",
+   "If lengths are in cm, the volume unit is cm³."
+  ],
+  "formula": "A cuboid's volume is length × width × height.",
+  "controls": [
+   "Length cm",
+   "Width cm",
+   "Height cm"
+  ],
+  "missions": [
+   [
+    "Volume 60 cm³",
+    "Set length cm 5 / width cm 3 / height cm 4."
+   ],
+   [
+    "Halve the height",
+    "Set length cm 5 / width cm 3 / height cm 2."
+   ]
+  ],
+  "lesson": "Solid Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Solid Figures",
+   "Cuboid Volume in Three Directions"
+  ]
+ },
+ {
+  "id": "elem6-x-box-surface",
+  "title": "Surface Area Is the Sum of Six Faces",
+  "desc": "Two opposite faces have the same shape and the same area. Add the areas of the three kinds of faces and double it to get the surface area.",
+  "q": "How are the opposite faces of a cuboid related?",
+  "obs": [
+   "Two opposite faces have the same shape and the same area.",
+   "Add the areas of the three kinds of faces and double it to get the surface area."
+  ],
+  "formula": "Two opposite faces have the same shape and the same area.",
+  "controls": [
+   "Length cm",
+   "Width cm",
+   "Height cm"
+  ],
+  "missions": [
+   [
+    "Surface area of 5, 3 and 4",
+    "Set length cm 5 / width cm 3 / height cm 4."
+   ],
+   [
+    "Swap length and width",
+    "Set length cm 3 / width cm 5 / height cm 4."
+   ]
+  ],
+  "lesson": "Solid Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Solid Figures",
+   "Surface Area Is the Sum of Six Faces"
+  ]
+ },
+ {
+  "id": "elem6-x-same-volume-box",
+  "title": "Different Boxes with the Same Volume",
+  "desc": "If the product of the three lengths is the same, the cuboids have the same volume. The same volume does not mean the same surface area.",
+  "q": "Is there only one box shape with a volume of 24?",
+  "obs": [
+   "If the product of the three lengths is the same, the cuboids have the same volume.",
+   "The same volume does not mean the same surface area."
+  ],
+  "formula": "If the product of the three lengths is the same, the cuboids have the same volume.",
+  "controls": [
+   "Length cm",
+   "Width cm",
+   "Height cm"
+  ],
+  "missions": [
+   [
+    "A 4, 3, 2 box",
+    "Set length cm 4 / width cm 3 / height cm 2."
+   ],
+   [
+    "A 6, 2, 2 box",
+    "Set length cm 6 / width cm 2 / height cm 2."
+   ]
+  ],
+  "lesson": "Solid Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Solid Figures",
+   "Different Boxes with the Same Volume"
+  ]
+ },
+ {
+  "id": "elem6-x-cube-surface",
+  "title": "The Six Equal Faces of a Cube",
+  "desc": "All six faces of a cube are identical squares. A cube's surface area is the area of one face times 6.",
+  "q": "What is the surface area of a cube with 3 cm edges?",
+  "obs": [
+   "All six faces of a cube are identical squares.",
+   "A cube's surface area is the area of one face times 6."
+  ],
+  "formula": "All six faces of a cube are identical squares.",
+  "controls": [
+   "Length cm",
+   "Width cm",
+   "Height cm"
+  ],
+  "missions": [
+   [
+    "Cube with edge 3",
+    "Set length cm 3 / width cm 3 / height cm 3."
+   ],
+   [
+    "Cube with edge 4",
+    "Set length cm 4 / width cm 4 / height cm 4."
+   ]
+  ],
+  "lesson": "Solid Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Solid Figures",
+   "The Six Equal Faces of a Cube"
+  ]
+ },
+ {
+  "id": "elem6-x-hidden-cubes",
+  "title": "Counting the Hidden Cubes Too",
+  "desc": "If you count only the cubes you can see from the front, you may miss the ones inside. Using the number per layer and the number of layers lets you count hidden cubes too.",
+  "q": "Are there cubes hidden inside the stack?",
+  "obs": [
+   "If you count only the cubes you can see from the front, you may miss the ones inside.",
+   "Using the number per layer and the number of layers lets you count hidden cubes too."
+  ],
+  "formula": "If you count only the cubes you can see from the front, you may miss the ones inside.",
+  "controls": [
+   "Cubes along length",
+   "Cubes along width",
+   "Cubes in height"
+  ],
+  "missions": [
+   [
+    "3 in each direction",
+    "Set cubes along length 3 / cubes along width 3 / cubes in height 3."
+   ],
+   [
+    "Lower by one layer",
+    "Set cubes along length 3 / cubes along width 3 / cubes in height 2."
+   ]
+  ],
+  "lesson": "Solid Figures",
+  "type": "Hands-on",
+  "time": "10 min",
+  "tags": [
+   "Grade 6",
+   "Solid Figures",
+   "Counting the Hidden Cubes Too"
+  ]
+ }
+]

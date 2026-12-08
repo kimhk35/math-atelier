@@ -24,6 +24,7 @@ require('./integrate-euclid.cjs');
 require('./integrate-rooms.cjs');
 
 require('./integrate-origami.cjs');
+require('./integrate-elem-en.cjs');
 
 require('./integrate-contrast.cjs');
 

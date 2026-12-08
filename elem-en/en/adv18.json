@@ -1,0 +1,2052 @@
+[
+ {
+  "id": "advanced-linear",
+  "title": "Linear Transformations and Determinants",
+  "desc": "Watch how the unit square is transformed. Area and orientation are different pieces of information.",
+  "q": "If the determinant is negative, is the area negative too? Predict first.",
+  "obs": [
+   "A linear transformation fixes the origin. The two column vectors are the images of the standard basis. The area of the parallelogram is |ad − bc|, and the sign of the determinant tells whether orientation is preserved. If det A = 0, the dimension collapses and no inverse matrix exists."
+  ],
+  "formula": "A = [a  b; c  d]　det A = ad − bc",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Linear Transformations and Determinants"
+  ]
+ },
+ {
+  "id": "advanced-eigen",
+  "title": "Eigenvectors and Invariant Directions",
+  "desc": "Look at the two eigendirections of a symmetric matrix and find the moments when v and Av lie on the same line.",
+  "q": "After the transformation, does an eigenvector always point the same way?",
+  "obs": [
+   "This experiment is restricted to real symmetric 2×2 matrices. λ± = (a+d)/2 ± √(((a−d)/2)²+b²). Eigenvectors for distinct eigenvalues are orthogonal. If A = λI, every nonzero vector is an eigenvector. If λ = 0, then Av = 0, so the direction of the transformed vector is undefined."
+  ],
+  "formula": "Av = λv　v ≠ 0",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Eigenvectors and Invariant Directions"
+  ]
+ },
+ {
+  "id": "advanced-compose",
+  "title": "Order of Matrix Composition",
+  "desc": "Swap the order of a rotation R and a horizontal shear S and compare the two images of the same figure.",
+  "q": "Is rotating a figure and then shearing it the same as shearing and then rotating?",
+  "obs": [
+   "R is a plane rotation matrix and S=[1 k;0 1]. If k sin θ=0, the two matrices commute. Both polygons have area 1, but their shapes or positions may differ."
+  ],
+  "formula": "There exist cases with RS ≠ SR",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Order of Matrix Composition"
+  ]
+ },
+ {
+  "id": "advanced-inverse",
+  "title": "Inverse Matrices and Sensitivity",
+  "desc": "Compare how much two nearly parallel column vectors amplify a small input error.",
+  "q": "If the determinant is small, is the computation always stable?",
+  "obs": [
+   "b=(1 1) and the perturbation is (0 δ). For ε≠0 the solution is (1−δ/ε  δ/ε). If ε=0 and δ=0 there are infinitely many solutions; if δ≠0 there is no solution."
+  ],
+  "formula": "A=[1 1;1 1+ε]　Ax=b",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Inverse Matrices and Sensitivity"
+  ]
+ },
+ {
+  "id": "advanced-matrix-power",
+  "title": "Matrix Powers and Convergence",
+  "desc": "Track how the components along the two eigendirections change under repeated transformation.",
+  "q": "If one eigenvalue exceeds 1, does every initial vector diverge?",
+  "obs": [
+   "Only symmetric matrices A=Q diag(λ₁ λ₂)Qᵀ are considered. All initial vectors tend to 0 if and only if both eigenvalues have absolute value less than 1. A particular initial vector may fail to diverge if it has no component in the growing eigenspace."
+  ],
+  "formula": "Aⁿv = Q diag(λ₁ⁿ λ₂ⁿ)Qᵀv",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Matrix Powers and Convergence"
+  ]
+ },
+ {
+  "id": "advanced-quadratic",
+  "title": "Quadratic Forms and Principal Axes",
+  "desc": "Explore why the level curves of a quadratic form in rotated coordinates become ellipses or hyperbolas.",
+  "q": "If the two eigenvalues have opposite signs, what shape are the level curves?",
+  "obs": [
+   "u and v are orthogonal rotated coordinates. In the positive definite case, q=1 is an ellipse. In the indefinite case it is a hyperbola. If one eigenvalue is 0, the level set is a pair of parallel lines or the empty set, depending on the level."
+  ],
+  "formula": "q = λ₁u² + λ₂v²",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Quadratic Forms and Principal Axes"
+  ]
+ },
+ {
+  "id": "advanced-projection",
+  "title": "Orthogonal Projection and Minimum Distance",
+  "desc": "Drop a vector onto a line and confirm that the residual is orthogonal to the direction vector.",
+  "q": "Which point on the line is closest to v?",
+  "obs": [
+   "u is a unit vector. The dot product of v−(v·u)u with u is 0. For any point tu on the line, |v−tu|²=|residual|²+(t−v·u)²."
+  ],
+  "formula": "projᵤv=(v·u)u　|u|=1",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.7",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Orthogonal Projection and Minimum Distance"
+  ]
+ },
+ {
+  "id": "advanced-svd",
+  "title": "Singular Values and the Image of the Unit Circle",
+  "desc": "See that when the unit circle is mapped by a matrix, the semi-axis lengths of the resulting ellipse equal the singular values.",
+  "q": "Are the eigenvalues and singular values of a matrix always the same?",
+  "obs": [
+   "AᵀA is positive semidefinite. Singular values are always nonnegative. Even when all eigenvalues of a shear matrix equal 1, its singular values can differ. If the smaller singular value is 0, the image of the unit circle degenerates to a segment or a point."
+  ],
+  "formula": "σᵢ = √λᵢ(AᵀA)",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.8",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Singular Values and the Image of the Unit Circle"
+  ]
+ },
+ {
+  "id": "advanced-volume",
+  "title": "Scalar Triple Product and Volume",
+  "desc": "View the parallelepiped spanned by three vectors in a projected drawing and compare height and volume.",
+  "q": "If you slide the top face sideways, does the volume change?",
+  "obs": [
+   "We use u=(a 0 0), v=(0 b 0) and w=(k 0 h). The drawing projects 3D onto the plane, so on-screen lengths and angles may differ from the true values. The volume does not depend on the shear k."
+  ],
+  "formula": "V=|u·(v×w)|=|abh|",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.9",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Scalar Triple Product and Volume"
+  ]
+ },
+ {
+  "id": "advanced-least-squares",
+  "title": "Least Squares and the Orthogonality Condition",
+  "desc": "Vary the slope and intercept to find the minimum of the sum of squared residuals.",
+  "q": "If the residuals sum to 0, is the line always optimal?",
+  "obs": [
+   "We fit a line with intercept to 5 fixed points. At the minimum, the residual vector is orthogonal to both the constant vector and the x vector. A zero residual sum alone does not guarantee that the slope is optimal."
+  ],
+  "formula": "Σrᵢ=0　Σxᵢrᵢ=0",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.10",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Linear Algebra",
+   "Least Squares and the Orthogonality Condition"
+  ]
+ },
+ {
+  "id": "advanced-complex",
+  "title": "Powers of a Complex Number",
+  "desc": "Connect complex multiplication with rotation and scaling. Observe the trajectory from z to zⁿ.",
+  "q": "If you keep multiplying by a complex number of modulus 1, on what curve do the points lie?",
+  "obs": [
+   "z = r(cos θ + i sin θ) with r > 0. Under multiplication, moduli multiply and arguments add. Not every complex number on the unit circle returns to 1 after finitely many multiplications; this happens only when θ/(2π) is rational. The angle control on this screen shows only cases with a rational number of degrees."
+  ],
+  "formula": "zⁿ = rⁿ(cos nθ + i sin nθ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "Powers of a Complex Number"
+  ]
+ },
+ {
+  "id": "advanced-roots",
+  "title": "The n-th Roots of a Complex Number",
+  "desc": "How are the solutions of wⁿ = z arranged? Draw all the roots at once and look for symmetry.",
+  "q": "If the argument of z changes by 60°, do all the roots rotate by 60° too?",
+  "obs": [
+   "z ≠ 0 and n ≥ 2 is an integer; k runs from 0 to n−1. The roots lie at the vertices of a regular n-gon on the circle of radius r^(1/n). If the argument of z changes by δ, the arrangement of roots rotates by δ/n. For n = 2 the roots are two diametrically opposite points. When z = 0 there is only one distinct root, so it is excluded from the control range of this experiment."
+  ],
+  "formula": "wₖ = r^(1/n) exp(i(θ+2πk)/n)",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "The n-th Roots of a Complex Number"
+  ]
+ },
+ {
+  "id": "advanced-multiply",
+  "title": "Geometry of Complex Multiplication",
+  "desc": "Vary the moduli and arguments of two complex numbers independently and watch where the product lands.",
+  "q": "Is the argument of the product the product of the two arguments?",
+  "obs": [
+   "Only nonzero complex numbers are considered. The arguments add up to the same value modulo integer multiples of 2π. Multiplication by a fixed complex number is a composition of a rotation and a dilation."
+  ],
+  "formula": "|zw|=|z||w|　arg(zw)=arg z+arg w (mod 2π)",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "Geometry of Complex Multiplication"
+  ]
+ },
+ {
+  "id": "advanced-reciprocal",
+  "title": "Reciprocals and Complex Conjugates",
+  "desc": "Compare the conjugate and the reciprocal to distinguish reflection from inversion in the radius.",
+  "q": "When is the reciprocal equal to the conjugate?",
+  "obs": [
+   "r>0; the reciprocal has radius 1/r and argument −θ. The conjugate has radius r and argument −θ. They are equal if and only if |z|=1."
+  ],
+  "formula": "1/z = z̄/|z|²",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "Reciprocals and Complex Conjugates"
+  ]
+ },
+ {
+  "id": "advanced-mobius",
+  "title": "Möbius Transformations and Circles",
+  "desc": "Map vertical lines in the z-plane by w=(z−1)/(z+1) and examine how circles and lines correspond.",
+  "q": "Onto which circle is the imaginary axis mapped?",
+  "obs": [
+   "The imaginary axis is mapped onto the unit circle minus the point w=1. Re z=−1 passes through the pole, so it is mapped to a line. The screen plots samples with imaginary part from −12 to 12, so it shows only part of the full image."
+  ],
+  "formula": "w=(z−1)/(z+1)",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "Möbius Transformations and Circles"
+  ]
+ },
+ {
+  "id": "advanced-unity-sum",
+  "title": "Sums of Roots of Unity and Orthogonality",
+  "desc": "Add up powers of roots of unity and compare sums that vanish with sums that do not.",
+  "q": "If you raise the roots of unity to the same power and add them, is the result always 0?",
+  "obs": [
+   "The sum runs over j=0 to n−1. If n divides k, every term equals 1 and the sum is n. Otherwise it is a geometric sum whose ratio has n-th power 1, so the sum is 0. Several terms may coincide at the same point."
+  ],
+  "formula": "Σⱼ exp(2πijk/n) = n or 0",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "Sums of Roots of Unity and Orthogonality"
+  ]
+ },
+ {
+  "id": "advanced-complex-exp",
+  "title": "The Complex Exponential and the Image of a Grid",
+  "desc": "Watch a rectangular grid turn into concentric circles and radial rays under the exponential function.",
+  "q": "If you increase only the imaginary part by 2π, does the image change?",
+  "obs": [
+   "The real part is the logarithm of the radius and the imaginary part is the argument in radians. Vertical lines go to circles and horizontal lines go to rays with the origin removed. The complex exponential never takes the value 0."
+  ],
+  "formula": "e^(x+iy)=eˣ(cos y+i sin y)",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.7",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "The Complex Exponential and the Image of a Grid"
+  ]
+ },
+ {
+  "id": "advanced-complex-orbit",
+  "title": "Complex Iteration and Orbits",
+  "desc": "Track the orbit of zₖ₊₁=zₖ²+c and see the limits of observing only finitely many steps.",
+  "q": "If the orbit does not escape within 60 steps, can we say it stays bounded forever?",
+  "obs": [
+   "z₀=0 is fixed. If |z|>max(2 |c|), the modulus increases from then on and the orbit escapes. A finite non-escaping orbit alone does not prove that c belongs to the Mandelbrot set."
+  ],
+  "formula": "z₀=0　zₖ₊₁=zₖ²+c",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.8",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Complex Numbers",
+   "Complex Iteration and Orbits"
+  ]
+ },
+ {
+  "id": "advanced-polar-conic",
+  "title": "Eccentricity and Conics in Polar Form",
+  "desc": "Compare ellipses, parabolas and hyperbolas through the ratio that fixes a focus and a directrix.",
+  "q": "How does the type of curve change as e passes through 1?",
+  "obs": [
+   "For e>0 the directrix is x=p/e. Negative r is allowed so that both branches of the hyperbola are drawn. Parameter angles where the denominator of r is 0 are excluded. e=0 gives a circle of radius p with no finite directrix."
+  ],
+  "formula": "r=p/(1+e cos θ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curves and Polar Coordinates",
+   "Eccentricity and Conics in Polar Form"
+  ]
+ },
+ {
+  "id": "advanced-rose",
+  "title": "Period and Petals of Rose Curves",
+  "desc": "Compare the retracing of r=cos(kθ) and its number of petals for odd and even k.",
+  "q": "When is the number of petals k, and when is it 2k?",
+  "obs": [
+   "If k is odd there are k petals, and a θ-interval of length π traces the whole curve. If k is even there are 2k petals and length 2π is needed. k=1 draws a circle."
+  ],
+  "formula": "r=cos(kθ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curves and Polar Coordinates",
+   "Period and Petals of Rose Curves"
+  ]
+ },
+ {
+  "id": "advanced-spiral",
+  "title": "The Logarithmic Spiral and Its Equiangular Property",
+  "desc": "Explore whether exponential growth of the radius creates a constant angle between the tangent and the radius.",
+  "q": "Does the angle between the tangent and the radius stay constant as you move away from the center?",
+  "obs": [
+   "θ is in radians in the computations. The tangent vector is r(b eᵣ+eθ). The acute angle between the two lines is arctan(1/|b|), and it is 90° when b=0; in that case the curve is the unit circle."
+  ],
+  "formula": "r=e^(bθ)　tan α=1/|b|",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curves and Polar Coordinates",
+   "The Logarithmic Spiral and Its Equiangular Property"
+  ]
+ },
+ {
+  "id": "advanced-polar-area",
+  "title": "Polar Area and Overlap",
+  "desc": "Confirm the factor 1/2 in the area integral by approximating a cardioid with circular sectors.",
+  "q": "If you double the radius, by what factor does the area grow?",
+  "obs": [
+   "For 0≤β≤2π the cardioid is traced exactly once without overlap. The exact area is a²(3β/4+sin β+sin 2β/8). The approximation on screen is a sum of sectors using the midpoint radius."
+  ],
+  "formula": "Area = ½∫₀ᵝ [a(1+cos θ)]²dθ",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curves and Polar Coordinates",
+   "Polar Area and Overlap"
+  ]
+ },
+ {
+  "id": "advanced-ellipse-focus",
+  "title": "Foci of an Ellipse and Reflection",
+  "desc": "Compare the tangent line at a point of an ellipse with the directions toward the two foci.",
+  "q": "Is the sum of the distances to the two foci the same at every point of the ellipse?",
+  "obs": [
+   "a>b>0. The foci are (±√(a²−b²) 0). The normal has direction (x/a² y/b²). A ray from one focus is specularly reflected toward the other focus. The figure shows paths, not an optical energy model."
+  ],
+  "formula": "PF₁+PF₂=2a",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curves and Polar Coordinates",
+   "Foci of an Ellipse and Reflection"
+  ]
+ },
+ {
+  "id": "advanced-bezier",
+  "title": "Bézier Curves and Tangents",
+  "desc": "Construct points on the curve by de Casteljau's repeated linear interpolation.",
+  "q": "Must the curve pass through the interior control points?",
+  "obs": [
+   "P₀=(−2 0), P₁=(−1 h₁), P₂=(1 h₂) and P₃=(2 0). For 0≤t≤1 the coefficients are nonnegative and sum to 1, so the curve lies inside the convex hull of the control points."
+  ],
+  "formula": "B(t)=Σ C(3 k)(1−t)³⁻ᵏtᵏPₖ",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curves and Polar Coordinates",
+   "Bézier Curves and Tangents"
+  ]
+ },
+ {
+  "id": "advanced-taylor",
+  "title": "Taylor Approximation and Error",
+  "desc": "Keep the expansion center at 0 and change the degree of the polynomial. Is the approximation good even at points far away?",
+  "q": "Does the approximation of sin x change every time the degree goes up by one?",
+  "obs": [
+   "Only Maclaurin polynomials are considered. The series of sin x and exp x converge to the original functions for every real number. The even-degree coefficients of sin x are 0, so the polynomial stays the same when N goes from an odd number to the next even number. This does not mean that a polynomial of fixed finite degree is accurate on a wide interval. Distinguish pointwise error from error over the whole interval."
+  ],
+  "formula": "Tₙ(x) = Σ f⁽ᵏ⁾(0)xᵏ/k!　0 ≤ k ≤ N",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "Taylor Approximation and Error"
+  ]
+ },
+ {
+  "id": "advanced-series",
+  "title": "The Boundary of Convergence of a Power Series",
+  "desc": "Follow the partial sums of ln(1+x). Even with the same radius of convergence, the two endpoints behave differently.",
+  "q": "If the radius of convergence is 1, are the results at x = −1 and x = 1 the same?",
+  "obs": [
+   "For |x| < 1 the series converges absolutely. At x = 1 it is the alternating harmonic series, which converges conditionally to ln 2. At x = −1 it is the negative harmonic series, which diverges. For |x| > 1 the general term does not tend to 0, so the series diverges. For x ≤ −1 the real function ln(1+x) is not even defined. A finite graph that looks flat is not enough to establish convergence."
+  ],
+  "formula": "ln(1+x) = Σ (−1)ᵏ⁺¹xᵏ/k　k ≥ 1",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "The Boundary of Convergence of a Power Series"
+  ]
+ },
+ {
+  "id": "advanced-geometric-power",
+  "title": "Error of the Geometric Power Series",
+  "desc": "Compare the partial-sum polynomial with the exact formula for the remainder.",
+  "q": "Does the finite remainder formula hold even for |x|>1?",
+  "obs": [
+   "The finite remainder identity holds for x≠1. The infinite series converges to the function for |x|<1. At x=1 the function is undefined, but the partial sum equals N+1."
+  ],
+  "formula": "1/(1−x)−Σ₀ᴺxᵏ=xᴺ⁺¹/(1−x)",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "Error of the Geometric Power Series"
+  ]
+ },
+ {
+  "id": "advanced-fourier",
+  "title": "Fourier Partial Sums and the Gibbs Phenomenon",
+  "desc": "Add odd harmonics of a square wave and observe the overshoot near the discontinuities.",
+  "q": "As more terms are added, does the maximum overshoot near a discontinuity shrink to 0?",
+  "obs": [
+   "The target function is the sign of sin x; at a discontinuity the Fourier series converges to 0, the average of the one-sided limits. The maximum overshoot stays at about 9% of the jump while its width shrinks. The maximum over finitely many samples approximates the theoretical maximum."
+  ],
+  "formula": "Sₙ(x)=(4/π)Σ sin((2k+1)x)/(2k+1)",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "Fourier Partial Sums and the Gibbs Phenomenon"
+  ]
+ },
+ {
+  "id": "advanced-uniform",
+  "title": "Pointwise and Uniform Convergence",
+  "desc": "See how xⁿ changes at each point of [0 1] and distinguish the maximum from the limit.",
+  "q": "If xⁿ tends to 0 at every fixed x<1, does it become small on the whole interval at the same time?",
+  "obs": [
+   "The pointwise limit is 0 for x<1 and 1 at x=1. For every finite n the supremum of xⁿ over x<1 is 1, so the sup error from the limit function is 1. On [0 a] with a<1, which excludes the endpoint 1, the convergence is uniform."
+  ],
+  "formula": "fₙ(x)=xⁿ on [0 1]",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "Pointwise and Uniform Convergence"
+  ]
+ },
+ {
+  "id": "advanced-improper",
+  "title": "The Convergence Boundary of Improper Integrals",
+  "desc": "Compare the area under x⁻ᵖ from 1 to R and interpret the limit as R grows.",
+  "q": "If the function values tend to 0, is the area over an infinite interval finite?",
+  "obs": [
+   "For p≠1 the integral is (R^(1−p)−1)/(1−p). For p=1 it is ln R. The integral over the infinite interval converges only when p>1, with value 1/(p−1)."
+  ],
+  "formula": "∫₁ᴿx⁻ᵖdx　for p=1: ln R",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "The Convergence Boundary of Improper Integrals"
+  ]
+ },
+ {
+  "id": "advanced-arc-length",
+  "title": "Arc Length and Polygonal Approximation",
+  "desc": "Refine a polygonal path along a parabola and compare its length with the arc-length integral.",
+  "q": "When does the distance between the endpoints equal the length of the curve?",
+  "obs": [
+   "The curve is y=ax² with −2≤x≤2. The exact length is 2√(1+16a²)+asinh(4a)/(2a) for a>0 and 4 for a=0. When partitions are nested, the polygonal length does not decrease."
+  ],
+  "formula": "L=∫₋₂²√(1+4a²x²)dx",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.7",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "Arc Length and Polygonal Approximation"
+  ]
+ },
+ {
+  "id": "advanced-parametric",
+  "title": "Velocity and Tangents of Parametric Curves",
+  "desc": "Find the velocity and tangent direction of a point on an ellipse by differentiating with respect to the parameter.",
+  "q": "If the parameter angle changes at a constant rate, is the speed of the point constant?",
+  "obs": [
+   "t is in radians when differentiating. The velocity is (−a sin t  b cos t). The speed is √(a²sin²t+b²cos²t). The speed is constant only when a=b."
+  ],
+  "formula": "x=a cos t　y=b sin t",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.8",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Limits and Analysis",
+   "Velocity and Tangents of Parametric Curves"
+  ]
+ },
+ {
+  "id": "advanced-gradient",
+  "title": "Level Curves and the Gradient Vector",
+  "desc": "See that on elliptical level curves the gradient vector points in the direction of fastest increase.",
+  "q": "How is the gradient vector related to the tangent of a level curve?",
+  "obs": [
+   "At points where ∇f≠0, the gradient vector is normal to the level curve. At the origin the gradient is 0, so no single direction of increase can be specified. The arrows are scaled down by a fixed factor to fit the screen."
+  ],
+  "formula": "f=x²+ay²　∇f=(2x 2ay)",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Multivariable Calculus",
+   "Level Curves and the Gradient Vector"
+  ]
+ },
+ {
+  "id": "advanced-tangent-plane",
+  "title": "Tangent Planes and Local Linearization",
+  "desc": "Examine the difference between the surface z=x²+y² and its tangent plane along a one-directional cross-section.",
+  "q": "Is the error near the point of tangency proportional to the displacement h?",
+  "obs": [
+   "The screen shows not the whole 3D surface but the cross-section through the point of tangency P in the unit direction u. Since f(P+hu)=f(P)+2hP·u+h², the error of the tangent-plane approximation is h²."
+  ],
+  "formula": "f(P+h u)≈f(P)+h∇f(P)·u",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Multivariable Calculus",
+   "Tangent Planes and Local Linearization"
+  ]
+ },
+ {
+  "id": "advanced-directional",
+  "title": "Directional Derivatives and Maximum Increase",
+  "desc": "Rotate the direction at a fixed point and confirm that the directional derivative is a dot product.",
+  "q": "If a directional derivative is 0, must the gradient vector be 0?",
+  "obs": [
+   "Only unit direction vectors are used. The maximum directional derivative is |∇f|, and in the opposite direction it is −|∇f|. In directions perpendicular to the gradient, the directional derivative is 0."
+  ],
+  "formula": "f=x²+2y²　Dᵤf=∇f·u",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Multivariable Calculus",
+   "Directional Derivatives and Maximum Increase"
+  ]
+ },
+ {
+  "id": "advanced-hessian",
+  "title": "The Hessian and Saddle Points",
+  "desc": "Decide from directional cross-sections whether the origin is a minimum, a maximum or a saddle point.",
+  "q": "If the gradient vector is 0, can we say there is an extremum?",
+  "obs": [
+   "The origin is always a critical point. If both coefficients are positive it is a strict minimum; if both are negative it is a strict maximum. If their signs differ it is a saddle point. When one coefficient is 0, the second-derivative test is inconclusive for general functions, but for this exact quadratic function a non-strict extremum can be decided from the formula."
+  ],
+  "formula": "f=ax²+by²　H=diag(2a 2b)",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Multivariable Calculus",
+   "The Hessian and Saddle Points"
+  ]
+ },
+ {
+  "id": "advanced-lagrange",
+  "title": "Constraints and Lagrange Multipliers",
+  "desc": "Find the maximum and minimum of a linear function on the unit circle using the tangency condition.",
+  "q": "With a constraint, can a point be a maximum even if ∇f≠0?",
+  "obs": [
+   "If (a b)≠0, the maximum is √(a²+b²), attained at the point of the unit circle in that direction. If a=b=0, the value is 0 at every point. The gradient ∇g of the constraint curve is nonzero on the unit circle."
+  ],
+  "formula": "f=ax+by　x²+y²=1",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Multivariable Calculus",
+   "Constraints and Lagrange Multipliers"
+  ]
+ },
+ {
+  "id": "advanced-double-integral",
+  "title": "Double Integrals and Midpoint Rectangles",
+  "desc": "Compare the midpoint Riemann sum of f=x²+y² over a rectangle with the exact integral.",
+  "q": "If you double the number of subdivisions, by what factor does the number of grid cells grow?",
+  "obs": [
+   "The screen shows the rectangular region from above. The color of each cell is the function value at its midpoint. Over n×n cells, the function values are multiplied by ΔxΔy and summed. For this convex function, the midpoint approximation is smaller than the exact integral."
+  ],
+  "formula": "∫₀ᵃ∫₀ᵇ(x²+y²)dy dx=ba³/3+ab³/3",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Multivariable Calculus",
+   "Double Integrals and Midpoint Rectangles"
+  ]
+ },
+ {
+  "id": "advanced-newton",
+  "title": "Convergence and Failure of Newton's Method",
+  "desc": "Find a root by repeatedly taking the x-intercept of the tangent line, and test zero derivatives and cycles.",
+  "q": "Does Newton's method find a root from any initial value?",
+  "obs": [
+   "If f′(xₖ)=0, the iteration is undefined. For x³−2x+2, the points 0 and 1 form a 2-cycle. Near a root, convergence is fast under conditions such as a simple root and sufficient smoothness, but there is no global guarantee in general."
+  ],
+  "formula": "xₖ₊₁=xₖ−f(xₖ)/f′(xₖ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Numerical Analysis and Modeling",
+   "Convergence and Failure of Newton's Method"
+  ]
+ },
+ {
+  "id": "advanced-bisection",
+  "title": "The Bisection Method and Guaranteed Error",
+  "desc": "Watch the interval containing a root of x³−x−1 being halved repeatedly.",
+  "q": "Bisection is slower than Newton's method, but what does it guarantee?",
+  "obs": [
+   "The initial interval is [1 2]. The function is continuous on this interval and has opposite signs at the endpoints. Each step keeps the half-interval that contains the root, so the absolute error of the midpoint is at most half the current interval length."
+  ],
+  "formula": "Interval length = 2⁻ⁿ　midpoint error ≤ 2⁻ⁿ⁻¹",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Numerical Analysis and Modeling",
+   "The Bisection Method and Guaranteed Error"
+  ]
+ },
+ {
+  "id": "advanced-euler",
+  "title": "Euler's Method and Numerical Stability",
+  "desc": "Compare exponential decay in the continuous system with oscillation and divergence in the discrete approximation.",
+  "q": "If the exact solution decays, must the approximate solution decay too?",
+  "obs": [
+   "The initial value is y(0)=1 and the exact solution is e^(kt). For the explicit Euler method, h=T/n. For k<0, the discrete solution converges to 0 when |1+kh|<1. Distinguish accuracy on a finite time interval from long-time stability."
+  ],
+  "formula": "y′=ky　yⱼ₊₁=(1+kh)yⱼ",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Numerical Analysis and Modeling",
+   "Euler's Method and Numerical Stability"
+  ]
+ },
+ {
+  "id": "advanced-logistic",
+  "title": "Logistic Growth and the Inflection Point",
+  "desc": "Observe the solution and its growth rate together under limited resources.",
+  "q": "What happens if the initial amount exceeds the carrying capacity?",
+  "obs": [
+   "For a positive initial value the solution is K/[1+(K/y₀−1)e^(−rt)]. If y₀>K, it decreases monotonically and approaches K. The inflection point corresponds to solutions passing through y=K/2, and not every positive initial condition passes through that point in the future."
+  ],
+  "formula": "y′=ry(1−y/K)",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Numerical Analysis and Modeling",
+   "Logistic Growth and the Inflection Point"
+  ]
+ },
+ {
+  "id": "advanced-oscillator",
+  "title": "The Phase Plane of Harmonic Oscillation",
+  "desc": "Treat position and velocity as two coordinates and confirm conservation of energy.",
+  "q": "When is the trajectory in the phase plane a circle?",
+  "obs": [
+   "The initial values are x(0)=A and v(0)=0. x=A cos ωt and v=−Aω sin ωt. The axes have different units, so a trajectory that merely looks like a circle should not be used to identify the physical quantities."
+  ],
+  "formula": "x″+ω²x=0　v²+ω²x²=ω²A²",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Numerical Analysis and Modeling",
+   "The Phase Plane of Harmonic Oscillation"
+  ]
+ },
+ {
+  "id": "advanced-quadrature",
+  "title": "Numerical Integration and Order of Error",
+  "desc": "Compare the trapezoidal rule and Simpson's rule for the integral of eˣ.",
+  "q": "With the same number of points, can the accuracy of integral approximations differ?",
+  "obs": [
+   "Composite rules with equal spacing are used. Simpson's rule requires an even number of subintervals. For sufficiently smooth functions on a fixed interval, the trapezoidal error is O(h²) and Simpson's error is O(h⁴). The screen draws the trapezoids and compares the two rules numerically."
+  ],
+  "formula": "∫₀ᵇeˣdx=eᵇ−1",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Numerical Analysis and Modeling",
+   "Numerical Integration and Order of Error"
+  ]
+ },
+ {
+  "id": "advanced-walks",
+  "title": "Adjacency Matrices and Counting Walks",
+  "desc": "Count walks of a given length in a four-vertex graph using powers of a matrix.",
+  "q": "May a walk revisit the same edge or vertex?",
+  "obs": [
+   "The graph is a simple undirected graph and the starting vertex is 1. Walks may revisit vertices. For n=0, A⁰=I. Paths and even cycles are bipartite, so there is no closed walk of odd length back to the start."
+  ],
+  "formula": "(Aⁿ)ᵢⱼ = number of walks of length n from i to j",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.1",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Mathematics",
+   "Adjacency Matrices and Counting Walks"
+  ]
+ },
+ {
+  "id": "advanced-markov",
+  "title": "Markov Chains and Stationary Distributions",
+  "desc": "Vary the transition probabilities between two states and compare convergence and periodicity of the distribution.",
+  "q": "If a stationary distribution exists, does every initial distribution converge to it?",
+  "obs": [
+   "When p+q>0, the stationary probability of A is q/(p+q). If 0<p+q<2, every initial value converges to it. p=q=1 has period 2 and does not converge except for a special initial distribution. If p=q=0, every distribution is stationary."
+  ],
+  "formula": "xₙ₊₁=q+(1−p−q)xₙ",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.2",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Mathematics",
+   "Markov Chains and Stationary Distributions"
+  ]
+ },
+ {
+  "id": "advanced-recurrence",
+  "title": "The Fibonacci Recurrence and Ratios",
+  "desc": "See how the ratio of consecutive terms of the same second-order recurrence behaves under different initial conditions.",
+  "q": "Do the ratios of terms become the same even with different initial conditions?",
+  "obs": [
+   "Only positive initial conditions are used. The characteristic roots of the recurrence are the golden ratio and −1/golden ratio. The component along the dominant characteristic root is positive, so the ratio converges to the golden ratio. Solving the limit equation alone does not prove that the ratio converges."
+  ],
+  "formula": "aₙ₊₂=aₙ₊₁+aₙ",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.3",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Mathematics",
+   "The Fibonacci Recurrence and Ratios"
+  ]
+ },
+ {
+  "id": "advanced-modular",
+  "title": "Modular Multiplication and Cycles",
+  "desc": "Examine cycles and collapse under repeated multiplication in a finite set of residues.",
+  "q": "In a finite set, does repetition always return to 1?",
+  "obs": [
+   "Every orbit is eventually periodic, but it returns to the starting point 1 only when gcd(a m)=1. If they are not coprime, there may be a cycle after a pre-periodic tail or a collapse to 0."
+  ],
+  "formula": "x₀=1　xₖ₊₁≡a xₖ (mod m)",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.4",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Mathematics",
+   "Modular Multiplication and Cycles"
+  ]
+ },
+ {
+  "id": "advanced-graph-spectrum",
+  "title": "Graph Laplacians and Connectivity",
+  "desc": "Change the weight of the edge joining two pairs of vertices and observe connectivity and the second eigenvalue.",
+  "q": "If the weight joining the two clusters is set to 0, how many zero eigenvalues are there?",
+  "obs": [
+   "The edge weights of the four-vertex path are 1, w and 1. The Laplacian eigenvalues are 0, 2 and 1+w±√(1+w²). The multiplicity of the zero eigenvalue equals the number of connected components."
+  ],
+  "formula": "L=D−A　xᵀLx=Σₑwₑ(xᵢ−xⱼ)²",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.5",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Mathematics",
+   "Graph Laplacians and Connectivity"
+  ]
+ },
+ {
+  "id": "advanced-generating",
+  "title": "Counting Coin Combinations with Generating Functions",
+  "desc": "Multiply the generating functions of the coin types to count the ways to pay, ignoring order.",
+  "q": "If we also count the order of the coins, do we get the same coefficient?",
+  "obs": [
+   "Each coin can be used without limit, and order is ignored. Truncating the polynomials at the target degree still gives exact coefficients up to that degree. The computation uses dynamic programming with the coin types in the outer loop."
+  ],
+  "formula": "∏₍c₎(1+xᶜ+x²ᶜ+…)",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.6",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Mathematics",
+   "Counting Coin Combinations with Generating Functions"
+  ]
+ },
+ {
+  "id": "advanced-gram-schmidt",
+  "title": "Gram–Schmidt Orthogonalization",
+  "desc": "Subtract the parallel component of one vector from another to obtain an orthogonal direction.",
+  "q": "If w becomes the zero vector, can we construct the second unit vector?",
+  "obs": [
+   "u=(1 a) and v=(b 1). The condition w=0 is ab=1. In that case the two vectors are dependent, so the second orthonormal vector is undefined."
+  ],
+  "formula": "w = v − (v·u)/(u·u) u",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Gram–Schmidt Orthogonalization"
+  ]
+ },
+ {
+  "id": "advanced-matrix-exp",
+  "title": "The Matrix Exponential and Continuous-Time Flow",
+  "desc": "Compare exponential growth along the two eigendirections in the phase plane.",
+  "q": "If one component shrinks, must the whole vector go to the origin?",
+  "obs": [
+   "The initial point is (1 1). This is the action of eᵗᴬ for the diagonal matrix A=diag(a b). Distinguish the finite-time trajectory from the behavior as t→∞."
+  ],
+  "formula": "x(t)=eᵃᵗ / y(t)=eᵇᵗ",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Matrix Exponential and Continuous-Time Flow"
+  ]
+ },
+ {
+  "id": "advanced-jordan-power",
+  "title": "Jordan Blocks and Polynomial Growth",
+  "desc": "See how the off-diagonal entry affects iteration even when the eigenvalues are equal.",
+  "q": "If the eigenvalue has absolute value 1, is every orbit bounded?",
+  "obs": [
+   "A=[λ 1;0 λ]. If λ=1, the first component grows like n. If 0<λ<1, nλⁿ⁻¹ also tends to 0 eventually, though it may increase over a short initial stretch."
+  ],
+  "formula": "Aⁿ(0 1)ᵀ = (nλⁿ⁻¹  λⁿ)ᵀ",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Jordan Blocks and Polynomial Growth"
+  ]
+ },
+ {
+  "id": "advanced-cayley-hamilton",
+  "title": "Cayley–Hamilton and a Matrix Identity",
+  "desc": "Rebuild the square of a matrix from its trace and determinant.",
+  "q": "Does this identity hold even when the matrix has no inverse?",
+  "obs": [
+   "Real 2×2 matrices are used. The figure shows the results of both expressions applied to v=(1 0.5); numerical agreement does not replace a general proof. The displayed error is the Frobenius norm of the matrix residual."
+  ],
+  "formula": "A² − tr(A)A + det(A)I = 0",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Cayley–Hamilton and a Matrix Identity"
+  ]
+ },
+ {
+  "id": "advanced-curvature",
+  "title": "Curvature and the Osculating Circle",
+  "desc": "Compare the radius of curvature and the position of the osculating circle at a point of a parabola.",
+  "q": "As the slope increases, does the curvature increase too?",
+  "obs": [
+   "y=ax² with a>0. The osculating circle shares the tangent and the curvature with the curve at the point of contact. It does not coincide with the curve on any finite interval. Parts of the circle outside the screen are clipped."
+  ],
+  "formula": "κ=2a/(1+4a²x²)^(3/2) / R=1/κ",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Curvature and the Osculating Circle"
+  ]
+ },
+ {
+  "id": "advanced-cycloid",
+  "title": "The Cycloid and the Rolling Circle",
+  "desc": "Follow the trace and velocity of a point on a circle rolling without slipping.",
+  "q": "What is the instantaneous velocity of the point touching the ground?",
+  "obs": [
+   "The circle rolls to the right without slipping. t is in radians. One arch has width 2πr, and the velocity is 0 at the cusps."
+  ],
+  "formula": "x=r(t−sin t) / y=r(1−cos t)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Cycloid and the Rolling Circle"
+  ]
+ },
+ {
+  "id": "advanced-catenary",
+  "title": "The Catenary versus the Parabola",
+  "desc": "Zoom in to compare two curves with the same vertex and the same curvature there.",
+  "q": "If two curves are similar near the vertex, are they the same curve overall?",
+  "obs": [
+   "This is the ideal catenary of a uniform, flexible chain, shifted so that its vertex is at the origin. The parabola is its approximation up to second order. Elasticity and the thickness of the chain are not considered."
+  ],
+  "formula": "a(cosh(x/a)−1) ≈ x²/(2a)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Catenary versus the Parabola"
+  ]
+ },
+ {
+  "id": "advanced-involute",
+  "title": "The Involute of a Circle and the Unwinding String",
+  "desc": "Follow the trace of the end of a taut string as it unwinds from a circle.",
+  "q": "The length from the point of contact to the end of the string equals the length of which arc?",
+  "obs": [
+   "We assume the string does not stretch and stays tangent to the circle. The length of the unwound string is rt. The involute of a circle is a different curve from the cycloid."
+  ],
+  "formula": "P=r(cos t+t sin t  sin t−t cos t)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Involute of a Circle and the Unwinding String"
+  ]
+ },
+ {
+  "id": "advanced-epsilon-delta",
+  "title": "Epsilon–Delta as Rectangles",
+  "desc": "Connect the input tolerance with the output tolerance in the limit of x².",
+  "q": "For the same ε, does δ depend on a?",
+  "obs": [
+   "The chosen δ is sufficient, not the largest admissible δ. The definition uses the strict inequalities |x−a|<δ and |x²−a²|<ε."
+  ],
+  "formula": "δ=min(1  ε/(2|a|+1))",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Epsilon–Delta as Rectangles"
+  ]
+ },
+ {
+  "id": "advanced-richardson",
+  "title": "Improving Derivatives by Richardson Extrapolation",
+  "desc": "Combine the errors of two central differences to build a more accurate derivative approximation.",
+  "q": "Why combine the two approximations, one with half the step, in the ratio 4 to 1?",
+  "obs": [
+   "f(x)=sin x. The central difference is theoretically O(h²) and the extrapolation is O(h⁴). For very small steps, floating-point rounding error becomes significant, so the range is restricted."
+  ],
+  "formula": "R(h)=(4D(h/2)−D(h))/3",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Improving Derivatives by Richardson Extrapolation"
+  ]
+ },
+ {
+  "id": "advanced-bernstein",
+  "title": "Bernstein Polynomials and Approximating a Corner",
+  "desc": "See whether even the nondifferentiable absolute value function can be approximated by smooth polynomials.",
+  "q": "If every approximating function is smooth, can the limit function still have a corner?",
+  "obs": [
+   "f(x)=|x−0.5|. On [0 1], Bernstein polynomials converge uniformly to any continuous function. The displayed value is the maximum error over finitely many samples, not an exact upper bound."
+  ],
+  "formula": "Bₙf(x)=Σ f(k/n) C(n k)xᵏ(1−x)ⁿ⁻ᵏ",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Bernstein Polynomials and Approximating a Corner"
+  ]
+ },
+ {
+  "id": "advanced-beta-update",
+  "title": "Beta Priors and Bayesian Updating",
+  "desc": "See how observed successes and failures change the location and width of a probability distribution.",
+  "q": "With the same observed proportion but different sample sizes, is the width of the distribution the same?",
+  "obs": [
+   "We assume independent Bernoulli observations with the same success probability. The height of the graph is a probability density, not the probability of a single point. The parameters are restricted to positive integers."
+  ],
+  "formula": "Beta(α β) → Beta(α+s  β+f)",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Beta Priors and Bayesian Updating"
+  ]
+ },
+ {
+  "id": "advanced-poisson-limit",
+  "title": "Rare Events and the Poisson Approximation",
+  "desc": "Compare a binomial distribution with the Poisson distribution of the same mean.",
+  "q": "If the means are equal, do the two distributions always have the same shape?",
+  "obs": [
+   "The trials are independent Bernoulli trials. The screen shows only a finite range of k containing most of the probability mass. Unlike the binomial distribution, the Poisson distribution assigns positive probability to values greater than n."
+  ],
+  "formula": "Bin(n p) ≈ Pois(np)",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Rare Events and the Poisson Approximation"
+  ]
+ },
+ {
+  "id": "advanced-binary-entropy",
+  "title": "Binary Entropy and Uncertainty",
+  "desc": "Connect the bias of a coin with the average information gained from one observation.",
+  "q": "If rare events carry more information, is the average information always larger too?",
+  "obs": [
+   "The unit is the bit. An event of probability 0 has infinite information, but the limit of p log p is 0. The control range is restricted to the open interval."
+  ],
+  "formula": "H(p)=−p log₂p−(1−p)log₂(1−p)",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Binary Entropy and Uncertainty"
+  ]
+ },
+ {
+  "id": "advanced-euclid-tiles",
+  "title": "The Euclidean Algorithm and Square Tiles",
+  "desc": "Find the greatest common divisor by filling a rectangle with the largest possible squares.",
+  "q": "Why does the side of the last square divide both lengths?",
+  "obs": [
+   "Positive integer lengths are used. At each step the largest possible square is placed repeatedly. The number of division steps and the number of squares are different numbers."
+  ],
+  "formula": "gcd(a b)=gcd(b  a mod b)",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Euclidean Algorithm and Square Tiles"
+  ]
+ },
+ {
+  "id": "advanced-continued-fraction",
+  "title": "Continued Fraction Convergents and √2",
+  "desc": "Watch rational approximations generated by an integer recurrence alternate on both sides of √2.",
+  "q": "As the denominator grows, how does the sign of the error change?",
+  "obs": [
+   "The first convergent is 1/1. All values in this range are computed as exact integers. The errors in the graph are computed in floating point."
+  ],
+  "formula": "pₙ₊₁=pₙ+2qₙ / qₙ₊₁=pₙ+qₙ",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Continued Fraction Convergents and √2"
+  ]
+ },
+ {
+  "id": "advanced-heat-modes",
+  "title": "The Heat Equation and the Decay of High Frequencies",
+  "desc": "See how fast temperature modes with different wave numbers decay over time.",
+  "q": "How many times faster does the third mode decay exponentially than the first?",
+  "obs": [
+   "The interval is [0 π] with both endpoints held at temperature 0. The sign indicates the difference from the reference temperature. This is an exact solution using only two eigenmodes."
+  ],
+  "formula": "u=e⁻ᵏᵗ sin x + 0.5e⁻⁹ᵏᵗ sin 3x",
+  "controls": [],
+  "missions": [],
+  "lesson": "9.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Heat Equation and the Decay of High Frequencies"
+  ]
+ },
+ {
+  "id": "advanced-wave-modes",
+  "title": "The Wave Equation and Superposition of Standing Waves",
+  "desc": "Observe the nodes created by the phases and time evolution of two standing waves.",
+  "q": "Are all points with height 0 at some instant fixed nodes?",
+  "obs": [
+   "Both ends are fixed on the interval [0 π] with wave speed 1. This is a superposition of two modes and does not cover general traveling waves. Distinguish it from the heat equation, in which energy dissipates over time."
+  ],
+  "formula": "u=cos t sin x + a cos(nt)sin(nx)",
+  "controls": [],
+  "missions": [],
+  "lesson": "9.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Wave Equation and Superposition of Standing Waves"
+  ]
+ },
+ {
+  "id": "advanced-limit-cycle",
+  "title": "Polar Flows and a Stable Periodic Orbit",
+  "desc": "Watch orbits inside and outside the circle approach the periodic orbit of radius 1.",
+  "q": "The origin is an equilibrium, so why do nearby points move away from it?",
+  "obs": [
+   "For r₀>0, r(t)=[1+(r₀⁻²−1)e⁻²ᵗ]⁻¹ᐟ². r=1 is a stable periodic orbit and the origin is an unstable equilibrium. The screen samples the exact solution."
+  ],
+  "formula": "r′=r(1−r²) / θ′=1",
+  "controls": [],
+  "missions": [],
+  "lesson": "9.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Polar Flows and a Stable Periodic Orbit"
+  ]
+ },
+ {
+  "id": "advanced-logistic-map",
+  "title": "The Logistic Map and Cobweb Diagrams",
+  "desc": "Observe fixed points and changes of period in the iteration of a simple quadratic function.",
+  "q": "Why can iterated orbits behave in so many ways when there is only one function graph?",
+  "obs": [
+   "If 0≤r≤4, the interval [0 1] is preserved. A finite iteration plot alone cannot prove chaos or determine an exact period. This model differs from the continuous-time logistic growth equation."
+  ],
+  "formula": "xₙ₊₁=r xₙ(1−xₙ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "9.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Logistic Map and Cobweb Diagrams"
+  ]
+ },
+ {
+  "id": "advanced-power-method",
+  "title": "The Power Method and the Dominant Eigendirection",
+  "desc": "Transform a vector repeatedly, normalizing each time, and watch its direction converge.",
+  "q": "If the length is reset to 1 every time, does any information about direction remain?",
+  "obs": [
+   "A=diag(λ 1). Even if λ>1, the iteration does not converge to the first axis when the first component of the initial vector is exactly 0. If λ=1, every direction is preserved."
+  ],
+  "formula": "vₖ₊₁=Avₖ/|Avₖ|",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.105",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Power Method and the Dominant Eigendirection"
+  ]
+ },
+ {
+  "id": "advanced-condition-number",
+  "title": "Condition Numbers and Amplification of Input Error",
+  "desc": "Add a small error to the right-hand side of a diagonal linear system and compare the change in the solution.",
+  "q": "If the inverse matrix exists, is the computation always stable?",
+  "obs": [
+   "A=diag(1 ε) and b=(1 0), with perturbation (0 δ). For ε>0 the relative error of the solution is δ/ε. The condition number measures the worst-case relative amplification."
+  ],
+  "formula": "κ₂(diag(1 ε))=1/ε",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.106",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Condition Numbers and Amplification of Input Error"
+  ]
+ },
+ {
+  "id": "advanced-qr-decomposition",
+  "title": "QR Decomposition and Reading Coordinates",
+  "desc": "Decompose the two column vectors of a matrix into an orthonormal basis and an upper triangular matrix.",
+  "q": "Why is the lower-left entry of the upper triangular matrix 0?",
+  "obs": [
+   "A=[1 b;a 1]. In the linearly independent case, the Gram–Schmidt QR decomposition is shown. When ab=1, the second normalization of this procedure fails; distinguish this from the question of whether a QR decomposition exists in general."
+  ],
+  "formula": "A=QR / QᵀQ=I",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.107",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "QR Decomposition and Reading Coordinates"
+  ]
+ },
+ {
+  "id": "advanced-ridge-regression",
+  "title": "Ridge Regression and Coefficient Shrinkage",
+  "desc": "See the effect of penalizing the slope while fitting the observed points.",
+  "q": "Is the slope the same when minimizing only the observation error and when including the penalty?",
+  "obs": [
+   "This is a one-variable regression with the intercept fixed at 0. The observed points are fixed. Reducing training error is not the same as generalization performance, and this experiment does not guarantee better generalization."
+  ],
+  "formula": "min Σ(yᵢ−mxᵢ)²+λm²",
+  "controls": [],
+  "missions": [],
+  "lesson": "1.108",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Ridge Regression and Coefficient Shrinkage"
+  ]
+ },
+ {
+  "id": "advanced-complex-log",
+  "title": "Principal Value of the Complex Logarithm and the Branch Cut",
+  "desc": "Go once around the origin and observe where the principal argument jumps.",
+  "q": "When you return to the same point, is the continuously tracked argument back to its initial value?",
+  "obs": [
+   "The principal argument is taken in (−π π]. On the negative real axis, the chosen principal value agrees with the limit from one side but is not continuous from both sides. 0 is excluded from the domain."
+  ],
+  "formula": "Log z=ln|z|+i Arg z",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Principal Value of the Complex Logarithm and the Branch Cut"
+  ]
+ },
+ {
+  "id": "advanced-complex-sine",
+  "title": "The Complex Sine and Hyperbolic Functions",
+  "desc": "Fix the imaginary part and see that the image of the complex sine forms an ellipse.",
+  "q": "Does the real-number property that sine lies between −1 and 1 also hold for complex numbers?",
+  "obs": [
+   "For y>0 the image is an ellipse; at y=0 it degenerates to a real segment. The figure shows the plane of values of sin z, not the z-plane."
+  ],
+  "formula": "sin(x+iy)=sin x cosh y+i cos x sinh y",
+  "controls": [],
+  "missions": [],
+  "lesson": "2.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Complex Sine and Hyperbolic Functions"
+  ]
+ },
+ {
+  "id": "advanced-lissajous",
+  "title": "Lissajous Curves and Frequency Ratios",
+  "desc": "Observe the closed trace produced by two perpendicular oscillations.",
+  "q": "Does changing only the phase difference change the crossing points and the symmetry?",
+  "obs": [
+   "The frequencies are positive integers. Tracing from 0 to 2π covers the entire curve, sometimes retracing it several times. Depending on the phase, a shorter geometric repetition can occur."
+  ],
+  "formula": "x=sin(at+φ) / y=sin(bt)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.105",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Lissajous Curves and Frequency Ratios"
+  ]
+ },
+ {
+  "id": "advanced-hypocycloid",
+  "title": "Hypocycloids and Rolling Inside a Circle",
+  "desc": "Watch the trace of a point on a small circle rolling inside a large circle.",
+  "q": "How is an integer radius ratio related to the number of cusps?",
+  "obs": [
+   "R=1, and the small circle rolls inside without slipping. When R/r=n is an integer, the curve has n cusps."
+  ],
+  "formula": "x=(R−r)cos t+r cos((R−r)t/r)",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.106",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Hypocycloids and Rolling Inside a Circle"
+  ]
+ },
+ {
+  "id": "advanced-superellipse",
+  "title": "Superellipses and Unit Balls of Norms",
+  "desc": "Watch a diamond pass through a circle and approach a square as the exponent changes.",
+  "q": "As p grows, what happens to the maximum of each coordinate?",
+  "obs": [
+   "This is the boundary of the unit ball of the two-dimensional ℓᵖ norm with p≥1. At p=1 it is not differentiable at the vertices. For finite p the boundary is not a perfect square."
+  ],
+  "formula": "|x|ᵖ+|y|ᵖ=1",
+  "controls": [],
+  "missions": [],
+  "lesson": "3.107",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Superellipses and Unit Balls of Norms"
+  ]
+ },
+ {
+  "id": "advanced-jensen",
+  "title": "Jensen's Inequality and Convexity",
+  "desc": "Compare a chord of the exponential function with its graph and observe weighted averages.",
+  "q": "Is averaging the inputs and then applying the function the same as averaging the function values?",
+  "obs": [
+   "The exponential function is strictly convex. For a≠b and 0<t<1 the inequality is strict. To apply it to other functions, the convexity condition must be checked."
+  ],
+  "formula": "exp((1−t)a+tb) ≤ (1−t)eᵃ+teᵇ",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Jensen's Inequality and Convexity"
+  ]
+ },
+ {
+  "id": "advanced-mean-value",
+  "title": "Finding the Tangent in the Mean Value Theorem",
+  "desc": "For x³, find a tangent line with the same slope as the secant over an interval.",
+  "q": "Is there an instantaneous rate of change inside the interval equal to the average rate of change?",
+  "obs": [
+   "f(x)=x³ with 0≤a<b. On this interval c=√((a²+ab+b²)/3) is unique. For general functions the point of tangency need not be unique."
+  ],
+  "formula": "3c²=(b³−a³)/(b−a)",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.105",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Finding the Tangent in the Mean Value Theorem"
+  ]
+ },
+ {
+  "id": "advanced-harmonic-bounds",
+  "title": "The Harmonic Series and Integral Bounds",
+  "desc": "Compare the growth of the partial sums with lower and upper bounds given by integrals of the logarithm.",
+  "q": "If the growth is slow, can we say the sum stops at a finite value?",
+  "obs": [
+   "n is a positive integer. The lower bound ln(n+1) grows without bound, so the harmonic series diverges. Do not interpret the slow growth on a finite screen as convergence."
+  ],
+  "formula": "ln(n+1) ≤ Hₙ ≤ 1+ln n",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.106",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Harmonic Series and Integral Bounds"
+  ]
+ },
+ {
+  "id": "advanced-runge-interpolation",
+  "title": "Runge's Phenomenon and the Choice of Nodes",
+  "desc": "Build interpolating polynomials for the same function using equally spaced nodes and Chebyshev nodes.",
+  "q": "As the number of nodes grows, does the error over the whole interval always decrease?",
+  "obs": [
+   "This is polynomial interpolation of degree at most n using n+1 nodes. The displayed maximum error is taken over 601 samples. Chebyshev zeros are used as nodes."
+  ],
+  "formula": "f(x)=1/(1+25x²)",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Runge's Phenomenon and the Choice of Nodes"
+  ]
+ },
+ {
+  "id": "advanced-chebyshev",
+  "title": "Chebyshev Polynomials and Equioscillation",
+  "desc": "Look at the zeros and extrema of polynomials built from a trigonometric identity.",
+  "q": "On [-1 1] the amplitude is the same, so why does the spacing of zeros vary?",
+  "obs": [
+   "The figure shows Chebyshev polynomials of the first kind. The minimax property is a statement under fixed comparison conditions such as the leading coefficient; it does not mean they are unconditionally optimal for every function approximation."
+  ],
+  "formula": "Tₙ(cos θ)=cos(nθ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "4.107",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Chebyshev Polynomials and Equioscillation"
+  ]
+ },
+ {
+  "id": "advanced-polar-jacobian",
+  "title": "The Polar Jacobian and Small Sectors",
+  "desc": "See why the same dr and dθ produce different areas depending on the radius.",
+  "q": "Why does the same coordinate spacing cover a larger region farther out?",
+  "obs": [
+   "The radial interval runs from r−dr/2 to r+dr/2. For this symmetric interval, even the finite sector area is exactly r dr dθ. For general small cells, the Jacobian is the local area scaling factor."
+  ],
+  "formula": "dA=r dr dθ",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.101",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Polar Jacobian and Small Sectors"
+  ]
+ },
+ {
+  "id": "advanced-green-circulation",
+  "title": "Green's Theorem and Circulation",
+  "desc": "See how the tangential component on a circular boundary relates to the total rotation inside.",
+  "q": "Do longer arrows mean a greater total circulation?",
+  "obs": [
+   "The circular boundary is oriented counterclockwise. A smooth linear vector field is used. The displayed arrow lengths are scaled down for the screen, and the integral values are computed from exact formulas."
+  ],
+  "formula": "∮F·dr=∬(∂Q/∂x−∂P/∂y)dA",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Green's Theorem and Circulation"
+  ]
+ },
+ {
+  "id": "advanced-divergence-flux",
+  "title": "The Divergence Theorem and Outward Flux",
+  "desc": "Compare the flow across the boundary of a rectangle with the divergence inside.",
+  "q": "If flow leaves on one side and enters on another, can the net outflow be 0?",
+  "obs": [
+   "F=(ax by) and the region is [−w w]×[−h h]. The normals point outward. The net outflow is 4wh(a+b)."
+  ],
+  "formula": "∮F·n ds=∬div F dA",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Divergence Theorem and Outward Flux"
+  ]
+ },
+ {
+  "id": "advanced-ellipse-support",
+  "title": "Maximizing a Linear Function on an Ellipse",
+  "desc": "Move a line tangent to an ellipse to find the maximum of a linear objective function.",
+  "q": "Does the maximizing point always lie on the ray in the objective direction?",
+  "obs": [
+   "p=cos θ and q=sin θ. The objective direction is a unit vector, and we find the maximum over the ellipse. In general, the objective direction is not parallel to the position vector of the point of tangency."
+  ],
+  "formula": "max(px+qy)=√(a²p²+b²q²)",
+  "controls": [],
+  "missions": [],
+  "lesson": "5.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Maximizing a Linear Function on an Ellipse"
+  ]
+ },
+ {
+  "id": "advanced-secant-method",
+  "title": "The Secant Method and Slope Approximation",
+  "desc": "Approach a root using two function values instead of the derivative.",
+  "q": "Can we build an update similar to Newton's method without using the derivative?",
+  "obs": [
+   "f(x)=x²−2 with two positive initial values. The iteration stops when the residual is small enough. The method is not guaranteed to converge for every function and every initial value."
+  ],
+  "formula": "xₖ₊₁=xₖ−f(xₖ)(xₖ−xₖ₋₁)/(f(xₖ)−f(xₖ₋₁))",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.102",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Secant Method and Slope Approximation"
+  ]
+ },
+ {
+  "id": "advanced-adaptive-simpson",
+  "title": "Adaptive Integration and Subdividing Intervals",
+  "desc": "Observe numerical integration that places more subintervals where the function is sharply peaked.",
+  "q": "Instead of equal widths, which subintervals should be refined more finely?",
+  "obs": [
+   "We integrate f(x)=1/(1+k²(x−c)²) over [0 1]. The local error estimate of adaptive Simpson's method is used, with recursion depth limited to 12. The actual error is measured against the exact integral given by the arctangent."
+  ],
+  "formula": "Error estimate ≈ |S₂−S₁|/15",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Adaptive Integration and Subdividing Intervals"
+  ]
+ },
+ {
+  "id": "advanced-rk4-method",
+  "title": "Runge–Kutta versus Euler's Method",
+  "desc": "Solve a decay equation with the same time step and compare the errors of the two methods.",
+  "q": "Is a higher-order method always stable with large steps?",
+  "obs": [
+   "The computation runs from 0 to 4 using Euler's method and the classical four-stage RK4. Order of accuracy and absolute stability are different properties."
+  ],
+  "formula": "y′=−ky / y(0)=1",
+  "controls": [],
+  "missions": [],
+  "lesson": "6.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Runge–Kutta versus Euler's Method"
+  ]
+ },
+ {
+  "id": "advanced-dft-alias",
+  "title": "Discrete Fourier Modes and Aliasing",
+  "desc": "See cases where different frequencies cannot be distinguished from finitely many samples.",
+  "q": "If two waveforms agree at the sample points, are the continuous waveforms the same?",
+  "obs": [
+   "Samples of a real sine are displayed. k and k+N coincide, and for real signals there is an additional symmetry from negative frequencies. Displayed values are computed in floating point."
+  ],
+  "formula": "exp(2πi(k+N)j/N)=exp(2πikj/N)",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.103",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Discrete Fourier Modes and Aliasing"
+  ]
+ },
+ {
+  "id": "advanced-pascal-parity",
+  "title": "Pascal's Triangle and Its Parity Pattern",
+  "desc": "Look at the repeating structure that appears in binomial coefficients modulo 2.",
+  "q": "Why do small triangles repeat inside the large triangle?",
+  "obs": [
+   "Rows 0 through n are shown. The number of odd entries in the last row is 2 to the power popcount(n). The display is a finite Pascal's triangle."
+  ],
+  "formula": "C(n k)≡C(n−1 k−1)+C(n−1 k) (mod 2)",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Pascal's Triangle and Its Parity Pattern"
+  ]
+ },
+ {
+  "id": "advanced-chinese-remainder",
+  "title": "The Chinese Remainder Theorem",
+  "desc": "See how a pair of remainders modulo 3 and 5 determines a single remainder modulo 15.",
+  "q": "Can two different remainder pairs give the same remainder modulo 15?",
+  "obs": [
+   "There is exactly one solution with 0≤x<15, and all integer solutions are x+15k. For moduli that are not coprime, the conditions for existence and uniqueness change."
+  ],
+  "formula": "x≡a (mod 3) / x≡b (mod 5)",
+  "controls": [],
+  "missions": [],
+  "lesson": "7.105",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Chinese Remainder Theorem"
+  ]
+ },
+ {
+  "id": "advanced-dice-clt",
+  "title": "Sums of Dice and the Central Limit Theorem",
+  "desc": "Compare the exact distribution of a sum of independent fair dice with the normal approximation.",
+  "q": "The range of the sum widens, so why does the standardized shape stabilize?",
+  "obs": [
+   "The exact probability mass is computed by discrete convolution. The height of the normal curve is the density times a unit width of 1, without continuity correction. For finite n the two distributions are not the same."
+  ],
+  "formula": "E(S)=3.5n / Var(S)=35n/12",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.104",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Sums of Dice and the Central Limit Theorem"
+  ]
+ },
+ {
+  "id": "advanced-gambler-ruin",
+  "title": "Gambler's Ruin and Absorption Probabilities",
+  "desc": "See how a biased single-step probability changes the probability of reaching the target.",
+  "q": "If the probability of winning one round changes slightly, does the final probability of reaching the target change only slightly?",
+  "obs": [
+   "This is an independent unit-step walk that stops at 0 and N=10. For p=0.5 the separate formula Pᵢ=i/N is used. It is a probability model, not real gambling with money."
+  ],
+  "formula": "Pᵢ=(1−((1−p)/p)ⁱ)/(1−((1−p)/p)ᴺ)",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.105",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Gambler's Ruin and Absorption Probabilities"
+  ]
+ },
+ {
+  "id": "advanced-exponential-wait",
+  "title": "The Poisson Process and Waiting Times",
+  "desc": "Connect the rate of occurrence with the distribution of the waiting time until the first event.",
+  "q": "Does having already waited a long time change the distribution of the remaining wait?",
+  "obs": [
+   "We assume a Poisson process with a constant rate and independent increments. The graph is the probability density of the waiting time, and negative times are not allowed."
+  ],
+  "formula": "P(T>t)=e⁻ˡᵗ",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.106",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "The Poisson Process and Waiting Times"
+  ]
+ },
+ {
+  "id": "advanced-kl-divergence",
+  "title": "KL Divergence and Asymmetric Distance between Distributions",
+  "desc": "When comparing two Bernoulli distributions, see whether swapping their order changes the value.",
+  "q": "Is this value symmetric like an ordinary distance?",
+  "obs": [
+   "The unit is the bit. KL divergence is not symmetric, so it is not a metric. The control range is restricted to avoid infinite values caused by zero probabilities."
+  ],
+  "formula": "D(P∥Q)=p log₂(p/q)+(1−p)log₂((1−p)/(1−q))",
+  "controls": [],
+  "missions": [],
+  "lesson": "8.107",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "KL Divergence and Asymmetric Distance between Distributions"
+  ]
+ },
+ {
+  "id": "advanced-damped-oscillator",
+  "title": "Damped Oscillation and Critical Damping",
+  "desc": "See the boundary where motion changes from oscillation to non-oscillatory return as the damping ratio increases.",
+  "q": "Does stronger damping always return to the origin fastest?",
+  "obs": [
+   "This is the exact solution with x(0)=1 and x′(0)=0. The natural angular frequency is 1. γ=1 is critical damping; distinguish the non-oscillatory return in this setting from the general initial-value problem."
+  ],
+  "formula": "x″+2γx′+x=0",
+  "controls": [],
+  "missions": [],
+  "lesson": "9.105",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Damped Oscillation and Critical Damping"
+  ]
+ },
+ {
+  "id": "advanced-lotka-volterra",
+  "title": "Lotka–Volterra and Phase Orbits",
+  "desc": "Examine the interaction of two populations through their time evolution and the phase plane.",
+  "q": "Do the two populations reach their peaks at the same time?",
+  "obs": [
+   "This is a normalized, idealized population model. The fourth-order RK method uses a step of at most 0.01. The numerical error of the conserved quantity is also displayed. It is not a fitted model for predicting real ecosystems."
+  ],
+  "formula": "x′=x(1−y) / y′=y(x−1)",
+  "controls": [],
+  "missions": [],
+  "lesson": "9.106",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Advanced Mathematics",
+   "Gifted high school",
+   "Lotka–Volterra and Phase Orbits"
+  ]
+ }
+]

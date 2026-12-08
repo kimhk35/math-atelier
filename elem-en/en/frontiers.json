@@ -1,0 +1,95 @@
+[
+ {
+  "id": "alg-wave-sampling",
+  "title": "Sampling — When Different Waves Pass Through the Same Points",
+  "desc": "Sample a continuous wave at regular intervals and compare it with curves of other frequencies that pass through the same samples.",
+  "q": "If a 7 Hz wave is measured 8 times per second, which lower frequency becomes hard to distinguish from it?",
+  "obs": [
+   "The sample times are t=n/fₛ. The two curves take exactly the same values at these times.",
+   "To identify the original frequency f, the sampling frequency fₛ must be greater than 2f.",
+   "At the boundary fₛ=2f, depending on the phase, every sample may be 0."
+  ],
+  "formula": "fₐ = f − round(f/fₛ) fₛ",
+  "controls": [],
+  "missions": [],
+  "lesson": "III-3 Extension",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "sampling",
+   "aliasing",
+   "Nyquist",
+   "frequency"
+  ]
+ },
+ {
+  "id": "alg-wave-resonance",
+  "title": "Resonance — When Does It Oscillate the Most?",
+  "desc": "Adjust the driving frequency and damping ratio, and compare the steady-state amplitude and phase lag of forced oscillation.",
+  "q": "With damping, is the frequency of maximum displacement amplitude exactly equal to the natural frequency?",
+  "obs": [
+   "The frequency ratio r is the driving angular frequency divided by the natural angular frequency.",
+   "The exact maximum of the displacement amplitude occurs at r=√(1−2ζ²). This applies within the damping range of this lab.",
+   "The plot shows the steady state after the initial transient has died out, normalized by the force amplitude F₀ and the spring constant k."
+  ],
+  "formula": "M = 1 / √((1−r²)² + (2ζr)²)",
+  "controls": [],
+  "missions": [],
+  "lesson": "III-3 Extension",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "resonance",
+   "forced oscillation",
+   "damping",
+   "frequency response"
+  ]
+ },
+ {
+  "id": "alg-wave-doppler",
+  "title": "Doppler Effect — Why Is the Wavelength Shorter Ahead?",
+  "desc": "Follow the circular wavefronts emitted by a moving source and compare the wavelengths ahead and behind, and the frequencies heard by stationary observers.",
+  "q": "If the source moves at half the wave speed, by what factor is the frequency multiplied for the observer ahead?",
+  "obs": [
+   "The medium and the observers are at rest, and the source moves steadily to the right.",
+   "M is the ratio of the source speed to the wave speed, and it is less than 1.",
+   "Each wavefront spreads from the position where it was emitted. The displayed frequency is the steady value received before the source passes the observer."
+  ],
+  "formula": "f_front = f₀/(1−M) / f_back = f₀/(1+M)",
+  "controls": [],
+  "missions": [],
+  "lesson": "III-3 Extension",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "Doppler",
+   "wavefront",
+   "wavelength",
+   "relative motion"
+  ]
+ },
+ {
+  "id": "alg-wave-interference",
+  "title": "Two Point Sources — Interference Patterns and Path Difference",
+  "desc": "Change the source separation, wavelength and phase difference to create constructive and destructive patterns, and measure the path difference at an observation point.",
+  "q": "What happens at points equidistant from the two sources when the phase difference is changed to 180°?",
+  "obs": [
+   "The two sources are assumed to have the same frequency and the same amplitude. The model ignores attenuation with distance.",
+   "For waves of equal amplitude, the time-averaged intensity is divided by its maximum and shown on a scale from 0 to 1.",
+   "In the instantaneous displacement view, the colors change over time. In the average intensity view, the pattern is fixed."
+  ],
+  "formula": "I/I_max = cos²((2π(r₂−r₁)/λ + φ)/2)",
+  "controls": [],
+  "missions": [],
+  "lesson": "III-3 Extension",
+  "type": "Hands-on",
+  "time": "15 min",
+  "tags": [
+   "interference",
+   "path difference",
+   "point source",
+   "constructive",
+   "destructive"
+  ]
+ }
+]
