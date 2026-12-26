@@ -30,3 +30,5 @@ require('./integrate-adv-en.cjs');
 require('./integrate-contrast.cjs');
 
 require('./integrate-inquiry-news.cjs');
+
+require('./integrate-gallery.cjs');
