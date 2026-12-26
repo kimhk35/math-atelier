@@ -1,7 +1,7 @@
 'use strict';
 // This final build pass runs after the original source checks and language packs.
 const fs=require('node:fs'),path=require('node:path');
-const version='20261226-gallery';
+const version='20261226-gallery-2';
 const base=path.resolve('public');
 const load=name=>fs.readFileSync(path.join(base,name),'utf8');
 const write=(name,s)=>{
@@ -16,6 +16,12 @@ const replace=(s,a,b)=>{
  return s.replace(a,()=>b);
 };
 for(const f of ['studio.js','studio.css','solid.js'])write('gallery/'+f,fs.readFileSync('gallery/'+f,'utf8'));
+for(const dir of ['guide','guide-img']) {
+ for(const file of fs.readdirSync(path.join('gallery',dir))) {
+  if(!/\.(html|pdf|hwpx|jpg)$/.test(file))continue;
+  write(dir+'/'+file,fs.readFileSync(path.join('gallery',dir,file)));
+ }
+}
 const css=`<link rel="stylesheet" href="/gallery/studio.css?v=${version}">`;
 edit('index.html',s=>s.replace(/<meta property="og:description"[^>]+>/,'<meta property="og:description" content="초등 수학부터 고급수학까지 그림을 움직이며 예상한 결과를 확인하세요.">')
  .replace(/<script type="module" src="updates\/notice\.js[^>]+><\/script>/,'')
@@ -102,7 +108,7 @@ edit('lab-chunks/guide.js',s=>{
  };
  find('intro: "McKay Math Atelier는','    intro: "McKay Math Atelier는 초등학교 1학년부터 고급수학까지 그림을 직접 움직이며 배우는 수학 실험실입니다. 첫 화면에서 짧은 질문에 답해 보고 관련 실험으로 이동할 수 있습니다.",');
  find('수학실험실의 14개','      "초등과 중등 및 고등 과목에 종이접기와 고급수학과 특별관을 더한 25개 과정을 탐색할 수 있습니다.",');
- find('img: "guide-img/home.jpg"','    img: null,');
+ find('img: "guide-img/home.jpg"','    img: "guide-img/home.jpg", imgAlt: "첫 화면에서 정육면체의 단면을 움직이는 모습",');
  find('과정 고르기: 첫 화면','      "과정 둘러보기에서 학교급을 고르면 해당하는 과정만 보입니다. 과정 이름을 누르면 단원 목차가 열립니다.",');
  find('내 과정: 처음','      "몇 학년인가요에서 초등부터 고등까지 내 학년을 고르면 내 과정이 먼저 표시됩니다. 학년 바꾸기로 다시 고를 수 있습니다.",');
  find('이어서 하기: 검색창','      "최근에 연 실험은 이어서 하기에서 최대 네 개까지 다시 열 수 있습니다.",');
@@ -110,6 +116,13 @@ edit('lab-chunks/guide.js',s=>{
  lines.splice(lines.findIndex(l=>l.includes('id: "find"'))+3,0,
  '      "첫 화면의 그림을 좌우 화살표로 넘겨 보세요. 답을 고르면 그림과 풀이가 나타납니다. 그 아래 질문을 펼치면 한 걸음 더 탐구할 수 있습니다. 정육면체는 마우스나 손가락 또는 방향키로 돌릴 수 있습니다.",',
  '      "위쪽 메뉴에서 가 글자를 누르면 이 기기에서 사용할 글자 크기를 정할 수 있습니다.",');
+ find('intro: "실험을 찾는 방법은','    intro: "검색창에서 개념을 찾거나 학년별 과정에서 단원을 고르세요. 최근에 열어 본 실험은 이어서 하기에 모입니다.",');
+ find('휴대폰에서는 단원 목차가','    tips: ["휴대폰에서는 위쪽 단원 단추들을 옆으로 밀 수 있습니다. 아래에서 그림과 제목을 보고 실험을 고르세요."],');
+ find('화면 맨 아래 메뉴','      "화면 아래에서 처음과 과정과 탐구관으로 이동할 수 있습니다. 찾기와 학습지 단추도 이곳에 있습니다.",');
+ find('실험 화면에서는 그림이 위에','      "실험 그림 아래에서 측정값을 읽으세요. 조작 탭에서 값을 바꾸고 설명 탭에서 원리를 살펴보세요.",');
+ find('학년을 잘못 골랐어요','      ["학년을 잘못 골랐어요.", "첫 화면의 내 과정에서 학년 바꾸기를 누르세요. 모든 과정을 선택한 경우 학년 고르기를 눌러 다시 선택할 수 있습니다."],');
+ find('밤에 눈이 부셔요','      ["밤에 눈이 부셔요.", "위쪽의 달 모양 단추를 눌러 어두운 화면으로 바꿀 수 있습니다. 휴대폰에서는 오른쪽 위 메뉴를 먼저 여세요."],');
+ find('즐겨찾기와 학습지가 사라졌어요','      ["즐겨찾기와 학습지가 사라졌어요.", "처음 저장한 기기와 브라우저인지 확인하세요. 사이트 데이터를 지우거나 시크릿 창을 닫으면 기록을 잃을 수 있습니다."],');
  return lines.join('\n');
 });
 edit('updates/index.html',s=>s

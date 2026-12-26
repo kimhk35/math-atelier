@@ -170,10 +170,10 @@ function viewer(ko,lab,signal){
  function load(){
   a=all[pos];
   const cube=a.id==='slice';
-  host.innerHTML=`<div class="ma-strip"><span class="ma-count">${String(pos+1).padStart(2,'0')} / 08</span><b>${a.title}</b><button type="button" data-step="-1" aria-label="${t('이전 그림','Previous diagram')}">‹</button><button type="button" data-step="1" aria-label="${t('다음 그림','Next diagram')}">›</button></div>
+  host.innerHTML=`<div class="ma-strip"><span class="ma-count">${String(pos+1).padStart(2,'0')} / 08</span><b>${a.title}</b><button type="button" data-reset aria-label="${t('그림과 답 초기화','Reset diagram and answer')}" title="${t('그림과 답 초기화','Reset diagram and answer')}">↺</button><button type="button" data-step="-1" aria-label="${t('이전 그림','Previous diagram')}">‹</button><button type="button" data-step="1" aria-label="${t('다음 그림','Next diagram')}">›</button></div>
     <div class="ma-frame"><div data-drawing ${cube?`tabindex="0" aria-label="${t('끌거나 방향키로 정육면체 회전','Drag or use arrow keys to rotate')}"`:''}></div>
     ${cube?`<button type="button" data-front>${t('단면을 정면에서','Face section')}</button>`:''}
-    <button type="button" data-reset aria-label="${t('처음 그림으로','Reset diagram')}" title="${t('처음 그림으로','Reset diagram')}">↺</button></div>
+   </div>
     <div class="ma-controls"><label><span>${a.control} <output data-amount></output></span><input data-slider type="range" min="${a.min}" max="${a.max}" step="${a.step}" aria-label="${a.control}"></label><strong data-caption aria-live="polite"></strong></div>`;
   initial();
   const canvas=get('drawing');

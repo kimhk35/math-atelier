@@ -51,7 +51,7 @@ body.at .ma-home .ma-pop button{font-size:15px;color:#c5e1eb;padding:0;min-heigh
 .ma-data b{color:#fff;font:600 clamp(20px,2vw,27px) 'IBM Plex Mono',monospace;letter-spacing:-.04em}
 [data-viewer]{isolation:isolate;min-width:0;position:relative;padding:12px 22px 8px;border-radius:22px;background:linear-gradient(125deg,#4e8ca415 0%,#081f3380 80%);border:1px solid #a4d9e944;box-shadow:inset 0 1px #d4fbff10,0 18px 32px -28px #010d1d94}
 .ma-strip{display:flex;gap:7px;align-items:center}
-.ma-strip b{flex:1;font-size:var(--sv-text);color:#fff}
+.ma-strip button{flex-shrink:0}.ma-strip b{flex:1;word-break:keep-all;line-height:1.35;font-size:var(--sv-text);color:#fff}
 .ma-count{font-size:12px;color:#ffdc9b;letter-spacing:.04em;margin-right:6px}
 body.at [data-viewer] [data-step],body.at [data-viewer] [data-reset]{font:400 30px/1 system-ui;display:grid;place-content:center;padding:0 0 4px;border:1px solid #bbefff50;background:#e8ffff08;width:40px;height:40px;border-radius:50%;transition:background .2s}
 body.at [data-viewer] [data-step]:hover,body.at [data-viewer] [data-reset]:hover,body.at [data-viewer] [data-front]:hover{background:#ceeaff24}
@@ -60,8 +60,8 @@ body.at [data-viewer] [data-step]:hover,body.at [data-viewer] [data-reset]:hover
 [data-drawing][tabindex]{cursor:grab;touch-action:none}
 [data-drawing]:active{cursor:grabbing}
 [data-drawing] svg{display:block;width:100%;max-height:320px;overflow:visible;user-select:none;pointer-events:none}
-body.at [data-viewer] [data-reset],body.at [data-viewer] [data-front]{position:absolute;bottom:6px;color:#daf4ff;border:1px solid #bbefff40;background:#102d3d66;min-height:36px}
-body.at [data-viewer] [data-reset]{right:0;font-size:20px;width:36px;height:36px;padding:0}
+body.at [data-viewer] [data-front]{position:absolute;bottom:6px;color:#daf4ff;border:1px solid #bbefff40;background:#102d3d66;min-height:36px}
+body.at [data-viewer] [data-reset]{font-size:20px;padding:0;color:#d5f2f4;margin-right:5px}
 body.at [data-viewer] [data-front]{left:0;border-radius:9px;padding:6px 10px;font-size:14px}
 .ma-controls{border-top:1px solid #b4deeb33;padding-top:12px;margin-top:8px;display:flex;align-items:center;gap:21px}
 .ma-controls label{display:flex;flex:1;min-width:0;gap:14px;align-items:center}
@@ -276,3 +276,6 @@ body.at .stage-panel #stage canvas.ma-solid{background:transparent;filter:drop-s
 .ma-extend{margin-top:10px;border-top:1px solid var(--ma-border)}
 .ma-extend summary{cursor:pointer;font-weight:600;font-size:var(--sv-small);padding:10px 0 2px}
 body.at [data-quiz] .ma-extend p{margin:4px 0 6px;color:var(--at-ink)}
+
+@media(max-width:465px){.ma-strip .ma-count{display:none}}
+@media(max-width:365px){body.at .ma-strip [data-reset]{margin:0}.ma-strip{gap:4px}.ma-strip b{font-size:14px}}
