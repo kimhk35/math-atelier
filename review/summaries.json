@@ -14,5 +14,9 @@
  "par-friendship": [
   "친구 명단을 모두 합치면 친구가 많은 사람이 여러 번 등장합니다. 한 사람을 한 번씩 셌을 때와 명단에 등장할 때마다 셌을 때의 평균 친구 수를 비교해 보세요. 모든 사람의 친구 수가 같다면 두 평균도 같습니다.",
   "Compare means over people and friend-list entries."
+ ],
+ "lab-random-walk": [
+  "매번 같은 확률로 한 칸씩 움직입니다. 출발점까지의 거리를 D라고 할 때 평균 거리와 거리의 제곱평균제곱근을 비교해 보세요. 점선은 n걸음 뒤의 이론값 √n입니다.",
+  "Compare mean distance and root mean square distance to the theoretical RMS value √n."
  ]
 }

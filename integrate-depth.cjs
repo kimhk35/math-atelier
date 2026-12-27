@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'public');
-const R='20261227-depth-1',read=f=>fs.readFileSync(path.join(root,f),'utf8'),write=(f,t)=>fs.writeFileSync(path.join(root,f),t);
+const R='20261227-depth-2',read=f=>fs.readFileSync(path.join(root,f),'utf8'),write=(f,t)=>fs.writeFileSync(path.join(root,f),t);
 fs.cpSync(path.join(__dirname,'review'),path.join(root,'review'),{recursive:true});
 function patch(f,...edits){
  let s=read(f);
@@ -12,8 +12,8 @@ function patch(f,...edits){
 }
 const mod=(name,...edits)=>patch(`lab-chunks/${name}.js`,...edits);
 const imp=names=>[/^/,names.map(([n,f])=>`import {${n}} from "../review/${f}.js";\n`).join('')];
-mod('hs-lazy',imp([['revise','revisions'],['enhance','details']]),['full.set(sp.id, sp);','revise(sp.id,sp.predict); enhance(sp,META.find(l=>l.id===sp.id)); full.set(sp.id, sp);']);
-mod('en-labs',imp([['translateReview','revisions']]),[/^/,'import {LABS as elementaryLabs} from "./elementary.js";\n'],['...Object.values(P));','...Object.values(P));\ntranslateReview(EN,elementaryLabs);']);
+mod('hs-lazy',imp([['applyPrompt','opening'],['revise','revisions'],['enhance','details']]),['full.set(sp.id, sp);','applyPrompt(sp);revise(sp.id,sp.predict); enhance(sp,META.find(l=>l.id===sp.id)); full.set(sp.id, sp);']);
+mod('en-labs',imp([['translatedPrompts','opening'],['translateReview','revisions']]),[/^/,'import {LABS as elementaryLabs} from "./elementary.js";\n'],['...Object.values(P));','...Object.values(P));\ntranslateReview(EN,elementaryLabs);translatedPrompts(EN);']);
 mod('answer-input',["if(!s||s.length>256)",String.raw`if(!s||s.length>256||/\d\s+\d|\.\d*\./.test(s))`]);
 const grade=['accepted,output,missing,clearOld','grade'];
 const shared=[
@@ -57,14 +57,15 @@ mod('hs-meta', [/export const META = (\[.*\]);/,(_,txt)=>{
  for(const item of data)if(intro[item.id]){item.desc=intro[item.id][0];item.en.desc=intro[item.id][1]}
  return `export const META = ${JSON.stringify(data)};`;
 }]);
-mod('elementary',imp([['startExplorations,boxControls','blocks']]),
+mod('elementary',imp([['applyPrompt','opening'],['startExplorations,boxControls','blocks']]),
  [/for\(const l of LABS\)if\(l\.extended&&l\.targets.*\n/,''],
- ['export function measure(id,raw)','startExplorations(LABS,clean);\nexport function measure(id,raw)'],
+ ['export function measure(id,raw)','LABS.forEach(applyPrompt);startExplorations(LABS,clean);\nexport function measure(id,raw)'],
  [' ctx.stage.before(toolbar);',` ctx.stage.before(toolbar);
  const blocks=boxControls(lab,toolbar,ctx.stage,abort.signal,draw);`],
  ['const raw=scene(id,state),info=', 'const raw=blocks?.(state)||scene(id,state),info='],
  ["download(scene(id,s),'image/svg+xml'","download(blocks?.(s)||scene(id,s),'image/svg+xml'"]);
 const files=fs.readdirSync(path.join(root,'review')).filter(x=>x.endsWith('.js')).map(x=>'/review/'+x);
+patch('atelier.js',[/^/,'import {applyPrompt} from "./review/opening.js";\n'],['circleWaves.links.unshift','g.forEach(applyPrompt);\ncircleWaves.links.unshift']);
 patch('index.html',['atelier.js?v=20261227-lens-1','atelier.js?v='+R]);
 patch('sw.js',['const VERSION = "20261227-lens-1"',`const VERSION = "${R}"`],['atelier.js?v=20261227-lens-1','atelier.js?v='+R],['const CORE = [','const CORE = ['+files.map(x=>JSON.stringify(x)).join(',')+',']);
 console.log('Published review modules',files);

@@ -53,6 +53,19 @@ function survey(sp){
 }
 function enhance(sp,meta){
  switch(sp.id){
+   case 'alg-geo-seq':sp.formula='aₙ = arⁿ⁻¹    r ≠ 1 → Sₙ = a(rⁿ − 1)/(r − 1)    r = 1 → Sₙ = na';return;
+   case 'job-rate-table':sp.formula='기본 요금 + 추가 요금 × max(0, ⌈(주차 시간 − 기본 시간) ÷ 추가 단위⌉)';return;
+   case 'his-sir':sp.obs[0]='이 모형에서 I가 양수일 때 R₀ × S > 1이면 I가 증가합니다.';return;
+   case 'lab-random-walk':{
+     sp.formula='E[D²] = n    √E[D²] = √n';
+     sp.obs=['한 걸음마다 각 방향의 확률이 같아서 위치의 기댓값은 출발점입니다.','거리를 각각 제곱하고 평균을 구한 다음 제곱근을 씌워 보세요. 거리를 그대로 평균한 값과 같을까요?','점선은 거리 D의 이론값 √E[D²]를 나타냅니다. 실험 결과는 실행할 때마다 달라질 수 있습니다.'];
+     sp.metrics=s=>{
+       const ds=s.walks.map(w=>{const [x,y]=w.at(-1);return s.dim===1?Math.abs(x):Math.hypot(x,y)});
+       const mean=fn=>ds.length?ds.reduce((t,d)=>t+fn(d),0)/ds.length:0;
+       return [['걸음 수 n',String(s.steps)],['평균 거리',fmt(mean(x=>x),2)],['실험 제곱평균제곱근',fmt(Math.sqrt(mean(x=>x*x)),2)],['이론값 √n',fmt(Math.sqrt(s.steps),2),'key']];
+     };
+     break;
+   }
    case 'm3-variance':{
      const base=sp.st;
      sp.params[0].options.push(['c','다 모둠']);
