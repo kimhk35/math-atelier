@@ -34,3 +34,5 @@ require('./integrate-inquiry-news.cjs');
 require('./integrate-gallery.cjs');
 
 require('./integrate-lens.cjs');
+
+require('./integrate-depth.cjs');
