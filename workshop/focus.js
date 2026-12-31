@@ -21,7 +21,7 @@ function launch(root,ko,id,query,signal){
   <div class="wk-values" aria-live="polite"></div></article>
   <div class="wk-rail">
    <section class="wk-adjust">
-    <div class="wk-between"><label for="wk-slider">${inputLabel}</label><div class="wk-step">${btn('minus',t('한 단계 줄이기','Decrease'),'minus','')}<input type="number" inputmode="${scaled(id)?'decimal':'numeric'}" data-n aria-label="${inputLabel}" min="${scaled(id)?a.min/10:a.min}" max="${scaled(id)?a.max/10:a.max}" step="${scaled(id)?a.step/10:a.step}">${btn('add',t('한 단계 늘리기','Increase'),'add','')}</div></div>
+    <div class="wk-between"><label for="wk-slider">${inputLabel}</label><div class="wk-step">${btn('minus',t('한 단계 줄이기','Decrease'),'minus','')}<input type="number" inputmode="${(scaled(id)||id==='sphere')?'decimal':'numeric'}" data-n aria-label="${inputLabel}" min="${scaled(id)?a.min/10:a.min}" max="${scaled(id)?a.max/10:a.max}" step="${scaled(id)?a.step/10:a.step}">${btn('add',t('한 단계 늘리기','Increase'),'add','')}</div></div>
     <input type="range" id="wk-slider" min="${a.min}" max="${a.max}" step="${a.step}" value="${s.v}">
     <div class="wk-limits"><span>${number(id,a.min)}</span>${isPi?btn('scale',t('슬라이더 범위 바꾸기','Switch slider range')):''}<span data-high>${number(id,a.max)}</span></div>
     <div class="wk-presets">${presets[id].map(v=>btn('v'+v,number(id,v))).join('')}</div>
@@ -42,7 +42,7 @@ function launch(root,ko,id,query,signal){
  let records=[],fullRange=s.v>96;
  try{
    const rows=JSON.parse(sessionStorage.getItem(key)||'[]');
-   if(Array.isArray(rows))records=[...new Set(rows.filter(v=>Number.isSafeInteger(v)&&v>=a.min&&v<=a.max&&(v-a.min)%a.step===0))];
+   if(Array.isArray(rows))records=[...new Set(rows.filter(v=>Number.isFinite(v)&&v>=a.min&&v<=a.max&&Math.abs(v/a.step-Math.round(v/a.step))<1e-7))];
  }catch{}
  const bars=$('.wk-intervals');
  bars.onchange=e=>{bars.dataset.start=e.target.value;intervals(bars,records,s.v,ko);bars.querySelector('select')?.focus({preventScroll:true})};
@@ -87,7 +87,7 @@ function launch(root,ko,id,query,signal){
  }
  function set(v){
   if(!Number.isFinite(v)){draw();return}
-  s.v=Math.max(a.min,Math.min(a.max,Math.round(v/a.step)*a.step));draw()
+  s.v=Math.max(a.min,Math.min(a.max,Number((Math.round(v/a.step)*a.step).toFixed(4))));draw()
  }
  function adjust(v){runStop();set(v)}
  function restore(){quiz($('[data-wk-quiz]'),a,ko,adjust)}

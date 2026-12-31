@@ -1,5 +1,6 @@
+import {controls,operate} from './bench.js';
 import {landing} from './catalog.js';
-import {icon,button,options,number,init,spatial,place,picture,quiz,pointer} from './model.js';
+import {button,options,number,init,spatial,place,picture,quiz} from './model.js';
 import {graphic} from './diagrams.js';
 import {launch} from './focus.js';
 import {layout} from './laboratory.js';
@@ -30,10 +31,7 @@ function home(el,ctx){
    <div class="wk-live-head"><span class="wk-idx"></span><h2></h2>
     ${button('reset',t('초기화','Reset'),'reset','')}${button('prev',t('이전 그림','Previous'),'prev','')}${button('next',t('다음 그림','Next'),'next','')}</div>
    <div class="wk-plot" data-wk-drawing tabindex="0" role="img"></div>
-   <div class="wk-below">
-    <label><span><span data-control></span> <output data-amount></output></span><input data-slider type="range"></label>
-    <a data-open class="wk-primary">${t('직접 실험하기','Start lab')}${icon('arrow')}</a>
-   </div>
+   ${controls(ko)}
   </article>
  </div></div>
  <div class="wk-overview">
@@ -45,7 +43,7 @@ function home(el,ctx){
  const q=x=>header.querySelector(x),frame=q('.wk-plot'),slider=q('[data-slider]'),open=q('[data-open]'),track=q('.wk-track'),cards=Array.from(track.children);
  const move=dir=>track.scrollBy({left:dir*Math.max(144,track.clientWidth*.76),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  const lookup=(key,fn)=>q(`[data-wk="${key}"]`).onclick=fn;
- let inner,raf=0;
+ let inner,bench,raf=0;
  const pad=n=>String(n).padStart(2,'0');
  const sync=(fast=false)=>{
    const str=number(a.id,s.v);
@@ -53,6 +51,7 @@ function home(el,ctx){
    q('[data-amount]').textContent=str;
    open.href=place(a.id,s.v,true);
    open.title=t('지금 값으로 ','Use current setting for ')+a.title;
+   bench.refresh();
    picture(frame,a,s,ko,fast)
  };
  function update(fast=false){
@@ -60,11 +59,11 @@ function home(el,ctx){
   if(fast){if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync(true)})}
   else{cancelAnimationFrame(raf);raf=0;sync()}
   const hash=place(a.id,s.v,false);
-  if(!signal.aborted&&location.hash!==hash)history.replaceState(history.state,'',hash);
+  if(!fast&&!signal.aborted&&location.hash!==hash)history.replaceState(history.state,'',hash);
   open.href=place(a.id,s.v,true)
  }
  const restore=()=>{
-   quiz(q('[data-wk-quiz]'),a,ko,x=>{s.v=x;if(a.id==='sphere'){s.pitch=Math.PI/2;s.roll=0}if(a.id==='slice'){s.pitch=Math.asin(1/Math.sqrt(3));s.yaw=Math.PI/4}update()})
+   quiz(q('[data-wk-quiz]'),a,ko,x=>{bench.reveal(x);toFront()})
  };
  const toFront=()=>{
    const offset=q('.wk-live').getBoundingClientRect();
@@ -77,11 +76,7 @@ function home(el,ctx){
   q('.wk-idx').textContent=pad(i+1)+' / '+pad(all.length);
   q('.wk-live h2').textContent=a.title;
   q('[data-control]').textContent=a.control;
-  slider.min=a.min;slider.max=a.id==='bounds'?Math.max(96,s.v):a.max;slider.step=a.step;
-  slider.setAttribute('aria-label',a.control);
-  slider.oninput=()=>{s.v=+slider.value;update(true)};
-  slider.onchange=()=>update();
-  pointer(frame,a,s,(fast)=>{if(s.v>+slider.max)slider.max=s.v;update(fast)},()=>{},inner.signal);
+  bench=operate(q('.wk-live'),a,s,ko,update,inner.signal);
   cards.forEach((c,k)=>c.setAttribute('aria-pressed',String(i===k)));
   const c=cards[i];track.scrollLeft=Math.max(0,c.offsetLeft-(track.clientWidth-c.clientWidth)/2);
   if(first)sync();else update();
@@ -90,7 +85,7 @@ function home(el,ctx){
  signal.addEventListener('abort',()=>{inner?.abort();cancelAnimationFrame(raf)},{once:true});
  lookup('reset',()=>show(i));lookup('prev',()=>show(i-1));lookup('next',()=>show(i+1));
  lookup('left',()=>move(-1));lookup('right',()=>move(1));
- cards.forEach((b,k)=>b.onclick=()=>{show(k);toFront();open.focus({preventScroll:true})});
+ cards.forEach((b,k)=>b.onclick=()=>{show(k);toFront();frame.focus({preventScroll:true})});
  track.onscroll=()=>{q('[data-wk=left]').disabled=track.scrollLeft<1;q('[data-wk=right]').disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1};
  const resize=new ResizeObserver(()=>track.onscroll());resize.observe(track);
  signal.addEventListener('abort',()=>resize.disconnect(),{once:true});

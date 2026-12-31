@@ -23,10 +23,10 @@ const targets={
 };
 const scaled=id=>['slice','shear','slope'].includes(id);
 const number=(id,v)=>scaled(id)?(v/10).toFixed(1):String(v)+(id==='waves'?'°':'');
-const options=ko=>activities(ko).map(a=>a.id==='bounds'?{...a,min:3,max:3072,start:4}:a);
+const options=ko=>activities(ko).map(a=>a.id==='bounds'?{...a,min:3,max:3072,start:4}:a.id==='sphere'?{...a,step:.1}:a);
 function init(a,v){
  const ang=a.id==='sphere';
- return {id:a.id,v:v==null||!Number.isFinite(+v)?a.start:Math.min(a.max,Math.max(a.min,Math.round(+v/a.step)*a.step)),yaw:ang?.36:-.38,pitch:ang?.49:.47,roll:ang?.23:0,angle:0,open:true,layer:'both',zoom:false,guides:true}
+ return {id:a.id,v:v==null||!Number.isFinite(+v)?a.start:Math.min(a.max,Math.max(a.min,fmt(Math.round(+v/a.step)*a.step,4))),yaw:ang?.36:-.38,pitch:ang?.49:.47,roll:ang?.23:0,angle:0,open:true,layer:'both',zoom:false,guides:true}
 }
 const spatial=id=>id==='sphere'||id==='slice';
 const place=(id,v,full)=>`#/${full?'studio/'+id+'?':'dashboard?idea='+id+'&'}n=${v}`;
@@ -56,7 +56,7 @@ function quiz(el,a,ko,reveal){
 function pointer(frame,a,s,update,stop,signal){
  let drag=null;
  const limit=(x,l,u)=>Math.max(l,Math.min(x,u));
- const step=(v)=>limit(Math.round(v/a.step)*a.step,a.min,a.max);
+ const step=(v)=>limit(fmt(Math.round(v/a.step)*a.step,4),a.min,a.max);
  function move(e){
    if(!drag||drag.p!==e.pointerId)return;
    const x=e.clientX-drag.x,y=e.clientY-drag.y;

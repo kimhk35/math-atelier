@@ -28,7 +28,7 @@ function values(id,n,ko){
   const a=Math.PI/n,lo=n*Math.sin(a),hi=n*Math.tan(a);
   return [[t('내접','Inscribed'),lo.toFixed(7)], [t('외접','Circumscribed'),hi.toFixed(7)], [t('차이','Gap'),(hi-lo).toFixed(7)]]
  }
- case 'sphere':return [[t('단면 반지름','Radius'),fmt(Math.sqrt(25-n*n))],[t('단면 넓이','Area'),(25-n*n)?(25-n*n)+'π':0],[t('대원과의 넓이 비','Area ratio'),4*(25-n*n)+'%']];
+ case 'sphere':return [[t('단면 반지름','Radius'),fmt(Math.sqrt(25-n*n))],[t('단면 넓이','Area'),(25-n*n)?fmt(25-n*n,2)+'π':0],[t('대원과의 넓이 비','Area ratio'),fmt(4*(25-n*n),2)+'%']];
  case 'squares':return [['a²',n*n],['b²',16],['c²',n*n+16]];
  case 'slice':{
   const pts=cutAt(v),o=[v/3,v/3,v/3];let S=0;
@@ -157,6 +157,11 @@ function chart(id,s,fill,t,uid){
     let a=i%6,b=Math.floor(i/6),x=98+a*50,y=79+b*50,hit=a+b+2===n;
     return rect(x-22,y-22,44,44,hit?fill('gold'):'#d7e6fd',8)+text(x,y+7,a+b+2,hit?'#542906':'#476184',19)
    });
+   if(s.pair){
+    const [a,b]=s.pair;
+    g+=`<rect x="${76+(a-1)*50}" y="${57+(b-1)*50}" width="44" height="44" rx="8" fill="none" stroke="${ink}" stroke-width="3.5"/>`;
+    g+=text(519,35,a+' + '+b+' = '+n,gold,24);
+   }
    g+=text(519,74,t('경우의 수','Outcomes'),muted,18)+text(519,127,count+' / 36',blue,36)+seq(11,i=>{const k=6-Math.abs(i-5);return rect(403+21*i,298-19*k,16,19*k,i+2===n?fill('gold'):fill('blue'),4)})+text(410,324,'2')+text(516,324,'7')+text(621,324,'12');
  }else if(id==='waves'){
    const a=n*Math.PI/180,pt=[154+111*Math.cos(a),187-111*Math.sin(a)],q=[304+n/360*306,pt[1]];

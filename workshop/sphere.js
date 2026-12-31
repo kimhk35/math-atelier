@@ -2,12 +2,24 @@
 // Render the pieces independently so the circular faces remain true at any viewing angle.
 const tau=2*Math.PI;
 const clamp=x=>Math.max(0,Math.min(1,x));
+// A rotating sphere needs fresh lighting. A moving cutting plane can reuse it.
+// Each visible canvas owns at most two buffers for drag and resting resolution.
+const materials=new WeakMap();
 function shade(ctx,scale,r,k,pitch,yaw,gap){
- const s=Math.round(r*scale),a=document.createElement('canvas');
- a.width=a.height=2*s+2;
- const g=a.getContext('2d'),pixels=g.createImageData(a.width,a.height),u=pixels.data;
+ const s=Math.round(r*scale),slot=scale<1.5?0:1;
+ const cache=materials.get(ctx.canvas)||[];
+ if(!cache[slot]||cache[slot].s!==s){
+  const a=document.createElement('canvas');
+  a.width=a.height=2*s+2;
+  const g=a.getContext('2d'),pixels=g.createImageData(a.width,a.height);
+  cache[slot]={a,g,pixels,s,skin:new Uint8ClampedArray(pixels.data.length)};
+  materials.set(ctx.canvas,cache)
+ }
+ const buf=cache[slot],{a,g,pixels,skin}=buf,u=pixels.data;
+ const reuse=buf.pitch===pitch&&buf.yaw===yaw;
+ buf.pitch=pitch;buf.yaw=yaw;
  const sn=Math.sin(pitch),cs=Math.cos(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
- const radius=Math.sqrt(1-k*k),rimColor=[181,237,255];
+ const radius=Math.sqrt(1-k*k);
  const mix=(a,b,t)=>a+(b-a)*t;
  for(const north of (sn>=0?[false,true]:[true,false])){
   if(north?k===1:k===-1)continue;
@@ -20,6 +32,9 @@ function shade(ctx,scale,r,k,pitch,yaw,gap){
     const x=(i-s-.5)/s,z=Math.sqrt(Math.max(0,lim-x*x)),h=-cs*y+sn*z;
     let R,G,B;
     if(north?h>=k:h<=k){
+      if(reuse){
+       R=skin[m];G=skin[m+1];B=skin[m+2]
+      }else{
       const spot=Math.max(0,-.33*x-.74*y+.59*z);
       const edge=1-z,shine=spot**24,side=Math.max(0,.86*x-.47*y+.21*z)**14;
       const val=clamp(.19+.28*z-.35*x-.36*y);
@@ -36,8 +51,10 @@ function shade(ctx,scale,r,k,pitch,yaw,gap){
       const width=(.28+.28*edge)/r;
       const wire=clamp(.5+(width-Math.min(long,mer))*s*.85);
       const spec=.42*Math.max(0,.77*z-.42*x-.49*y)**110;
-      const t=clamp(glint+wire*.46+spec+(Math.abs(h-k)<.006?.38:0));
-      R=mix(R,239,t);G=mix(G,254,t);B=mix(B,255,t);
+      const t=clamp(glint+wire*.46+spec);
+      skin[m]=R=mix(R,239,t);skin[m+1]=G=mix(G,254,t);skin[m+2]=B=mix(B,255,t);
+      }
+      if(Math.abs(h-k)<.006){R=mix(R,239,.38);G=mix(G,254,.38);B=mix(B,255,.38)}
     }else{
       if(Math.abs(sn)<1e-5||Math.abs(k+cs*y)>Math.abs(sn)*z)continue;
       const d=(y+cs*k)/sn,dist=Math.hypot(x,d);
@@ -60,11 +77,11 @@ function shade(ctx,scale,r,k,pitch,yaw,gap){
 }
 function sphere(canvas,model,fast,ko){
  const {v,pitch,yaw,open,roll}=model;
- const scale=fast?1.06:Math.min(3,Math.max(1.8,canvas.clientWidth/660*(window.devicePixelRatio||1)*1.28));
+ const scale=fast?1.2:Math.min(3,Math.max(1.8,canvas.clientWidth/660*(window.devicePixelRatio||1)*1.28));
  canvas.width=660*scale;canvas.height=380*scale;
  const c=canvas.getContext('2d');c.scale(scale,scale);
  const k=v/5,r=140,rad=r*Math.sqrt(1-k*k),s=Math.sin(pitch),b=Math.cos(pitch);
- const gap=open&&Math.abs(k)<1?35:0,cx=296,cy=188;
+ const gap=open?Math.min(35,rad*.56):0,cx=296,cy=188;
  const ink='#1b3359',soft='#506382',blue='#184cc5';
  function ellipse(x,y,w,h,col,fill=false,line=1){
   c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.lineWidth=line;
@@ -111,10 +128,29 @@ function sphere(canvas,model,fast,ko){
  const R=rad*56/r;ellipse(557,h,Math.max(2,R),Math.max(2,R),'#ffb647',true);ellipse(557,h,Math.max(2,R),Math.max(2,R),'#b75b11');
  line([[557,h],[557+R,h]],'#66350e',1.6);ellipse(557,h,3,3,'#fff',true);
  text(503,33,ko?'단면의 넓이 비':'Area ratio',17,soft);
- c.textAlign='center';text(557,199,Math.round((1-k*k)*100)+'%',26,blue,800);c.textAlign='left';
+ c.textAlign='center';text(557,199,Number(((1-k*k)*100).toFixed(2))+'%',26,blue,800);c.textAlign='left';
  text(495,251,'R = 5',19,soft);text(495,282,'r '+(Number.isInteger(Math.sqrt(25-v*v))?'= ':'≈ ')+Number(Math.sqrt(25-v*v).toFixed(3)),22,ink,750);
- const start=world(-rad,y);
- line([start,[101,276],[36,276]],blue,1.1);ellipse(...start,4,4,'#fff',true);ellipse(...start,4,4,blue);
- text(32,265,'d = '+v,20,blue);
+ const area=Number((25-v*v).toFixed(2));
+ text(495,316,'A = '+(area?area+'π':'0'),21,blue,750);
+ if(model.live){
+  // The left-hand ruler always stays upright even as the pupil rotates the body.
+  const x=60,Y=190-27*v;
+  c.save();c.textAlign='center';
+  line([[x,55],[x,325]],'#aac2ed',5);
+  line([[x,190],[x,Y]],'#295cf1',5);
+  for(let i=-5;i<=5;i++){
+   const y=190-i*27;
+   line([[x-8,y],[x+8,y]],i===0?blue:'#90a9d0',i===0?2:1.3);
+   if(i===0||Math.abs(i)===5)text(x-30,y+6,i===5?'+5':String(i),18,ink,680)
+  }
+  c.fillStyle='#174be3';c.shadowColor='#16419a59';c.shadowBlur=9*scale;c.shadowOffsetY=2*scale;
+  c.beginPath();c.roundRect(x-21,Y-13,42,26,12);c.fill();c.shadowBlur=0;c.shadowOffsetY=0;
+  for(const dy of [-3,3])line([[x-10,Y+dy],[x+10,Y+dy]],'#fff',2.5);
+  text(61,28,'d = '+v,21,blue,780);c.restore();
+ }else{
+  const start=world(-rad,y);
+  line([start,[101,276],[36,276]],blue,1.1);ellipse(...start,4,4,'#fff',true);ellipse(...start,4,4,blue);
+  text(32,265,'d = '+v,20,blue);
+ }
 }
 export {sphere};
