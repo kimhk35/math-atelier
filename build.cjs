@@ -36,3 +36,5 @@ require('./integrate-gallery.cjs');
 require('./integrate-lens.cjs');
 
 require('./integrate-depth.cjs');
+
+require('./integrate-workshop.cjs');
