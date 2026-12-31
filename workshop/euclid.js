@@ -108,7 +108,7 @@ window.AtelierCompass=(()=>{
     <path data-ticks stroke="#fff8e6" stroke-width="3"/>
     <g data-c><circle r="15" stroke="#fff4d0" opacity=".45"/><circle r="5.3" fill="#ffe997" stroke="#fff" stroke-width="2"/><text y="-17">C</text></g>
     <g data-pivot><circle r="5.5" fill="#aaffd9" stroke="#fff" stroke-width="2"/><text x="-15" y="29">A</text></g>
-    <g data-end><circle r="5.5" fill="#ffda94" stroke="#fff" stroke-width="2"/><text x="15" y="29">B</text></g>
+    <g data-end><circle r="15" stroke="#ffdf9e" stroke-width="1.7" stroke-dasharray="3 4"/><circle r="7" fill="#ffda94" stroke="#fff" stroke-width="2"/><text x="16" y="31">B</text></g>
     <g data-tool>
      <path data-span stroke="#fff7de" stroke-width="1.7" stroke-dasharray="4 6" opacity=".7"/>
      <use href="#ec-arms" x="2" y="5" stroke="#02251f" stroke-opacity=".45" stroke-width="10"/>
@@ -118,14 +118,34 @@ window.AtelierCompass=(()=>{
      <g data-hinge><rect x="-4" y="-19" width="8" height="18" rx="3" fill="#ddb16e"/><circle r="10" fill="url(#ec-bolt)" stroke="#88572c" stroke-width="1.5"/><path d="M-3 -2L3 2" stroke="#8b613c" stroke-width="2"/></g>
     </g>
     <g data-pen><circle r="11" stroke="#fff5c6" stroke-width="1.6" fill="#ffb943" fill-opacity=".37"/><circle r="4" fill="white"/></g>
+    <circle data-grip r="36" fill="transparent" pointer-events="all"/>
    </g></svg>`;
    const get=name=>$(host,'[data-'+name+']'),at=(n,x,y)=>attr(get(n),{transform:`translate(${x} ${y})`});
    const tabText=['두 점 A와 B를 선분으로 잇습니다.','A에 컴퍼스를 놓고 B를 지나는 원을 그립니다.','같은 간격으로 B에서 A를 지나는 원을 그립니다.','두 원이 만나는 위쪽 점을 C로 정합니다.','AC와 BC는 모두 AB와 길이가 같습니다.'];
-   let last=-1;
-   const A=200,B=320,Y=162,R=B-A,C=(A+B)/2,H=Y-Math.sqrt(3)*R/2;
-   at('pivot',A,Y);at('end',B,Y);at('c',C,H);
-   attr(get('face'),{d:`M${A} ${Y}L${C} ${H} ${B} ${Y}Z`});
-   attr(get('ticks'),{d:`M260 155v14M224 ${Y*.5+H*.5-3.5}l12 7M284 ${Y*.5+H*.5+3.5}l12 -7`});
+   const controls=document.createElement('div');
+   controls.className='ec-measure';
+   controls.innerHTML=`<div><label for="ec-side">선분 AB</label><output for="ec-side"></output><span></span></div>
+    <div><input id="ec-side" type="range" min="2" max="5.5" step=".1" value="5"><button type="button"></button></div>`;
+   host.after(controls);
+   const side=$(controls,'input'),flip=$(controls,'button'),handle=get('grip');
+   const Y=156,C=260;
+   let last=-1,A,B,R,H,dir=1;
+   function resize(){
+     const length=+side.value;
+     R=length*24;A=C-R/2;B=C+R/2;H=Y-dir*Math.sqrt(3)*R/2;
+     at('pivot',A,Y);at('end',B,Y);at('grip',B,Y);at('c',C,H);
+     attr($(get('c'),'text'),{y:dir===1?-18:33});
+     attr(get('face'),{d:`M${A} ${Y}L${C} ${H} ${B} ${Y}Z`});
+     const m=(Y+H)/2;
+     attr(get('ticks'),{d:`M${C} ${Y-7}v14M${(A+C)/2-6} ${m-3.5*dir}l12 ${7*dir}M${(B+C)/2-6} ${m+3.5*dir}l12 ${-7*dir}`});
+     tabText[3]='두 원이 만나는 '+(dir===1?'위쪽':'아래쪽')+' 점을 C로 정합니다.';
+     tabText[4]=`AB = AC = BC = ${length}입니다. 점 B를 좌우로 끌어 보세요.`;
+     $(controls,'output').value=length;
+     $(controls,'span').textContent='넓이 ≈ '+(length*length*Math.sqrt(3)/4).toFixed(3);
+     flip.textContent=dir===1?'아래 교점으로':'위 교점으로';
+     last=-1
+   }
+   resize();
    const draw=t=>{
      const phase=t<.115?0:t<.37?1:t<.625?2:t<.705?3:4;
      if(phase!==last){
@@ -157,6 +177,26 @@ window.AtelierCompass=(()=>{
      at('pen',...pos);attr(get('pen'),{opacity:phase===3||w===1?0:1})
    };
    const p=clock(host,host,draw,{duration:11900,loop:true,title:'정삼각형 작도',mode:'ec-hero'});
+   function adjust(){p.pause();resize();p.seek(1)}
+   side.oninput=adjust;
+   side.onpointerdown=()=>p.pause();
+   flip.onclick=()=>{
+     dir*=-1;resize();p.pause();
+     if(reduce.matches)p.seek(1);
+     else{p.seek(.625);p.play()}
+   };
+   let drag;
+   const cursor=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(handle.ownerSVGElement.getScreenCTM().inverse()).x;
+   handle.onpointerdown=e=>{
+     if(drag||e.button!==0)return;
+     handle.setPointerCapture(e.pointerId);
+     drag={id:e.pointerId,x:cursor(e),start:+side.value};adjust()
+   };
+   handle.onpointermove=e=>{
+     if(drag?.id!==e.pointerId)return;
+     side.value=drag.start+(cursor(e)-drag.x)/12;adjust()
+   };
+   handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
    tabs.forEach((b,i)=>b.onclick=()=>{p.seek([0,.115,.625,.705][i]);p.play()})
  }
  // Keep the nib in the same model coordinates as each geometric case.

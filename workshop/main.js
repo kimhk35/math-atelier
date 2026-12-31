@@ -6,6 +6,7 @@ import {button,options,number,init,spatial,place,picture,quiz} from './model.js'
 import {graphic} from './diagrams.js';
 import {launch} from './focus.js';
 import {layout} from './laboratory.js';
+import {mountSpace,enterSpace} from './spatial.js';
 function home(el,ctx){
  const {ko,signal,query,idea,g,grades,nq,ic}=ctx,t=(a,b)=>ko?a:b;
  const all=options(ko);
@@ -45,6 +46,13 @@ function home(el,ctx){
  <div data-wk-quiz class="wk-quiz"></div>
  </div>`;
  old.before(header);
+ const space=document.createElement('section');
+ header.after(space);
+ const entry=document.createElement('a');
+ entry.className='sg-open';entry.href='#/solids';
+ entry.textContent=t('정다면체 실험실 ↗','Platonic solids ↗');
+ header.querySelector('.wk-pops').prepend(entry);
+ mountSpace(space,{ko,signal});
  const q=x=>header.querySelector(x),frame=q('.wk-plot'),slider=q('[data-slider]'),open=q('[data-open]'),track=q('.wk-track'),cards=Array.from(track.children);
  const move=dir=>track.scrollBy({left:dir*Math.max(144,track.clientWidth*.76),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  const lookup=(key,fn)=>q(`[data-wk="${key}"]`).onclick=fn;
@@ -108,4 +116,4 @@ function home(el,ctx){
  facts.innerHTML=`<a href="#/sitemap"><strong>${g.length}</strong>${t('개 실험',' experiments')}</a><a href="#/rooms"><strong>${grades.length}</strong>${t('개 과정',' courses')}</a><span><strong>${nq}</strong>${t('개 예측과 탐구',' prompts')}</span>`;
  old.querySelector('.ma-courses')?.before(facts);
 }
-export {home,launch,layout};
+export {home,launch,layout,enterSpace};

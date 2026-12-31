@@ -7,7 +7,13 @@ window.AtelierPolyhedra=function(host,key,clock,trace){
  const toggle=document.createElement('div');toggle.className='ec-tabs';
  toggle.innerHTML='<button type="button" aria-pressed="true">증명 도형</button><button type="button" aria-pressed="false">입체로 회전</button>';
  const [plain,spatial]=toggle.children;
+ const lab=document.createElement('section'),explore=document.createElement('button');
+ explore.type='button';explore.textContent='단면과 전개도';explore.setAttribute('aria-pressed','false');
+ toggle.append(explore);lab.hidden=true;
+ let workshop;
+ trace.close=()=>workshop?.destroy();
  host.prepend(toggle);host.append(wrap);
+ host.append(lab);
  wrap.className='ec-space';wrap.hidden=true;
  wrap.innerHTML=`<div class="ec-meta"><b></b><span></span></div>
    <canvas width="1160" height="680" tabindex="0" role="img"></canvas>
@@ -95,6 +101,7 @@ window.AtelierPolyhedra=function(host,key,clock,trace){
    }
  }
  function view(on){
+   lab.hidden=true;workshop?.stop();explore.setAttribute('aria-pressed','false');
    document.dispatchEvent(new Event('atelier:hold-proof'));
    for(const el of paper)el.classList.toggle('ec-shelved',on);
    plain.setAttribute('aria-pressed',String(!on));spatial.setAttribute('aria-pressed',String(on));wrap.hidden=!on;
@@ -102,6 +109,19 @@ window.AtelierPolyhedra=function(host,key,clock,trace){
    else {player.pause();if(trace.value<1)trace.play()}
  }
  plain.onclick=()=>view(false);spatial.onclick=()=>view(true);
+ explore.onclick=()=>{
+   if(!window.mountAtelierSolids){location.href='/#/solids';return}
+   document.dispatchEvent(new Event('atelier:hold-proof'));
+   trace.pause();player.pause();
+   plain.setAttribute('aria-pressed','false');spatial.setAttribute('aria-pressed','false');explore.setAttribute('aria-pressed','true');
+   for(const el of paper)el.classList.add('ec-shelved');
+   wrap.hidden=true;lab.hidden=false;
+   const index=solids.indexOf(solid);
+   if(!workshop||lab.dataset.choice!==String(index)){
+    workshop?.destroy();lab.dataset.choice=index;
+    workshop=window.mountAtelierSolids(lab,{view:'reader',choice:index})
+   }
+ };
  sphere.onclick=()=>{ball=!ball;sphere.setAttribute('aria-pressed',String(ball));player.seek(player.value)};
  inside.onclick=()=>{xray=!xray;inside.setAttribute('aria-pressed',String(xray));player.seek(player.value)};
  reset.onclick=()=>{player.pause();pitch=22;player.seek(start)};

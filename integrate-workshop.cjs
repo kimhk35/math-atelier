@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),dst=path.join(__dirname,'public');
-const version='20261231-motion-4',prior='20261227-depth-2';
+const version='20261231-spatial-5',prior='20261227-depth-2';
 const files=fs.readdirSync(path.join(__dirname,'workshop')).map(n=>'/workshop/'+n);
 files.push('/workshop/catalog.js');
 fs.cpSync(path.join(__dirname,'workshop'),path.join(dst,'workshop'),{recursive:true});
@@ -15,9 +15,13 @@ function change(f,...pairs){
 change('index.html',[prior,version],['</head>',`<link rel="stylesheet" href="/workshop/atelier.css?v=${version}"></head>`]);
 change('sw.js',[new RegExp(prior,'g'),version],['const CORE = [','const CORE = ['+files.map(f=>JSON.stringify(f+'?v='+version)).join(',')+',']);
 change('atelier.js',
- [/^/,'import {launch,home,layout} from "./workshop/main.js?v='+version+'";\n'],
+ [/^/,'import {launch,home,layout,enterSpace} from "./workshop/main.js?v='+version+'";\n'],
  [/<svg class="at-mark"[\s\S]*?<\/svg>/,'<svg class="at-mark" viewBox="0 0 40 40" aria-hidden="true"><path fill="#224de4" d="M1 31 15 4l8 15-7 13-4-9-5 10Z"/><path fill="#458bff" d="m15 4 14 4 10 22-16-11Z"/><path fill="#113699" d="m23 19 16 11-13 6-10-4Z"/><path fill="#90e5ff" d="m15 4 11 9-3 6Z"/></svg>'],
- ['if(e[0]==="compare"){',`if(e[0]==="studio"){
+ ['if(e[0]==="compare"){',`if(e[0]==="solids"){
+    enterSpace(d("#content"),H.language!=="en",i,R.signal);
+    return;
+  }
+  if(e[0]==="studio"){
     launch(d("#content"),H.language!=="en",e[1],i,R.signal);
     return;
   }
@@ -43,6 +47,7 @@ console.log('Built the interactive studio',version);
 const sheets='<link rel="stylesheet" href="/workshop/clarity.css?v='+version+'">';
 const readers='<script type="module" src="/workshop/rooms.js?v='+version+'"></script>';
 change('index.html',['</head>',sheets+'</head>']);
+for (const f of ['index.html','euclid/index.html']) change(f,['</head>',`<link rel="stylesheet" href="/workshop/spatial.css?v=${version}"></head>`]);
 for(const module of ['advanced-math','euclid','pythagoras','conjecture-lab','paradox-lab']){
  change(module+'/index.html',['</head>',sheets+readers+'</head>'])
 }
@@ -140,7 +145,13 @@ change('euclid/construct/construct.js',
  ['      render();\n      verify();','      render();\n      if (S.moves>beforeMoves) globalThis.AtelierCompass?.stroke(gS,tool);\n      verify();']);
 // A segment or menu can represent a string like "2" or "488" even when
 // its label is numeric. Pass its declared value to the model unchanged.
+// HTML range steps are measured from the minimum. In k-NN the
+// permitted neighbour counts are 1, 3, 5 ... even after a redraw.
+change('lab-chunks/answer-input.js',
+ ['Math.round(state[p.key]/step)*step','p.min+Math.round((state[p.key]-p.min)/step)*step'],
+ ['Math.round(v/step)*step','p.min+Math.round((v-p.min)/step)*step']);
 change('lab-chunks/hs-core.js',
+ [/Math\.round\(v \/ st\) \* st/g,'p.min + Math.round((v - p.min) / st) * st'],
  [/    s\[key\] = val;\r?\n    if \(spec\.onChange\)/,`    const option = p?.options?.find(([v]) => String(v) === String(val));
     s[key] = option ? option[0] : val;
     if (spec.onChange)`],
@@ -241,3 +252,11 @@ function init(){`],
  ['const lit=(.66+.45*gx-.55*gy)/Math.hypot(gx,gy,1);',`const rightSlope=A*gx-B*gy,backSlope=B*gx+A*gy;
      const lit=(.74+.41*rightSlope-.525*backSlope)/Math.hypot(gx,gy,1);`],
  ['ctx.globalAlpha=integral?.98:.86;', 'ctx.globalAlpha=integral?.99:.94;']);
+// Share the published canonical polyhedra across the reader and the studio.
+const spatialSource=fs.readFileSync(path.join(dst,'euclid/labs/space.js'),'utf8');
+const piece=(a,b)=>{
+ const i=spatialSource.indexOf(a),j=spatialSource.indexOf(b,i);
+ if(i<0||j<=i)throw Error('Euclid geometry changed at '+a);
+ return spatialSource.slice(i,j)
+};
+change('workshop/spacegeom.js',['/* INJECT_EUCLID_SOLIDS */',()=>piece('function camera(','function segment(')+piece('function signedPair(','root.AtelierShapes=')]);

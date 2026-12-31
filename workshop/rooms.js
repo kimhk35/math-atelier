@@ -1,5 +1,7 @@
 import {clarify,arrange} from './clarity.js';
+import {mountSpace} from './spatial.js';
 const area=location.pathname.split('/').filter(Boolean)[0];
+if(area==='euclid')window.mountAtelierSolids=mountSpace;
 const config={
  'advanced-math':['.plot','#graph'],
  euclid:['#main','.labw-stage svg,.construction-art'],

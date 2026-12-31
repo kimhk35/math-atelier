@@ -52,3 +52,14 @@
  .ec-readout,.ec-meta{font-size:12.5px}
 }
 @media print{.ec-tabs,.ec-space{display:none!important}.ec-shelved.euclid-geometry-sheet{display:flex!important}}
+
+.ec-desk [data-grip]{cursor:ew-resize;touch-action:none}
+.ec-measure{margin:-4px auto 9px;width:100%;max-width:620px;color:#e0f5ea;font:600 .87rem/1.4 system-ui,sans-serif}
+.ec-measure>div{display:flex;align-items:center;gap:9px;min-width:0;padding:2px 4px}
+.ec-measure span{margin-left:auto;font-variant-numeric:tabular-nums}
+.ec-measure output{color:#ffdf9e;font-size:1rem}
+.ec-measure input[type=range]{width:100%;min-width:0;height:42px;flex:1;cursor:pointer;accent-color:#9de4c2;touch-action:pan-y;margin:0}
+.ec-measure button{font:inherit;white-space:nowrap;background:#225347;color:#fff6df;border:1px solid #80c6aa80;padding:6px 12px;min-height:40px;border-radius:11px;touch-action:manipulation;cursor:pointer}
+.ec-measure button:hover{background:#336652}
+@media print{.ec-measure{display:none}}
+
