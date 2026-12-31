@@ -72,3 +72,54 @@ window.drawAtelierFold=function(ctx,line,items,project,progress,free){
  }
  ctx.restore()
 }
+// Project the actual vertices onto the desk along an oblique light ray.
+// Draw all shadows in one pass so that coincident layers keep the same tone.
+window.paperLighting={
+ ground(ctx,items,project){
+   ctx.save();ctx.beginPath();
+   let h=0;
+   for(const face of items){
+     face.pts.forEach(({x,y,z=0},i)=>{
+       h=Math.max(h,z);
+       const p=project({x:x+.34*z,y:y-.28*z,z:0});
+       if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)
+     });
+     ctx.closePath()
+   }
+   ctx.fillStyle='rgba(16,42,62,.145)';ctx.shadowColor='rgba(23,52,74,.43)';
+   ctx.shadowBlur=12+Math.min(28,h*18);ctx.shadowOffsetX=4;ctx.shadowOffsetY=9;
+   ctx.fill();ctx.restore()
+ },
+ // Soft occlusion on the horizontal sheet close to the moving fold.
+ bed(ctx,face,items,project){
+   if(face.lit!=null||items.length>100)return;
+   ctx.save();ctx.beginPath();
+   let lifted=false;
+   for(const panel of items){
+     if(panel.lit==null||!panel.pts.some(p=>p.z>.009))continue;
+     lifted=true;
+     panel.pts.forEach(({x,y,z=0},i)=>{
+       const p=project({x:x+.34*z,y:y-.28*z,z:0});
+       i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)
+     });
+     ctx.closePath()
+   }
+   if(lifted){
+    ctx.shadowBlur=16;ctx.shadowColor='#3b242f66';ctx.fillStyle='#372b401f';ctx.fill()
+   }
+   ctx.restore()
+ },
+ shade(ctx,face,project){
+   if(face.lit==null)return;
+   const pts=face.pts;
+   let top=0;
+   for(let i=1;i<pts.length;i++)if(pts[i].z>pts[top].z)top=i;
+   if(pts[top].z<.012)return;
+   const a=face.ps[top],b=project({...pts[top],z:0});
+   if(Math.hypot(a.x-b.x,a.y-b.y)<2)return;
+   const shine=ctx.createLinearGradient(b.x,b.y,a.x,a.y);
+   shine.addColorStop(0,'#392c4c44');shine.addColorStop(.12,'#4430360c');
+   shine.addColorStop(.52,'#fff4cf12');shine.addColorStop(.94,'#fffde741');shine.addColorStop(1,'#ffffff7d');
+   ctx.save();ctx.fillStyle=shine;ctx.fillRect(0,0,1000,645);ctx.restore()
+ }
+};

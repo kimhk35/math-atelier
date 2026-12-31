@@ -1,3 +1,4 @@
+import {mobileControl} from './mobile.js';
 import {clarify} from "./clarity.js";
 import {icon,options} from './model.js';
 function layout({stage,signal},ko,lab,instance){
@@ -53,6 +54,19 @@ function layout({stage,signal},ko,lab,instance){
   }
  }
  if(["cm2-avg-speed","cm1-remainder","m3-zero-product"].includes(lab.id))stage.classList.add("wc-scale");
+ const results=q('#metrics');
+ if(results){
+  const measure=()=>{
+   for(const el of results.querySelectorAll(':scope>div>strong')){
+    const text=el.textContent.trim();
+    el.parentElement.classList.toggle('wc-wide-value',text.length>14&&/[0-9]/.test(text))
+   }
+  };
+  const metricWatch=new MutationObserver(measure);
+  metricWatch.observe(results,{childList:true,characterData:true,subtree:true});
+  signal.addEventListener('abort',()=>metricWatch.disconnect(),{once:true});measure()
+ }
  clarify(stage,signal);
+ mobileControl(root,wrap,signal,ko);
 }
 export {layout};

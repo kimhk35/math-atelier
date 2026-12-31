@@ -1,3 +1,4 @@
+import {relief} from './relief.js';
 /* All placement uses rendered CSS pixels. A label may move in its local coordinate
    system but its point, the scales and interactive handles remain untouched. */
 const offsets=new WeakMap(),sizes=new WeakMap(),painted=new WeakSet();
@@ -144,7 +145,7 @@ function clarify(root,signal,selector='svg'){
   if(!root.isConnected||signal?.aborted)return;
   for(const svg of root.querySelectorAll(selector)){
    if(svg.ownerSVGElement||svg.closest('button, .st-ink, .wk-plot'))continue;
-   illuminate(svg);arrange(svg)
+   relief(svg);illuminate(svg);arrange(svg)
   }
  };
  const schedule=()=>{

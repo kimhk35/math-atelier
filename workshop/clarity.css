@@ -100,3 +100,42 @@ body.atelier-advanced #graph text.label{font-weight:750;stroke-width:4.5px}
 @media(max-width:650px){
  #stage.wc-scale .hs-svg .tick{font-size:max(13px,calc(9.5px * var(--pl-k,1)))!important}
 }
+/* Tall notebooks must scroll away before the controls reach a finger. */
+@media(max-width:860px){
+ body.at:not(.presentation) .wk-compact~.v3-lab>.stage-panel:not(.st-board){position:relative;top:auto;z-index:auto}
+ body.at .wk-compact~.v3-lab #controls input[type=range]{touch-action:pan-y;min-height:44px}
+}
+/* Controls adjacent to the mobile drawing. */
+.wc-hand[hidden],.wc-hand [hidden],.st-board .wc-hand{display:none!important}
+.wc-hand{display:none}
+@media(max-width:860px){
+ body.at:not(.presentation) .stage-panel .wc-hand{box-sizing:border-box;margin:8px 10px 4px;padding:7px 9px;display:grid;gap:3px;flex:none;background:var(--wk-bg);color:var(--wk-ink);border-radius:15px;border:1px solid var(--wk-border);min-width:0}
+ .wc-hand>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
+ .wc-hand>div+div{grid-template-columns:42px minmax(70px,1fr) 42px}
+ .wc-hand :is(span,select,output){display:block;font-size:.9rem;font-weight:650;min-width:0;color:inherit;margin:0}
+ .wc-hand select{padding:4px 9px;height:38px;background:var(--wk-card);border:1px solid var(--wk-border);border-radius:10px;width:100%}
+ .wc-hand span{line-height:1.4;padding:3px 5px;overflow-wrap:anywhere}
+ .wc-hand output{color:var(--wk-brand);font-size:1.02rem;max-width:34vw;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ .wc-hand button{border-radius:11px;border:1px solid var(--wk-border);width:42px;min-height:42px;color:inherit;font-weight:650;font-size:21px;line-height:1;padding:0;background:var(--wk-card);box-shadow:0 2px 3px #122d5510;touch-action:manipulation}
+ .wc-hand button:disabled{opacity:.45}
+ .wc-hand button:active:not(:disabled){background:#2264d4;color:white}
+ .wc-hand input[type=range]{width:100%;margin:0;min-width:0;height:44px;touch-action:pan-y;-webkit-appearance:none;appearance:none;border:0;padding:0;background:linear-gradient(90deg,#235bea var(--pct),#9db6d377 var(--pct)) center/100% 6px no-repeat;accent-color:#225adb}
+ .wc-hand input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border:3px solid white;border-radius:50%;background:#215bdf;box-shadow:0 2px 5px #1c4f965c}
+}
+@media print{.wc-hand{display:none!important}}
+
+.wc-bead{filter:drop-shadow(.3px 1px 1px #06244933)}
+body.at .wk-compact~.v3-lab .metrics>div,body.at .wk-compact~.v3-lab .metrics>div>strong{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+body.at .wk-compact~.v3-lab .metrics>div>strong{word-break:normal}
+body.at .wk-compact~.v3-lab .metrics>div.wc-wide-value{grid-column:1/-1}
+body.at .wk-compact~.v3-lab .metrics>div.wc-wide-value strong{letter-spacing:-.03em}
+body.at .wk-compact~.v3-lab .stage-panel .hs-handle .ring{stroke-width:2.6}
+body.at .wk-compact~.v3-lab .stage-panel .hs-handle{touch-action:none}
+@media(max-width:650px){
+ body.at .wk-compact~.v3-lab .stage-panel .metrics:not(:has(.cw-readout,.wf-readings))>div{min-width:0;max-width:none}
+}
+.atelier-module #experiment .bar>i{box-shadow:inset 0 2px 2px #ffffff55,inset 0 -2px 3px #063d5738}
+body.at .wk-compact~.v3-lab .stage-panel .metrics>div.wc-wide-value{flex-basis:min(100%,245px)!important}
+@media(max-width:570px){
+ body.at .wk-compact~.v3-lab .stage-panel .metrics>div.wc-wide-value{flex:1 1 100%!important}
+}
