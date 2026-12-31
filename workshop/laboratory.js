@@ -1,3 +1,4 @@
+import {clarify} from "./clarity.js";
 import {icon,options} from './model.js';
 function layout({stage,signal},ko,lab,instance){
  const root=stage?.closest('#content');
@@ -24,6 +25,10 @@ function layout({stage,signal},ko,lab,instance){
  }
  const panel=stage.closest('.stage-panel');
  if(!panel)return;
+ if(stage.matches(".cw-stage,.wf-stage")){
+  const tools=panel.querySelector(".cw-inline-controls,.wf-tools");
+  if(tools?.parentNode===stage.parentNode)tools.before(stage);
+ }
  const wrap=stage.closest('.st-plot-wrap')||stage;
  for(const w of ['.em-picture-help','.em-toolbar','.st-toolbar']){
   const a=panel.querySelector(':scope>'+w);
@@ -47,5 +52,7 @@ function layout({stage,signal},ko,lab,instance){
    }
   }
  }
+ if(["cm2-avg-speed","cm1-remainder","m3-zero-product"].includes(lab.id))stage.classList.add("wc-scale");
+ clarify(stage,signal);
 }
 export {layout};

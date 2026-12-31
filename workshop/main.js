@@ -1,3 +1,5 @@
+import {observe,stamp,earned} from './observe.js';
+import {present} from './present.js';
 import {controls,operate} from './bench.js';
 import {landing} from './catalog.js';
 import {button,options,number,init,spatial,place,picture,quiz} from './model.js';
@@ -23,7 +25,10 @@ function home(el,ctx){
   <div class="wk-intro">
    <div class="wk-label"><i></i>${t('그림으로 배우는 수학','INTERACTIVE MATHEMATICS')}</div>
    <h1>${t('수학을 직접<br><em>움직여 보세요</em>','Put maths<br><em>in motion</em>')}</h1>
-   <p>${t('도형을 돌리고 조건을 바꿔 보세요.<br>그림 속에 숨어 있던 규칙이 보입니다.','Rotate a shape. Change a value.<br>Find the pattern in the picture.')}</p>
+   <p>${t('그림과 그래프를 번갈아 움직여 보세요.','Move a figure or trace its graph.')}</p>
+  </div>
+  <aside class="wf-panel" aria-label="${t('연결 그래프와 도전 문제','Linked graph and challenges')}"></aside>
+  <div class="wf-search">
    <button type="button" class="wk-find" data-action="find">${ic.search}<span>${t('실험 이름이나 수학 개념 검색','Search experiments and concepts')}</span><kbd>Ctrl K</kbd></button>
    <div class="wk-pops ma-pop">${[['피타고라스','Pythagoras'],['이차함수','Quadratics'],['미분계수','Derivative'],['조건부확률','Conditional probability']].map(([k,e])=>`<button data-find="${k}" type="button">${t(k,e)}</button>`).join('')}</div>
   </div>
@@ -36,14 +41,20 @@ function home(el,ctx){
  </div></div>
  <div class="wk-overview">
  <div class="wk-topics"><div class="wk-between"><h2>${t('그림을 골라 탐구하기','Choose an investigation')}</h2><div>${button('left',t('앞 그림 보기','Scroll back'),'prev','')}${button('right',t('뒷그림 보기','Scroll forward'),'next','')}</div></div>
- <div class="wk-track">${all.map((m,k)=>`<button type="button" data-pick="${m.id}"><i>${String(k+1).padStart(2,'0')}</i><span>${tiny(m)}</span><b>${m.title}</b></button>`).join('')}</div></div>
+ <div class="wk-track">${all.map((m,k)=>`<button type="button" data-pick="${m.id}"><i>${String(k+1).padStart(2,'0')}</i><small data-earned hidden></small><span>${tiny(m)}</span><b>${m.title}</b></button>`).join('')}</div></div>
  <div data-wk-quiz class="wk-quiz"></div>
  </div>`;
  old.before(header);
  const q=x=>header.querySelector(x),frame=q('.wk-plot'),slider=q('[data-slider]'),open=q('[data-open]'),track=q('.wk-track'),cards=Array.from(track.children);
  const move=dir=>track.scrollBy({left:dir*Math.max(144,track.clientWidth*.76),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  const lookup=(key,fn)=>q(`[data-wk="${key}"]`).onclick=fn;
- let inner,bench,raf=0;
+ let inner,bench,lesson,raf=0;
+ cards.forEach((card,index)=>stamp(card,earned(all[index].id)));
+ present(header,ko,signal);
+ function route(){
+  const hash=place(a.id,s.v,false)+(lesson?.link()||'');
+  if(!signal.aborted&&location.hash!==hash)history.replaceState(history.state,'',hash)
+ }
  const pad=n=>String(n).padStart(2,'0');
  const sync=(fast=false)=>{
    const str=number(a.id,s.v);
@@ -51,25 +62,25 @@ function home(el,ctx){
    q('[data-amount]').textContent=str;
    open.href=place(a.id,s.v,true);
    open.title=t('지금 값으로 ','Use current setting for ')+a.title;
-   bench.refresh();
+   bench.refresh();lesson.render();
    picture(frame,a,s,ko,fast)
  };
  function update(fast=false){
   if(s.v>+slider.max)slider.max=s.v;
   if(fast){if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync(true)})}
   else{cancelAnimationFrame(raf);raf=0;sync()}
-  const hash=place(a.id,s.v,false);
-  if(!fast&&!signal.aborted&&location.hash!==hash)history.replaceState(history.state,'',hash);
+  if(!fast)route();
   open.href=place(a.id,s.v,true)
  }
  const restore=()=>{
-   quiz(q('[data-wk-quiz]'),a,ko,x=>{bench.reveal(x);toFront()})
+   quiz(q('[data-wk-quiz]'),a,ko,x=>{lesson.open("chart");bench.reveal(x);toFront()})
  };
  const toFront=()=>{
    const offset=q('.wk-live').getBoundingClientRect();
    if(offset.top<64||offset.bottom>innerHeight-40)q('.wk-live').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'center'});
  };
  function show(k,first=false){
+  const previous=k===i?lesson?.link():null;
   inner?.abort();inner=new AbortController();i=(k+all.length)%all.length;a=all[i];
   if(!first)s=init(a);
   frame.classList.toggle('is3',spatial(a.id));
@@ -77,6 +88,9 @@ function home(el,ctx){
   q('.wk-live h2').textContent=a.title;
   q('[data-control]').textContent=a.control;
   bench=operate(q('.wk-live'),a,s,ko,update,inner.signal);
+  const chosen=first?query:new URLSearchParams(previous||'');
+  const request=chosen.get('view')==='section'?'section':Number(chosen.get('task'));
+  lesson=observe(q('.wf-panel'),a,s,ko,bench,inner.signal,request,cards[i],route);
   cards.forEach((c,k)=>c.setAttribute('aria-pressed',String(i===k)));
   const c=cards[i];track.scrollLeft=Math.max(0,c.offsetLeft-(track.clientWidth-c.clientWidth)/2);
   if(first)sync();else update();

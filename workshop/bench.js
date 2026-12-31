@@ -20,7 +20,7 @@ const labels=(id,ko)=>{
 };
 function controls(ko){
  const t=(k,e)=>ko?k:e;
- return `<div class="wk-touch"><span id="wk-gesture"></span><a data-open>${t('상세 실험','Full lab')}${icon('expand')}</a></div>
+ return `<div class="wk-touch"><span id="wk-gesture"></span><div class="wf-options"><button type="button" data-present aria-label="${t('크게 보기','Enlarge')}">${icon('expand')}<span>${t('크게 보기','Enlarge')}</span></button><a data-open>${t('상세 실험','Full lab')}${icon('arrow')}</a></div></div>
  <div class="wk-console">
  <div class="wk-below">
   <div class="wk-scrub">
@@ -42,6 +42,7 @@ function operate(root,a,s,ko,draw,signal){
  const floor=a.min,ceil=a.max;
  const snap=v=>Math.max(floor,Math.min(ceil,Number((Math.round(v/a.step)*a.step).toFixed(4))));
  s.live=true;
+ if(dice){s.tosses=Array(11).fill(0);s.trials=0}
  root.dataset.current=id;
  frame.setAttribute('aria-describedby','wk-gesture');
  frame.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Space');
@@ -102,10 +103,10 @@ function operate(root,a,s,ko,draw,signal){
  function set(v,fast=false){s.v=snap(v);draw(fast)}
  function update(v){stop();delete s.pair;set(v)}
  function advance(){
-  if(pi){set(s.v*2>ceil?4:s.v*2);return}
+  if(pi){set(s.v*2>ceil?4:s.v*2,true);return}
   if(s.v>=ceil)direction=-1;
   if(s.v<=floor)direction=1;
-  set(s.v+direction*a.step,ball)
+  set(s.v+direction*a.step,true)
  }
  function toggle(){
   if(timer){stop(true);draw();return}
@@ -117,7 +118,18 @@ function operate(root,a,s,ko,draw,signal){
  slider.onchange=()=>draw();
  btn('minus').onclick=()=>update(s.v-a.step);
  btn('add').onclick=()=>update(s.v+a.step);
- btn('pin').onclick=()=>{pin=pin===null?s.v:null;showReference()};
+ btn('pin').onclick=()=>{pin=pin===null?s.v:null;draw()};
+ function roll(n){
+  if(!dice)return;
+  stop();delete s.pair;
+  if(!n){s.trials=0;s.tosses.fill(0);draw();return}
+  for(let i=0;i<n;i++){
+   const x=1+Math.floor(Math.random()*6),y=1+Math.floor(Math.random()*6);
+   s.tosses[x+y-2]++;s.trials++;
+   if(n===1){s.pair=[x,y];s.v=x+y}
+  }
+  draw()
+ }
  function view(on){
   face=on;
   const base=init(a);
@@ -135,7 +147,7 @@ function operate(root,a,s,ko,draw,signal){
   if(key==='open'){if(face)view(false);s.open=!s.open}
   if(key==='angle')s.angle=1-s.angle;
   if(['zoom','guides'].includes(key))s[key]=!s[key];
-  if(key==='roll'){s.pair=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];return set(s.pair[0]+s.pair[1])}
+  if(key==='roll')return roll(1);
   draw()
  };
  const pos=e=>{
@@ -217,6 +229,6 @@ function operate(root,a,s,ko,draw,signal){
  observer.observe(root);
  signal.addEventListener('abort',()=>{clearInterval(timer);observer.disconnect()},{once:true});
  playState();
- return {refresh,reveal(v){if(solid)view(true);update(v)}}
+ return {refresh,pause,roll,get pinned(){return pin},choose(v,fast){stop();delete s.pair;set(v,fast)},reveal(v){if(solid)view(true);update(v)}}
 }
 export {controls,operate};
